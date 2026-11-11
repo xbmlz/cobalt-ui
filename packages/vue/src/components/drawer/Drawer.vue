@@ -274,7 +274,7 @@ function onMoreAction(command: string | undefined) {
                 >
                   <span class="ud-drawer__action">
                     <Button type="text">
-                      更多
+                      More
                       <ParkIcon
                         class="ud-drawer__more-caret"
                         :icon="Down"
@@ -298,7 +298,7 @@ function onMoreAction(command: string | undefined) {
                   v-if="closable"
                   type="button"
                   class="ud-drawer__close"
-                  aria-label="关闭"
+                  aria-label="Close"
                   @click="dismiss('close')"
                 >
                   <ParkIcon :icon="Close" />

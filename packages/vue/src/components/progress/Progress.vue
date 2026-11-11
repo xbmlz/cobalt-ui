@@ -12,7 +12,7 @@ const {
   indeterminate = false,
   height,
   format,
-  label = '进度',
+  label = 'Progress',
 } = defineProps<{
   percent?: number
   variant?: ProgressVariant

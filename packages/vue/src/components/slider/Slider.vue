@@ -257,7 +257,7 @@ const bubbleText = computed(() => (labelFormatter
         class="ud-slider__thumb"
         :style="thumbStyle(index)"
         role="slider"
-        :aria-label="isRange ? (index === 0 ? '最小值' : '最大值') : (label ?? '取值')"
+        :aria-label="isRange ? (index === 0 ? 'Minimum' : 'Maximum') : (label ?? 'Value')"
         :aria-valuenow="pair[isRange ? index : 0]"
         :aria-valuemin="min"
         :aria-valuemax="max"

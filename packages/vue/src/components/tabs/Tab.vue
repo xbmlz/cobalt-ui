@@ -109,7 +109,7 @@ watch(() => value, (next, previous) => {
     <button
       type="button"
       class="ud-tab__close"
-      aria-label="关闭标签页"
+      aria-label="Close tab"
       :disabled="disabled"
       @click="onClose"
     >

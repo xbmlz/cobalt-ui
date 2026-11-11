@@ -24,10 +24,10 @@ const {
   loading = false,
   maxTagCount,
   label,
-  placeholder = '请选择',
+  placeholder = 'Select',
   message,
-  emptyText = '无选项',
-  noResultText = '无搜索结果',
+  emptyText = 'No options',
+  noResultText = 'No results',
   optionLines = 1,
   variant = 'default',
 } = defineProps<{
@@ -368,7 +368,7 @@ defineExpose({ focus })
                 v-if="!resolvedDisabled && !resolvedReadonly"
                 type="button"
                 class="ud-select__tag-remove"
-                :aria-label="`移除${option.label}`"
+                :aria-label="`Remove ${option.label}`"
                 @click="remove(option.value, $event)"
               >
                 <ParkIcon :icon="Close" />
@@ -412,7 +412,7 @@ defineExpose({ focus })
             v-if="showClear"
             type="button"
             class="ud-select__clear"
-            aria-label="清除"
+            aria-label="Clear"
             @click="clear"
           >
             <ParkIcon

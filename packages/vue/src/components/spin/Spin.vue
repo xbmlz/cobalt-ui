@@ -9,7 +9,7 @@ const {
   tip,
   direction = 'vertical',
   delay = 0,
-  label = '加载中',
+  label = 'Loading',
 } = defineProps<{
   spinning?: boolean
   size?: SpinSize | number

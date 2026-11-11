@@ -109,10 +109,10 @@ Select 用于从一组选项中取值。单选返回 `string`，多选返回 `st
 | `loading` | 是否显示加载状态 | `boolean` | `false` |
 | `maxTagCount` | 多选时最多直接显示的标签数 | `number` | - |
 | `label` | 字段标签 | `string` | - |
-| `placeholder` | 占位文本 | `string` | `'请选择'` |
+| `placeholder` | 占位文本 | `string` | `'Select'` |
 | `message` | 辅助或错误文案 | `string` | - |
-| `emptyText` | 无选项时的文案 | `string` | `'无选项'` |
-| `noResultText` | 搜索无结果时的文案 | `string` | `'无搜索结果'` |
+| `emptyText` | 无选项时的文案 | `string` | `'No options'` |
+| `noResultText` | 搜索无结果时的文案 | `string` | `'No results'` |
 | `optionLines` | 选项行数 | `1 \| 2` | `1` |
 | `variant` | 选择框样式 | `default \| underline \| borderless` | `default` |
 

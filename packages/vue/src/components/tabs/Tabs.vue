@@ -234,7 +234,7 @@ watch(() => [
       v-if="overflowing && overflow === 'scroll'"
       type="button"
       class="ud-tabs__control"
-      aria-label="向前滚动"
+      aria-label="Scroll left"
       :disabled="!canScrollBack"
       @click="scroll(-1)"
     >
@@ -253,7 +253,7 @@ watch(() => [
       v-if="overflowing && overflow === 'scroll'"
       type="button"
       class="ud-tabs__control"
-      aria-label="向后滚动"
+      aria-label="Scroll right"
       :disabled="!canScrollForward"
       @click="scroll(1)"
     >
@@ -269,7 +269,7 @@ watch(() => [
       <button
         type="button"
         class="ud-tabs__more-trigger"
-        aria-label="更多标签页"
+        aria-label="More tabs"
         aria-haspopup="menu"
         :aria-expanded="moreOpen"
       >
@@ -292,7 +292,7 @@ watch(() => [
       v-if="variant === 'card' && addable"
       type="button"
       class="ud-tabs__add"
-      aria-label="新增标签页"
+      aria-label="Add tab"
       @click="emit('add')"
     >
       <ParkIcon :icon="Plus" />

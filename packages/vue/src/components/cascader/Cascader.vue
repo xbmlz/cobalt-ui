@@ -32,7 +32,7 @@ const {
   required = false,
   clearable = false,
   label,
-  placeholder = '请选择',
+  placeholder = 'Select',
   message,
 } = defineProps<{
   options: CascaderOption[]
@@ -349,7 +349,7 @@ function clear(event: MouseEvent) {
               v-if="!resolvedDisabled && !resolvedReadonly"
               type="button"
               class="ud-cascader__tag-remove"
-              :aria-label="`移除${labelOf(value)}`"
+              :aria-label="`Remove ${labelOf(value)}`"
               @click.stop="removeValue(value)"
             >
               <ParkIcon :icon="Close" />
@@ -361,7 +361,7 @@ function clear(event: MouseEvent) {
             v-if="showClear"
             type="button"
             class="ud-cascader__clear"
-            aria-label="清除"
+            aria-label="Clear"
             @click="clear"
           >
             <ParkIcon

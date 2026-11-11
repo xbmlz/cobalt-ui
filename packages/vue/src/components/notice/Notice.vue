@@ -135,7 +135,7 @@ function close() {
       v-if="closable"
       type="button"
       class="ud-notice__close"
-      aria-label="关闭"
+      aria-label="Close"
       @click="close"
     >
       <ParkIcon :icon="Close" />

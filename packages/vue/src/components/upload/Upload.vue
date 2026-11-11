@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { UploadFile, UploadHandlers, UploadListType, UploadSize } from './types'
-import { Close, FileExcel, FileJpg, FileMusic, FilePdf, FilePpt, FileText, FileWord, FileZip } from '@icon-park/vue-next'
+import { Close, FileExcel, FileJpg, FileMusic, FilePdf, FilePpt, FileText, FileWord, FileZip, Plus } from '@icon-park/vue-next'
 import { computed, onBeforeUnmount, shallowRef, useTemplateRef } from 'vue'
 import ParkIcon from '../../internal/park-icon.vue'
 import { ImageViewer } from '../imageviewer'
@@ -33,10 +33,10 @@ const {
   showFileIcon = false,
   tip,
   fieldName = 'file',
-  placeholder = '点击或拖拽文件到这里上传',
-  buttonText = '选择文件',
+  placeholder = 'Click or drag files here to upload',
+  buttonText = 'Choose file',
   label,
-  emptyText = '还没有文件',
+  emptyText = 'No files yet',
 } = defineProps<{
   accept?: string
   multiple?: boolean
@@ -175,9 +175,9 @@ function upload(file: UploadFile) {
     if (request.status >= 200 && request.status < 300)
       handlers.onSuccess(responseUrl?.(request.responseText))
     else
-      handlers.onError(`上传失败（${request.status}）`)
+      handlers.onError(`Upload failed (${request.status})`)
   }
-  request.onerror = () => handlers.onError('网络错误')
+  request.onerror = () => handlers.onError('Network error')
   request.send(form)
 }
 
@@ -209,7 +209,7 @@ function addFiles(list: File[]) {
       next.push({
         ...entry,
         status: 'error',
-        error: `文件大于 ${formatSize(maxSize)}`,
+        error: `File exceeds ${formatSize(maxSize)}`,
       })
       continue
     }
@@ -332,7 +332,7 @@ onBeforeUnmount(() => {
       class="ud-input__label"
     >{{ label }}</label>
     <div
-      v-if="drag && (drag !== 'hidden' || dragging)"
+      v-if="drag && (drag !== 'hidden' || dragging) && listType !== 'picture'"
       class="ud-upload__drop"
       :class="{ 'is-dragging': dragging, 'is-disabled': !canSelect }"
       role="button"
@@ -344,14 +344,14 @@ onBeforeUnmount(() => {
       @dragleave="onDragLeave"
       @drop.prevent="onDrop"
     >
-      <span class="ud-upload__drop-text">{{ full ? '已达上传数量上限' : placeholder }}</span>
+      <span class="ud-upload__drop-text">{{ full ? 'Upload limit reached' : placeholder }}</span>
       <span
         v-if="tip"
         class="ud-upload__drop-hint"
       >{{ tip }}</span>
     </div>
     <button
-      v-else
+      v-else-if="listType !== 'picture'"
       type="button"
       class="ud-upload__button"
       :disabled="!canSelect"
@@ -369,13 +369,13 @@ onBeforeUnmount(() => {
       @change="onChange"
     >
     <p
-      v-if="tip && !drag"
+      v-if="tip && (!drag || listType === 'picture')"
       class="ud-upload__tip"
     >
       {{ tip }}
     </p>
     <div
-      v-if="files.length"
+      v-if="files.length || listType === 'picture'"
       class="ud-upload__list"
       :class="`ud-upload__list--${listType}`"
     >
@@ -444,20 +444,29 @@ onBeforeUnmount(() => {
           class="ud-upload__retry"
           @click.stop="retry(file.uid)"
         >
-          重试
+          Retry
         </button>
         <button
           type="button"
           class="ud-upload__remove"
-          :aria-label="`删除${file.name}`"
+          :aria-label="`Remove ${file.name}`"
           @click.stop="remove(file.uid)"
         >
           <ParkIcon :icon="Close" />
         </button>
       </div>
+      <button
+        v-if="listType === 'picture' && canSelect"
+        type="button"
+        class="ud-upload__tile"
+        :aria-label="buttonText"
+        @click.stop="pick"
+      >
+        <ParkIcon :icon="Plus" />
+      </button>
     </div>
     <p
-      v-else-if="!drag"
+      v-else-if="!drag && listType !== 'picture'"
       class="ud-upload__empty"
     >
       {{ emptyText }}
@@ -467,7 +476,7 @@ onBeforeUnmount(() => {
       v-model="viewerOpen"
       v-model:index="viewerIndex"
       :images="pictureFiles"
-      label="附件图片预览"
+      label="Attachment preview"
     />
   </div>
 </template>

@@ -91,7 +91,7 @@ function onMore(event: MouseEvent) {
       <button
         type="button"
         class="ud-avatar-group__more"
-        :aria-label="`还有 ${rest} 人`"
+        :aria-label="`${rest} more`"
         @click="onMore"
       >
         <ParkIcon

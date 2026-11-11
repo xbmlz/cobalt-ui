@@ -75,7 +75,7 @@ const icon = computed(() => (type === 'loading'
       v-if="closable"
       type="button"
       class="ud-toast__close"
-      aria-label="关闭"
+      aria-label="Close"
       @click="emit('close')"
     >
       <ParkIcon :icon="Close" />

@@ -16,7 +16,7 @@ const {
   icon,
   placement = 'bottom-end',
   menuWidth,
-  ariaLabel = '更多操作',
+  ariaLabel = 'More actions',
   block = false,
 } = defineProps<{
   text?: string

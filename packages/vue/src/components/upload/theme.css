@@ -165,6 +165,29 @@
   background: var(--ud-color-bg-1);
 }
 
+.ud-upload__tile {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--ud-upload-thumb);
+  height: var(--ud-upload-thumb);
+  padding: 0;
+  border: 1px dashed var(--ud-upload-border);
+  border-radius: var(--ud-radius-s);
+  background: var(--ud-color-bg-2);
+  color: var(--ud-color-icon-secondary);
+  font-size: 24px;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.ud-upload__tile:hover {
+  border-color: var(--ud-color-brand);
+  color: var(--ud-color-brand-text);
+}
+
 .ud-upload__info {
   display: flex;
   flex: 1;

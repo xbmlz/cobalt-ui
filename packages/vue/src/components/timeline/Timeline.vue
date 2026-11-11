@@ -22,9 +22,9 @@ const props = withDefaults(defineProps<{
   direction: 'right',
   spacing: 'normal',
   collapseTail: 0,
-  collapseText: '收起',
+  collapseText: 'Collapse',
   // Figure copy: "It is unfolding."
-  loadingText: '正在展开',
+  loadingText: 'Expanding',
   collapseLoading: false,
 })
 
@@ -45,8 +45,8 @@ const hiddenCount = computed(() => Math.min(
 
 // Figure copy: "N nodes are collected" — same string for normal and hover.
 const expandLabel = computed(() => props.expandText
-  ? `${props.expandText} ${hiddenCount.value} 个节点`
-  : `已收起 ${hiddenCount.value} 个节点`)
+  ? `${props.expandText} ${hiddenCount.value} nodes`
+  : `Collapsed ${hiddenCount.value} nodes`)
 
 provide(TIMELINE_KEY, {
   direction: computed(() => props.direction),
@@ -121,7 +121,7 @@ watch(() => props.collapseLoading, (loading, was) => {
           <span>{{ props.loadingText }}</span>
           <Spin
             size="sm"
-            label="正在展开"
+            label="Expanding"
           />
         </template>
         <template v-else>

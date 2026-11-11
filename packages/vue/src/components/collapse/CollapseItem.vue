@@ -75,7 +75,7 @@ function onClick() {
         :aria-expanded="opened"
         @click="onClick"
       >
-        <span>{{ opened ? '收起' : '展开' }}</span>
+        <span>{{ opened ? 'Collapse' : 'Expand' }}</span>
         <ParkIcon
           class="ud-collapse__text-chevron"
           :icon="opened ? Up : Down"
@@ -105,7 +105,7 @@ function onClick() {
           <Spin
             v-if="loading"
             :size="10"
-            label="加载中"
+            label="Loading"
           />
           <ParkIcon
             v-else
@@ -124,7 +124,7 @@ function onClick() {
           <Spin
             v-if="loading"
             :size="16"
-            label="加载中"
+            label="Loading"
           />
           <ParkIcon
             v-else
@@ -142,14 +142,14 @@ function onClick() {
           class="ud-collapse__icon-btn"
           :disabled="disabled || loading"
           :aria-expanded="opened"
-          :aria-label="opened ? '收起' : '展开'"
+          :aria-label="opened ? 'Collapse' : 'Expand'"
           @click="onClick"
         >
           <span class="ud-collapse__icon">
             <Spin
               v-if="loading"
               :size="10"
-              label="加载中"
+              label="Loading"
             />
             <ParkIcon
               v-else
@@ -168,14 +168,14 @@ function onClick() {
           class="ud-collapse__icon-btn"
           :disabled="disabled || loading"
           :aria-expanded="opened"
-          :aria-label="opened ? '收起' : '展开'"
+          :aria-label="opened ? 'Collapse' : 'Expand'"
           @click="onClick"
         >
           <span class="ud-collapse__icon">
             <Spin
               v-if="loading"
               :size="16"
-              label="加载中"
+              label="Loading"
             />
             <ParkIcon
               v-else
@@ -202,7 +202,7 @@ function onClick() {
           <Spin
             v-if="loading"
             :size="10"
-            label="加载中"
+            label="Loading"
           />
           <ParkIcon
             v-else
@@ -221,7 +221,7 @@ function onClick() {
           <Spin
             v-if="loading"
             :size="16"
-            label="加载中"
+            label="Loading"
           />
           <ParkIcon
             v-else

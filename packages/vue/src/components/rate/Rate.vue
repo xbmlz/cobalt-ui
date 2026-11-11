@@ -20,9 +20,9 @@ const {
   readonly = false,
   showText = false,
   texts,
-  emptyText = '点击评分',
+  emptyText = 'Rate',
   icon = Star,
-  label = '评分',
+  label = 'Rating',
 } = defineProps<{
   count?: number
   allowHalf?: boolean
@@ -38,7 +38,13 @@ const {
 
 const model = defineModel<number>({ default: 0 })
 
-const DEFAULT_TEXTS = ['很差', '较差', '一般', '较好', '很好']
+const DEFAULT_TEXTS = [
+  'Very poor',
+  'Poor',
+  'Average',
+  'Good',
+  'Excellent',
+]
 
 const hover = shallowRef<number | null>(null)
 const items = computed(() => Array.from({ length: count }, (_, index) => index))
@@ -113,7 +119,7 @@ function fillPercent(index: number) {
         class="ud-rate__item"
         role="radio"
         :aria-checked="model === index + 1 || (allowHalf && model === index + 0.5)"
-        :aria-label="`${index + 1} 分`"
+        :aria-label="`${index + 1} star${index === 0 ? '' : 's'}`"
         :tabindex="interactive ? 0 : -1"
         @pointermove="onHover($event, index)"
         @pointerleave="hover = null"

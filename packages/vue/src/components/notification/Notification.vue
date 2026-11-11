@@ -112,7 +112,7 @@ function actionType(action: NotificationAction, index: number) {
       v-if="closable"
       type="button"
       class="ud-notification__close"
-      aria-label="关闭"
+      aria-label="Close"
       @click="emit('close')"
     >
       <ParkIcon :icon="Close" />

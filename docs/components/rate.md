@@ -52,7 +52,7 @@ Rate 用于展示评分，或为用户提供评分功能。已打分与未打分
 
 为了统一评分标准，悬停时需要即时显示当前分数的提示文字，选中后提示文字依然保留。默认文案为「很差 / 较差 / 一般 / 较好 / 很好」，可通过 `texts` 替换。
 
-- 未评分时显示 `emptyText`，默认「点击评分」。
+- 未评分时显示 `emptyText`，默认「Rate」。
 - 半星的提示与下一档全星一致：2.5 分显示 3 分的文案。
 - 文案超长时折行，保证完整显示，同时文案本身应尽量精简。
 
@@ -104,11 +104,11 @@ Rate 用于展示评分，或为用户提供评分功能。已打分与未打分
 | `clearable` | 再次点击当前分数是否清除 | `boolean` | `true` |
 | `showText` | 是否显示即时提示 | `boolean` | `false` |
 | `texts` | 各分数段的提示文案，索引 0 对应 1 分 | `string[]` | 很差 / 较差 / 一般 / 较好 / 很好 |
-| `emptyText` | 未评分时的提示文案 | `string` | `点击评分` |
+| `emptyText` | 未评分时的提示文案 | `string` | `'Rate'` |
 | `icon` | 自定义图标组件 | `Component` | 星形 |
 | `disabled` | 是否禁用 | `boolean` | `false` |
 | `readonly` | 是否只读 | `boolean` | `false` |
-| `label` | 评分组的 `aria-label` | `string` | `评分` |
+| `label` | 评分组的 `aria-label` | `string` | `'Rating'` |
 
 ### 键盘操作
 

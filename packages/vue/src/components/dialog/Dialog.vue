@@ -287,7 +287,7 @@ onBeforeUnmount(onAfterLeave)
               v-if="closable"
               type="button"
               class="ud-dialog__close"
-              aria-label="关闭"
+              aria-label="Close"
               @click="dismiss('close')"
             >
               <ParkIcon :icon="Close" />

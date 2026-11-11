@@ -108,7 +108,7 @@ onBeforeUnmount(() => {
   <nav
     ref="root"
     class="ud-breadcrumb"
-    aria-label="面包屑"
+    aria-label="Breadcrumb"
   >
     <ol class="ud-breadcrumb__list">
       <template
@@ -122,7 +122,7 @@ onBeforeUnmount(() => {
           <button
             type="button"
             class="ud-breadcrumb__more"
-            aria-label="展开隐藏层级"
+            aria-label="Show hidden levels"
             @pointerenter="showTray"
             @pointerleave="hideTray"
           >

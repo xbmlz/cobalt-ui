@@ -146,7 +146,7 @@ defineExpose({ focus })
             v-if="clearable && !resolvedDisabled && !resolvedReadonly && model"
             type="button"
             class="ud-input__clear"
-            aria-label="清除"
+            aria-label="Clear"
             @mousedown.prevent
             @click="clear"
           >

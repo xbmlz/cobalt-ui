@@ -189,7 +189,7 @@ defineExpose({ focus, clear })
           autocomplete="one-time-code"
           maxlength="1"
           :disabled="disabled"
-          :aria-label="`第 ${index + 1} 位`"
+          :aria-label="`Digit ${index + 1}`"
           @mousedown="onCellMouseDown($event, index)"
           @keydown="onKeydown"
           @paste="onPaste"

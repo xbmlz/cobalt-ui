@@ -20,12 +20,17 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [Button 按钮](/components/button) | 基础按钮、按钮组、分裂按钮、图标和尺寸 |
 | [Input 输入框](/components/input) | 文本、数字、多行、验证码输入与输入组 |
 | [Select 选择器](/components/select) | 单选、多选、搜索与状态 |
+| [Cascader 级联选择](/components/cascader) | 基础 / 任意级、单选 / 多选与全路径回显 |
+| [TreeSelect 树选择](/components/tree-select) | 基础 / 勾选型、单选 / 多选、搜索与已选层级回显 |
+| [Transfer 穿梭框](/components/transfer) | 双栏穿梭、搜索、全选、清空与已选项移除 |
 | [Checkbox 多选框](/components/checkbox) | 独立选项与多选框组 |
 | [Radio 单选框](/components/radio) | 单选组与按钮样式 |
 | [Switch 开关](/components/switch) | 布尔状态切换 |
 | [Slider 滑块](/components/slider) | 单滑块、双滑块、竖向与节点 |
 | [Rate 评分](/components/rate) | 星级评分、半星、即时提示与自定义图标 |
 | [Stepper 步进器](/components/stepper) | 整数增减、边界禁用、步长与长按 |
+| [Upload 上传](/components/upload) | 选择、拖拽与图片墙上传，格式 / 大小 / 数量校验、预览与重试 |
+| [ColorPicker 颜色选择器](/components/color-picker) | 全量 / 限量色板、自定义色相与色值、取消颜色 |
 
 ## 数据显示
 
@@ -40,16 +45,35 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [Tooltip 文字提示](/components/tooltip) | 悬停解释操作或补充信息 |
 | [Popover 气泡卡片](/components/popover) | 悬停或点击浮出标题、操作与复杂内容 |
 | [Collapse 折叠面板](/components/collapse) | 折叠或展开相关内容，含文本展开/收起 |
+| [Empty 空状态](/components/empty) | 空数据、无结果与初始化引导，尺寸与操作按钮 |
+| [Placeholder 占位符](/components/placeholder) | 默认图片与加载失败占位、尺寸与颜色 |
+| [ImageViewer 图片预览](/components/image-viewer) | 浮层预览、翻页、缩放、旋转、下载与自定义操作 |
 
 ## 导航
 
 | 组件 | 说明 |
 | --- | --- |
+| [Anchor 锚点](/components/anchor) | 页内快速定位，标准 / 层级、定位线与加载状态 |
+| [NavigationMenu 导航菜单](/components/navigation-menu) | 顶部 / 侧边导航，层级菜单、徽标、更多与收起 |
+| [ScrollBar 滚动条](/components/scroll-bar) | 垂直 / 水平 / 双轴、常驻显示与描边型滚动条 |
 | [Steps 步骤条](/components/steps) | 引导按步骤完成任务，基础 / 简单，横纵向 |
 | [Pagination 分页](/components/pagination) | 普通 / 小型分页，总量、每页条数与跳转 |
 | [Breadcrumb 面包屑](/components/breadcrumb) | 层级路径、超长折叠与单层级省略 |
 | [Dropdown 下拉菜单](/components/dropdown) | 悬停 / 点击 / 右键，级联与分组操作列表 |
 
+## 反馈
+
+| 组件 | 说明 |
+| --- | --- |
+| [Dialog 对话框](/components/dialog) | 模态确认、状态图标、自定义内容、尺寸、自适应与嵌套 |
+| [Drawer 抽屉](/components/drawer) | 覆盖 / 挤压、模态、尺寸、标题操作、Tabs 与操作区对齐 |
+| [Notice 常驻提示](/components/notice) | 四种类型、标题与操作、居中、通栏与文本截断 |
+| [Notification 通知提醒框](/components/notification) | 命令式调用、自动关闭、操作按钮、色条与自定义布局 |
+| [Progress 进度条](/components/progress) | 线性与圆形、成功 / 失败、不确定进度与自定义文案 |
+| [Toast 全局提示](/components/toast) | 五种类型、显示时长、操作与关闭、多条合并 |
+| [Spin 加载中](/components/spin) | 尺寸、描述、颜色、延迟显示与蒙层加载 |
+| [Skeleton 骨架屏](/components/skeleton) | 文本与形状占位、卡片组合与渐进式加载 |
+
 ## 规划中
 
-以下组件已在 `packages/vue` 中实现，但文档页尚未补齐：Dialog、Drawer、Notice、Notification、Progress、Spin / Skeleton、Empty、Placeholder、ImageViewer、Anchor、NavigationMenu、ScrollBar、Cascader、TreeSelect、Transfer、Upload、ColorPicker。
+所有已实现组件均已有文档页。

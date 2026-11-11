@@ -17,7 +17,7 @@ const {
   placement = 'bottom-start',
   menuWidth,
   block = false,
-  ariaLabel = '更多操作',
+  ariaLabel = 'More actions',
 } = defineProps<{
   text?: string
   type?: ButtonType

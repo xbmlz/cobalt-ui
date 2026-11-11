@@ -46,7 +46,7 @@ const jumperShown = computed(() => passed('showJumper'))
 const jumperDisabled = computed(() => props.disabled || pageCount.value <= 1)
 const sizeOptions = computed(() => props.pageSizes.map(size => ({
   value: String(size),
-  label: `${size} 条/页`,
+  label: `${size} / page`,
 })))
 const sizeValue = computed({
   get: () => String(pageSize.value),
@@ -111,17 +111,17 @@ function jumpWidth() {
   <nav
     class="ud-pagination"
     :class="{ 'ud-pagination--sm': compact }"
-    aria-label="分页"
+    aria-label="Pagination"
   >
     <span
       v-if="totalShown"
       class="ud-pagination__total"
-    >共 {{ total }} 条</span>
+    >Total {{ total }} items</span>
     <div class="ud-pagination__pager">
       <button
         type="button"
         class="ud-pagination__btn"
-        aria-label="上一页"
+        aria-label="Previous page"
         :disabled="disabled || page <= 1"
         @click="go(page - 1)"
       >
@@ -146,7 +146,7 @@ function jumpWidth() {
           v-else
           type="button"
           class="ud-pagination__btn"
-          :aria-label="entry.kind === 'next-more' ? '向后 5 页' : '向前 5 页'"
+          :aria-label="entry.kind === 'next-more' ? 'Next 5 pages' : 'Previous 5 pages'"
           :disabled="disabled"
           @pointerenter="moreHover = entry.kind"
           @pointerleave="moreHover = ''"
@@ -158,7 +158,7 @@ function jumpWidth() {
       <button
         type="button"
         class="ud-pagination__btn"
-        aria-label="下一页"
+        aria-label="Next page"
         :disabled="disabled || page >= pageCount"
         @click="go(page + 1)"
       >
@@ -177,7 +177,7 @@ function jumpWidth() {
       v-if="jumperShown"
       class="ud-pagination__jumper"
     >
-      跳转至
+      Go to
       <input
         class="ud-pagination__jump"
         inputmode="numeric"
@@ -188,7 +188,7 @@ function jumpWidth() {
         @input="onDraft"
         @keydown.enter.prevent="commit"
       >
-      页
+      page
     </label>
   </nav>
 </template>

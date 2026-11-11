@@ -88,13 +88,13 @@
 }
 
 /* Measured at 2x: tags inset 4px from the left edge, while the arrow keeps the 12px text inset. */
-.ud-tree-select--multiple .ud-tree-select__field {
+.ud-tree-select--tags .ud-tree-select__field {
   height: auto;
   min-height: var(--ud-tree-select-height);
   padding: 3px 12px 3px 3px;
 }
 
-.ud-tree-select--multiple .ud-tree-select__suffix {
+.ud-tree-select--tags .ud-tree-select__suffix {
   position: sticky;
   top: 0;
   align-self: flex-start;

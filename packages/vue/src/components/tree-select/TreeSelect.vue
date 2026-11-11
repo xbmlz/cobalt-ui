@@ -30,9 +30,9 @@ const {
   required = false,
   clearable = false,
   label,
-  placeholder = '请选择',
+  placeholder = 'Select',
   message,
-  emptyText = '无选项',
+  emptyText = 'No options',
 } = defineProps<{
   options: TreeOption[]
   multiple?: boolean
@@ -100,6 +100,7 @@ const displayValues = computed(() => selectedValues.value.filter((value) => {
   return !path.slice(0, -1).some(node => selectedValues.value.includes(node.value))
 }))
 
+const hasTags = computed(() => multiple && displayValues.value.length > 0)
 const showClear = computed(() => clearable && selectedValues.value.length > 0 && !resolvedDisabled.value && !resolvedReadonly.value)
 
 function labelOf(value: string) {
@@ -244,6 +245,12 @@ function onRow(row: TreeRow) {
     return
   }
   model.value = option.value
+  if (hasChildren(option)) {
+    const next = new Set(expanded.value)
+    next.add(option.value)
+    expanded.value = next
+    return
+  }
   closePanel()
 }
 
@@ -284,6 +291,7 @@ watch(() => options, () => {
         'ud-tree-select--error': resolvedError,
         'ud-tree-select--open': open,
         'ud-tree-select--multiple': multiple,
+        'ud-tree-select--tags': hasTags,
       },
     ]"
   >
@@ -329,7 +337,7 @@ watch(() => options, () => {
             v-if="!resolvedDisabled && !resolvedReadonly"
             type="button"
             class="ud-tree-select__tag-remove"
-            :aria-label="`移除${labelOf(value)}`"
+            :aria-label="`Remove ${labelOf(value)}`"
             @click="remove($event, value)"
           >
             <ParkIcon :icon="Close" />
@@ -341,7 +349,7 @@ watch(() => options, () => {
           v-if="showClear"
           type="button"
           class="ud-tree-select__clear"
-          aria-label="清除"
+          aria-label="Clear"
           @click="clear"
         >
           <ParkIcon
@@ -371,7 +379,7 @@ watch(() => options, () => {
             ref="search"
             class="ud-tree-select__search-input"
             :value="query"
-            placeholder="搜索"
+            placeholder="Search"
             @click.stop
             @input="onSearch"
             @keydown.escape.prevent="closePanel"

@@ -141,7 +141,7 @@ function onClose(event: MouseEvent) {
       v-if="closable"
       type="button"
       class="ud-tag__close"
-      aria-label="移除"
+      aria-label="Remove"
       :disabled="disabled"
       @click="onClose"
     >

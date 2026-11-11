@@ -59,7 +59,7 @@ watch(
 
 const typeError = computed(() => text.value !== '' && !COMPLETE_NUMBER.test(text.value) && !PARTIAL_NUMBER.test(text.value))
 const invalid = computed(() => resolvedError.value || typeError.value)
-const shownMessage = computed(() => (typeError.value ? '输入类型错误' : message))
+const shownMessage = computed(() => (typeError.value ? 'Invalid input type' : message))
 
 const upDisabled = computed(
   () => resolvedDisabled.value || resolvedReadonly.value || (max != null && model.value != null && model.value >= max),
@@ -172,7 +172,7 @@ defineExpose({ focus })
         <button
           type="button"
           class="ud-input__step"
-          aria-label="增加"
+          aria-label="Increase"
           :disabled="upDisabled"
           @mousedown.prevent
           @click="stepBy(1)"
@@ -182,7 +182,7 @@ defineExpose({ focus })
         <button
           type="button"
           class="ud-input__step"
-          aria-label="减少"
+          aria-label="Decrease"
           :disabled="downDisabled"
           @mousedown.prevent
           @click="stepBy(-1)"

@@ -17,13 +17,15 @@ import { allChecked, chosenItems, matchingItems } from './state'
  */
 const {
   data,
-  titles = ['全部选项', '已选'],
+  titles = ['All options', 'Selected'],
   searchable = false,
   height = 320,
   disabled = false,
-  leftEmptyText = '无数据',
-  rightEmptyText = '暂无已选项',
+  leftEmptyText = 'No data',
+  rightEmptyText = 'No items selected',
   label,
+  searchPlaceholder = 'Search',
+  clearText = 'Clear',
 } = defineProps<{
   data: TransferItem[]
   titles?: [string, string]
@@ -33,6 +35,8 @@ const {
   leftEmptyText?: string
   rightEmptyText?: string
   label?: string
+  searchPlaceholder?: string
+  clearText?: string
 }>()
 
 const model = defineModel<string[]>({
@@ -119,8 +123,8 @@ function clear() {
             />
             <input
               class="ud-transfer__search-input"
-              aria-label="搜索全部选项"
-              placeholder="搜索"
+              :aria-label="searchPlaceholder"
+              :placeholder="searchPlaceholder"
               :value="leftQuery"
               :disabled="disabled"
               @input="leftQuery = ($event.target as HTMLInputElement).value"
@@ -179,11 +183,11 @@ function clear() {
           <button
             type="button"
             class="ud-transfer__clear"
-            aria-label="清空已选"
+            :aria-label="clearText"
             :disabled="disabled || !selected.length"
             @click="clear"
           >
-            清空
+            {{ clearText }}
           </button>
         </div>
         <div class="ud-transfer__list ud-transfer__list--selected">
@@ -203,7 +207,7 @@ function clear() {
             <button
               type="button"
               class="ud-transfer__remove"
-              :aria-label="`移除${item.label}`"
+              :aria-label="`Remove ${item.label}`"
               :disabled="disabled || item.disabled"
               @click="removeKey(item.key)"
             >

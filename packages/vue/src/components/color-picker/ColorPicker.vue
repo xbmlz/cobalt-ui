@@ -22,7 +22,7 @@ const {
   allowNoColor = false,
   disabled = false,
   size = 'md',
-  placeholder = '选择颜色',
+  placeholder = 'Select color',
   label,
   remember = true,
   storageKey,
@@ -366,7 +366,7 @@ function onChannel(channel: 'r' | 'g' | 'b', event: Event) {
               type="range"
               min="0"
               max="360"
-              aria-label="色相"
+              aria-label="Hue"
               :value="Math.round(hue)"
               @input="onHue"
             >
@@ -377,7 +377,7 @@ function onChannel(channel: 'r' | 'g' | 'b', event: Event) {
               <input
                 class="ud-color-picker__value"
                 :value="hexDraft || preview.toUpperCase()"
-                aria-label="HEX 色值"
+                aria-label="HEX value"
                 @focus="selectText"
                 @input="onHexInput"
                 @change="onHexCommit"
@@ -409,7 +409,7 @@ function onChannel(channel: 'r' | 'g' | 'b', event: Event) {
               v-if="allowNoColor"
               type="button"
               class="ud-color-picker__swatch is-none"
-              aria-label="取消颜色"
+              aria-label="Clear color"
               @click="clear"
             />
             <button
@@ -438,7 +438,7 @@ function onChannel(channel: 'r' | 'g' | 'b', event: Event) {
             v-if="recent.length"
             class="ud-color-picker__recent"
           >
-            <span class="ud-color-picker__recent-label">最近使用</span>
+            <span class="ud-color-picker__recent-label">Recently used</span>
             <div class="ud-color-picker__recent-list">
               <button
                 v-for="swatch in recent"
@@ -447,7 +447,7 @@ function onChannel(channel: 'r' | 'g' | 'b', event: Event) {
                 class="ud-color-picker__swatch"
                 :class="{ 'is-light': isLight(swatch), 'is-selected': isSelected(swatch) }"
                 :style="{ background: swatch }"
-                :aria-label="`最近使用 ${swatch}`"
+                :aria-label="`Recently used ${swatch}`"
                 @click="pick(swatch)"
               >
                 <ParkIcon
@@ -469,7 +469,7 @@ function onChannel(channel: 'r' | 'g' | 'b', event: Event) {
               @click="openCustom"
             >
               <span class="ud-color-picker__rainbow" />
-              <span class="ud-color-picker__more-text">自定义颜色</span>
+              <span class="ud-color-picker__more-text">Custom color</span>
               <ParkIcon
                 class="ud-color-picker__more-arrow"
                 :icon="Right"

@@ -108,6 +108,7 @@
 
 .ud-color-picker__panel {
   /* The panel is teleported to the body, so it must restate the variables and type it uses. */
+  --ud-color-picker-panel-shadow: var(--ud-shadow-down-s5);
   --ud-color-picker-panel-padding: 12px;
   --ud-color-picker-swatch: 20px;
   --ud-color-picker-swatch-gap: 8px;
@@ -127,7 +128,7 @@
   padding: var(--ud-color-picker-panel-padding);
   border-radius: var(--ud-radius-m);
   background: var(--ud-color-bg-white);
-  box-shadow: var(--ud-shadow-down-s2);
+  box-shadow: var(--ud-color-picker-panel-shadow);
   color: var(--ud-color-text);
   font-family: var(--ud-font-family);
   font-size: var(--ud-font-size-body);
