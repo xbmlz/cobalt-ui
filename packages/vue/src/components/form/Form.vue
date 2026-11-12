@@ -1,0 +1,161 @@
+<script setup lang="ts">
+import type { InputSize } from '../input/types'
+import type { FormErrors, FormField, FormGap, FormLayout, FormRule, FormRules, FormValidateTrigger } from './types'
+import { computed, provide, reactive } from 'vue'
+import { FORM_CONTEXT } from './context'
+import { clearFieldErrors, getValueByPath, normalizeRules, validateRules } from './validation'
+
+const {
+  rules,
+  layout = 'vertical',
+  size,
+  columns = 1,
+  gap = 'default',
+  validateTrigger = 'blur',
+  labelWidth = '120px',
+} = defineProps<{
+  rules?: FormRules
+  layout?: FormLayout
+  size?: InputSize
+  columns?: 1 | 2 | 3 | 4
+  gap?: FormGap
+  validateTrigger?: FormValidateTrigger
+  labelWidth?: string | number
+}>()
+
+const emit = defineEmits<{
+  submit: [value: Record<string, unknown>]
+  invalid: [errors: FormErrors]
+}>()
+
+const model = defineModel<Record<string, unknown>>({
+  default: () => ({}),
+})
+const errors = reactive<FormErrors>({})
+const fields = new Map<string, FormField>()
+const labelWidthValue = computed(() => typeof labelWidth === 'number'
+  ? `${labelWidth}px`
+  : labelWidth)
+const fieldsStyle = computed<Record<string, string>>(() => ({
+  '--ud-form-columns': String(columns),
+  '--ud-form-label-width': labelWidthValue.value,
+}))
+
+function replaceErrors(next: FormErrors) {
+  for (const key of Object.keys(errors))
+    delete errors[key]
+  Object.assign(errors, next)
+}
+
+function registerField(field: FormField) {
+  fields.set(field.prop, field)
+}
+
+function unregisterField(field: FormField) {
+  if (fields.get(field.prop) !== field)
+    return
+  fields.delete(field.prop)
+  clearFieldErrors(errors, field.prop)
+}
+
+function getRules(prop: string): FormRule[] {
+  return normalizeRules(rules?.[prop])
+}
+
+async function validateField(prop: string, trigger: FormValidateTrigger = 'submit'): Promise<boolean> {
+  const field = fields.get(prop)
+  if (field)
+    return field.validate(trigger)
+
+  const fieldRules = getRules(prop)
+  if (!fieldRules.length)
+    return true
+
+  const message = await validateRules(fieldRules, getValueByPath(model.value, prop), {
+    trigger,
+    fallbackTrigger: validateTrigger,
+    label: prop,
+  })
+  if (message)
+    errors[prop] = message
+  else
+    clearFieldErrors(errors, prop)
+  return !message
+}
+
+async function validate(): Promise<boolean> {
+  const registered = [
+    ...fields.values(),
+  ]
+  const orphanProps = Object.keys(rules ?? {}).filter(prop => !fields.has(prop))
+  const results = await Promise.all([
+    ...registered.map(field => field.validate('submit')),
+    ...orphanProps.map(prop => validateField(prop, 'submit')),
+  ])
+  return results.every(Boolean)
+}
+
+function clearValidate(prop?: string) {
+  if (!prop) {
+    replaceErrors({})
+    return
+  }
+  const field = fields.get(prop)
+  if (field) {
+    field.clearValidate()
+    return
+  }
+  clearFieldErrors(errors, prop)
+}
+
+async function onSubmit(event: Event) {
+  event.preventDefault()
+  const valid = await validate()
+  if (valid)
+    emit('submit', { ...model.value })
+  else
+    emit('invalid', { ...errors })
+}
+
+provide(FORM_CONTEXT, {
+  size: computed(() => size),
+  layout: computed(() => layout),
+  validateTrigger: computed(() => validateTrigger),
+  errors,
+  getValue: (prop: string) => getValueByPath(model.value, prop),
+  getRules,
+  registerField,
+  unregisterField,
+  validateField,
+  clearValidate,
+})
+
+defineExpose({
+  validate,
+  validateField,
+  clearValidate,
+  errors,
+})
+</script>
+
+<template>
+  <form
+    class="ud-form"
+    :class="[`ud-form--${layout}`, `ud-form--${gap}`]"
+    novalidate
+    @submit="onSubmit"
+  >
+    <div
+      class="ud-form__fields"
+      :style="fieldsStyle"
+    >
+      <slot />
+    </div>
+    <div
+      v-if="$slots.actions"
+      class="ud-form__actions"
+    >
+      <slot name="actions" />
+    </div>
+  </form>
+</template>

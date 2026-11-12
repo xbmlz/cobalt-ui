@@ -2,6 +2,7 @@
 import type { UploadFile, UploadHandlers, UploadListType, UploadSize } from './types'
 import { Close, FileExcel, FileJpg, FileMusic, FilePdf, FilePpt, FileText, FileWord, FileZip, Plus } from '@icon-park/vue-next'
 import { computed, onBeforeUnmount, shallowRef, useTemplateRef } from 'vue'
+import { useComponentDensity, useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import { ImageViewer } from '../imageviewer'
 import { formatSize, matchesAccept } from './format'
@@ -19,7 +20,7 @@ const {
   maxCount,
   maxSize,
   listType = 'text',
-  size = 'normal',
+  size,
   action,
   headers,
   withCredentials = false,
@@ -33,10 +34,10 @@ const {
   showFileIcon = false,
   tip,
   fieldName = 'file',
-  placeholder = 'Click or drag files here to upload',
-  buttonText = 'Choose file',
+  placeholder,
+  buttonText,
   label,
-  emptyText = 'No files yet',
+  emptyText,
 } = defineProps<{
   accept?: string
   multiple?: boolean
@@ -69,6 +70,18 @@ const {
 }>()
 
 const emit = defineEmits<{ preview: [file: UploadFile] }>()
+const locale = useLocale()
+const resolvedDensity = useComponentDensity('Upload', {
+  local: () => size === 'small'
+    ? 'compact'
+    : size === 'normal'
+      ? 'default'
+      : undefined,
+  fallback: 'default',
+})
+const resolvedPlaceholder = computed(() => placeholder ?? locale.value.upload.placeholder)
+const resolvedButtonText = computed(() => buttonText ?? locale.value.upload.button)
+const resolvedEmptyText = computed(() => emptyText ?? locale.value.upload.empty)
 
 const files = defineModel<UploadFile[]>({
   default: () => [],
@@ -177,7 +190,7 @@ function upload(file: UploadFile) {
     else
       handlers.onError(`Upload failed (${request.status})`)
   }
-  request.onerror = () => handlers.onError('Network error')
+  request.onerror = () => handlers.onError(locale.value.upload.networkError)
   request.send(form)
 }
 
@@ -320,7 +333,7 @@ onBeforeUnmount(() => {
     :class="{
       'ud-upload--disabled': disabled,
       'ud-upload--full': full,
-      'ud-upload--small': size === 'small',
+      'ud-upload--small': resolvedDensity === 'compact',
       'ud-upload--actions-hover': actionsOnHover,
     }"
     @dragover.prevent="onRootDragOver"
@@ -344,7 +357,7 @@ onBeforeUnmount(() => {
       @dragleave="onDragLeave"
       @drop.prevent="onDrop"
     >
-      <span class="ud-upload__drop-text">{{ full ? 'Upload limit reached' : placeholder }}</span>
+      <span class="ud-upload__drop-text">{{ full ? locale.upload.limitReached : resolvedPlaceholder }}</span>
       <span
         v-if="tip"
         class="ud-upload__drop-hint"
@@ -357,7 +370,7 @@ onBeforeUnmount(() => {
       :disabled="!canSelect"
       @click="pick"
     >
-      {{ buttonText }}
+      {{ resolvedButtonText }}
     </button>
     <input
       ref="input"
@@ -449,7 +462,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="ud-upload__remove"
-          :aria-label="`Remove ${file.name}`"
+          :aria-label="locale.upload.remove(file.name)"
           @click.stop="remove(file.uid)"
         >
           <ParkIcon :icon="Close" />
@@ -459,7 +472,7 @@ onBeforeUnmount(() => {
         v-if="listType === 'picture' && canSelect"
         type="button"
         class="ud-upload__tile"
-        :aria-label="buttonText"
+        :aria-label="resolvedButtonText"
         @click.stop="pick"
       >
         <ParkIcon :icon="Plus" />
@@ -469,7 +482,7 @@ onBeforeUnmount(() => {
       v-else-if="!drag && listType !== 'picture'"
       class="ud-upload__empty"
     >
-      {{ emptyText }}
+      {{ resolvedEmptyText }}
     </p>
     <ImageViewer
       v-if="canPreviewImage"

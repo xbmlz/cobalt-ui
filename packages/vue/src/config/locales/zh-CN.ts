@@ -1,0 +1,141 @@
+import type { LocaleMessages } from '../types'
+
+export const zhCN: LocaleMessages = {
+  name: 'zh-CN',
+  common: {
+    close: '关闭',
+    clear: '清除',
+    remove: '移除',
+    search: '搜索',
+    loading: '加载中',
+    ok: '确定',
+    cancel: '取消',
+    previous: '上一页',
+    next: '下一页',
+    more: '更多',
+    expand: '展开',
+    collapse: '收起',
+    increase: '增加',
+    decrease: '减少',
+    moreActions: '更多操作',
+  },
+  input: {
+    clear: '清除',
+  },
+  inputNumber: {
+    invalid: '输入格式不正确',
+  },
+  inputChars: {
+    digit: index => `第 ${index} 位`,
+  },
+  select: {
+    placeholder: '请选择',
+    empty: '暂无选项',
+    noResults: '无匹配结果',
+    remove: label => `移除${label}`,
+  },
+  pagination: {
+    label: '分页',
+    total: total => `共 ${total} 条`,
+    perPage: size => `每页 ${size} 条`,
+    previous: '上一页',
+    next: '下一页',
+    nextPages: count => `后 ${count} 页`,
+    previousPages: count => `前 ${count} 页`,
+  },
+  tag: {
+    remove: '移除',
+  },
+  tabs: {
+    close: '关闭标签页',
+    scrollLeft: '向左滚动',
+    scrollRight: '向右滚动',
+    more: '更多标签页',
+    add: '添加标签页',
+  },
+  upload: {
+    placeholder: '点击或拖拽文件到此处上传',
+    button: '选择文件',
+    empty: '暂无文件',
+    limitReached: '已达到上传数量上限',
+    networkError: '网络异常',
+    remove: name => `移除${name}`,
+  },
+  breadcrumb: {
+    label: '面包屑',
+    showHidden: '显示隐藏层级',
+  },
+  collapse: {
+    expand: '展开',
+    collapse: '收起',
+  },
+  colorPicker: {
+    placeholder: '选择颜色',
+    hue: '色相',
+    hex: 'HEX 值',
+    clear: '清除颜色',
+    recent: '最近使用',
+    recentlyUsed: swatch => `最近使用 ${swatch}`,
+  },
+  imageViewer: {
+    label: '图片预览',
+    noImage: '暂无图片',
+    zoomOut: '缩小',
+    zoomIn: '放大',
+    actualSize: '按 1:1 显示',
+    fit: '适应窗口',
+    rotate: '逆时针旋转',
+    download: '下载',
+  },
+  slider: {
+    minimum: '最小值',
+    maximum: '最大值',
+    value: '数值',
+  },
+  navigationMenu: {
+    label: '导航菜单',
+    more: '更多',
+    expandSidebar: '展开侧栏',
+    collapseSidebar: '收起侧栏',
+  },
+  progress: {
+    label: '进度',
+  },
+  spin: {
+    label: '加载中',
+  },
+  anchor: {
+    loading: '加载中',
+    failure: '加载失败',
+  },
+  timeline: {
+    collapse: '收起',
+    loading: '展开中',
+    collapsed: count => `已收起 ${count} 个节点`,
+    count: count => `${count} 个节点`,
+  },
+  rate: {
+    label: '评分',
+    empty: '评分',
+    star: index => `${index} 星`,
+    texts: [
+      '很差',
+      '较差',
+      '一般',
+      '较好',
+      '很好',
+    ],
+  },
+  transfer: {
+    search: '搜索',
+    clear: '清除',
+    allOptions: '全部选项',
+    selected: '已选',
+    noData: '暂无数据',
+    noSelection: '尚未选择',
+    remove: label => `移除${label}`,
+  },
+  avatar: {
+    more: count => `还有 ${count} 个`,
+  },
+}

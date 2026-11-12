@@ -2,6 +2,7 @@
 import type { SliderMarks } from './types'
 import { useEventListener } from '@vueuse/core'
 import { computed, onMounted, shallowRef, useTemplateRef } from 'vue'
+import { useLocale } from '../../config'
 import { clampNumber } from '../input/number'
 
 /*
@@ -35,6 +36,7 @@ const {
 }>()
 
 const model = defineModel<number | [number, number]>({ default: 0 })
+const locale = useLocale()
 
 const trackRef = useTemplateRef<HTMLElement>('track')
 const dragging = shallowRef<number | null>(null)
@@ -257,7 +259,7 @@ const bubbleText = computed(() => (labelFormatter
         class="ud-slider__thumb"
         :style="thumbStyle(index)"
         role="slider"
-        :aria-label="isRange ? (index === 0 ? 'Minimum' : 'Maximum') : (label ?? 'Value')"
+        :aria-label="isRange ? (index === 0 ? locale.slider.minimum : locale.slider.maximum) : (label ?? locale.slider.value)"
         :aria-valuenow="pair[isRange ? index : 0]"
         :aria-valuemin="min"
         :aria-valuemax="max"

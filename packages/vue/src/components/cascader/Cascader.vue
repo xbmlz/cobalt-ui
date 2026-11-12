@@ -4,6 +4,7 @@ import type { CascaderOption } from './types'
 import { Check, Close, CloseOne, Down, Right, Up } from '@icon-park/vue-next'
 import { useEventListener } from '@vueuse/core'
 import { computed, inject, nextTick, onMounted, shallowRef, useTemplateRef } from 'vue'
+import { useComponentSize, useLocale } from '../../config'
 import CheckBox from '../../internal/check-box.vue'
 import ParkIcon from '../../internal/park-icon.vue'
 import { placePanel } from '../../internal/placement'
@@ -25,14 +26,14 @@ const {
   changeOnSelect = false,
   showPath = false,
   separator = '/',
-  size = 'md',
+  size,
   disabled = false,
   readonly = false,
   error = false,
   required = false,
   clearable = false,
   label,
-  placeholder = 'Select',
+  placeholder,
   message,
 } = defineProps<{
   options: CascaderOption[]
@@ -54,7 +55,13 @@ const {
 const model = defineModel<string | string[] | null>({ default: null })
 
 const group = inject(INPUT_GROUP, undefined)
-const resolvedSize = computed(() => group?.size.value ?? size)
+const locale = useLocale()
+const resolvedPlaceholder = computed(() => placeholder ?? locale.value.select.placeholder)
+const resolvedSize = useComponentSize('Cascader', {
+  local: () => size,
+  context: group?.size,
+  fallback: 'md',
+})
 const resolvedDisabled = computed(() => disabled || (group?.disabled.value ?? false))
 const resolvedReadonly = computed(() => readonly || (group?.readonly.value ?? false))
 const resolvedError = computed(() => error || (group?.error.value ?? false))
@@ -334,7 +341,7 @@ function clear(event: MouseEvent) {
           v-if="!hasTags"
           class="ud-cascader__value"
           :class="{ 'is-placeholder': !selectedValues.length }"
-        >{{ display || placeholder }}</span>
+        >{{ display || resolvedPlaceholder }}</span>
         <span
           v-else
           class="ud-cascader__tags"
@@ -349,7 +356,7 @@ function clear(event: MouseEvent) {
               v-if="!resolvedDisabled && !resolvedReadonly"
               type="button"
               class="ud-cascader__tag-remove"
-              :aria-label="`Remove ${labelOf(value)}`"
+              :aria-label="locale.select.remove(labelOf(value))"
               @click.stop="removeValue(value)"
             >
               <ParkIcon :icon="Close" />
@@ -361,7 +368,7 @@ function clear(event: MouseEvent) {
             v-if="showClear"
             type="button"
             class="ud-cascader__clear"
-            aria-label="Clear"
+            :aria-label="locale.common.clear"
             @click="clear"
           >
             <ParkIcon

@@ -2,6 +2,7 @@
 import type { AnchorItem } from './types'
 import { useEventListener } from '@vueuse/core'
 import { computed, onBeforeUnmount, onMounted, shallowRef } from 'vue'
+import { useLocale } from '../../config'
 
 /*
  * Specified in anchor.md: titles are 14px, the column is 200px wide and never wider
@@ -30,6 +31,7 @@ const {
 }>()
 
 const emit = defineEmits<{ retry: [] }>()
+const locale = useLocale()
 
 const active = shallowRef('')
 let scrollPollTimer: ReturnType<typeof setTimeout> | undefined
@@ -200,14 +202,14 @@ function go(key: string) {
         class="ud-anchor__spinner"
         aria-hidden="true"
       />
-      <span>Loading</span>
+      <span>{{ locale.anchor.loading }}</span>
     </div>
     <div
       v-else-if="failed"
       class="ud-anchor__failure"
       role="alert"
     >
-      <span>Failed to load</span>
+      <span>{{ locale.anchor.failure }}</span>
       <button
         type="button"
         class="ud-anchor__retry"

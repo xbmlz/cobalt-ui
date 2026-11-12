@@ -4,6 +4,7 @@ import type { TreeCheckState, TreeOption, TreeRow } from './types'
 import { Close, CloseOne, Down, Right } from '@icon-park/vue-next'
 import { useEventListener } from '@vueuse/core'
 import { computed, inject, nextTick, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { useComponentSize, useLocale } from '../../config'
 import CheckBox from '../../internal/check-box.vue'
 import ParkIcon from '../../internal/park-icon.vue'
 import { placePanel } from '../../internal/placement'
@@ -23,16 +24,16 @@ const {
   multiple = false,
   checkable = false,
   searchable = false,
-  size = 'md',
+  size,
   disabled = false,
   readonly = false,
   error = false,
   required = false,
   clearable = false,
   label,
-  placeholder = 'Select',
+  placeholder,
   message,
-  emptyText = 'No options',
+  emptyText,
 } = defineProps<{
   options: TreeOption[]
   multiple?: boolean
@@ -53,7 +54,14 @@ const {
 const model = defineModel<string | string[] | null>({ default: null })
 
 const group = inject(INPUT_GROUP, undefined)
-const resolvedSize = computed(() => group?.size.value ?? size)
+const locale = useLocale()
+const resolvedPlaceholder = computed(() => placeholder ?? locale.value.select.placeholder)
+const resolvedEmptyText = computed(() => emptyText ?? locale.value.select.empty)
+const resolvedSize = useComponentSize('TreeSelect', {
+  local: () => size,
+  context: group?.size,
+  fallback: 'md',
+})
 const resolvedDisabled = computed(() => disabled || (group?.disabled.value ?? false))
 const resolvedReadonly = computed(() => readonly || (group?.readonly.value ?? false))
 const resolvedError = computed(() => error || (group?.error.value ?? false))
@@ -322,7 +330,7 @@ watch(() => options, () => {
         v-if="!multiple || !displayValues.length"
         class="ud-tree-select__value"
         :class="{ 'is-placeholder': !displayValues.length }"
-      >{{ displayValues.length ? labelOf(displayValues[0]!) : placeholder }}</span>
+      >{{ displayValues.length ? labelOf(displayValues[0]!) : resolvedPlaceholder }}</span>
       <span
         v-else
         class="ud-tree-select__tags"
@@ -337,7 +345,7 @@ watch(() => options, () => {
             v-if="!resolvedDisabled && !resolvedReadonly"
             type="button"
             class="ud-tree-select__tag-remove"
-            :aria-label="`Remove ${labelOf(value)}`"
+            :aria-label="locale.select.remove(labelOf(value))"
             @click="remove($event, value)"
           >
             <ParkIcon :icon="Close" />
@@ -349,7 +357,7 @@ watch(() => options, () => {
           v-if="showClear"
           type="button"
           class="ud-tree-select__clear"
-          aria-label="Clear"
+          :aria-label="locale.common.clear"
           @click="clear"
         >
           <ParkIcon
@@ -379,7 +387,7 @@ watch(() => options, () => {
             ref="search"
             class="ud-tree-select__search-input"
             :value="query"
-            placeholder="Search"
+            :placeholder="locale.common.search"
             @click.stop
             @input="onSearch"
             @keydown.escape.prevent="closePanel"
@@ -390,7 +398,7 @@ watch(() => options, () => {
             v-if="!rows.length"
             class="ud-tree-select__empty"
           >
-            {{ emptyText }}
+            {{ resolvedEmptyText }}
           </div>
           <button
             v-for="row in rows"

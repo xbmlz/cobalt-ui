@@ -4,6 +4,7 @@ import type { SelectOption } from './types'
 import { Check, Close, CloseOne, Down, Up } from '@icon-park/vue-next'
 import { useEventListener } from '@vueuse/core'
 import { computed, inject, nextTick, onMounted, shallowRef, useId, useTemplateRef } from 'vue'
+import { useComponentSize, useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import { nextLayerZ } from '../dialog/scroll-lock'
 import { INPUT_GROUP } from '../input/context'
@@ -13,7 +14,7 @@ import { filterOptions, firstEnabledIndex, matchParts } from './options'
 
 const {
   options,
-  size = 'md',
+  size,
   multiple = false,
   disabled = false,
   readonly = false,
@@ -24,10 +25,10 @@ const {
   loading = false,
   maxTagCount,
   label,
-  placeholder = 'Select',
+  placeholder,
   message,
-  emptyText = 'No options',
-  noResultText = 'No results',
+  emptyText,
+  noResultText,
   optionLines = 1,
   variant = 'default',
 } = defineProps<{
@@ -54,7 +55,15 @@ const {
 const model = defineModel<string | string[] | null>({ default: null })
 
 const group = inject(INPUT_GROUP, undefined)
-const resolvedSize = computed(() => group?.size.value ?? size)
+const locale = useLocale()
+const resolvedPlaceholder = computed(() => placeholder ?? locale.value.select.placeholder)
+const resolvedEmptyText = computed(() => emptyText ?? locale.value.select.empty)
+const resolvedNoResultText = computed(() => noResultText ?? locale.value.select.noResults)
+const resolvedSize = useComponentSize('Select', {
+  local: () => size,
+  context: group?.size,
+  fallback: 'md',
+})
 const resolvedDisabled = computed(() => disabled || (group?.disabled.value ?? false))
 const resolvedReadonly = computed(() => readonly || (group?.readonly.value ?? false))
 const resolvedError = computed(() => error || (group?.error.value ?? false))
@@ -109,7 +118,7 @@ const searchPlaceholder = computed(() => {
     return ''
   if (!multiple && hasValue.value && !query.value)
     return singleLabel.value
-  return placeholder
+  return resolvedPlaceholder.value
 })
 
 function isSelected(value: string) {
@@ -368,7 +377,7 @@ defineExpose({ focus })
                 v-if="!resolvedDisabled && !resolvedReadonly"
                 type="button"
                 class="ud-select__tag-remove"
-                :aria-label="`Remove ${option.label}`"
+                :aria-label="locale.select.remove(option.label)"
                 @click="remove(option.value, $event)"
               >
                 <ParkIcon :icon="Close" />
@@ -404,7 +413,7 @@ defineExpose({ focus })
           <span
             v-else-if="!(multiple && hasValue)"
             class="ud-select__single"
-          >{{ hasValue ? singleLabel : placeholder }}</span>
+          >{{ hasValue ? singleLabel : resolvedPlaceholder }}</span>
         </span>
         <span class="ud-select__suffix">
           <slot name="suffix" />
@@ -412,7 +421,7 @@ defineExpose({ focus })
             v-if="showClear"
             type="button"
             class="ud-select__clear"
-            aria-label="Clear"
+            :aria-label="locale.common.clear"
             @click="clear"
           >
             <ParkIcon
@@ -450,7 +459,7 @@ defineExpose({ focus })
               v-else-if="!filteredOptions.length"
               class="ud-select__empty"
             >
-              {{ query ? noResultText : emptyText }}
+              {{ query ? resolvedNoResultText : resolvedEmptyText }}
             </div>
             <template v-else>
               <button

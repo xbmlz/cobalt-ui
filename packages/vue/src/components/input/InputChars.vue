@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { InputSize } from './types'
 import { computed, nextTick, shallowRef, useTemplateRef } from 'vue'
+import { useComponentSize, useLocale } from '../../config'
 import { cellStates, cursorIndex } from './chars'
 
 const {
   length = 6,
-  size = 'md',
+  size,
   separatorAfter,
   mask = false,
   disabled = false,
@@ -26,6 +27,11 @@ const {
 }>()
 
 const model = defineModel<string>({ default: '' })
+const locale = useLocale()
+const resolvedSize = useComponentSize('InputChars', {
+  local: () => size,
+  fallback: 'md',
+})
 
 const rootRef = useTemplateRef<HTMLElement>('root')
 const focused = shallowRef(false)
@@ -148,7 +154,7 @@ defineExpose({ focus, clear })
     ref="root"
     class="ud-input-otp"
     :class="[
-      `ud-input-otp--${size}`,
+      `ud-input-otp--${resolvedSize}`,
       {
         'ud-input-otp--error': error,
         'ud-input-otp--disabled': disabled,
@@ -189,7 +195,7 @@ defineExpose({ focus, clear })
           autocomplete="one-time-code"
           maxlength="1"
           :disabled="disabled"
-          :aria-label="`Digit ${index + 1}`"
+          :aria-label="locale.inputChars.digit(index + 1)"
           @mousedown="onCellMouseDown($event, index)"
           @keydown="onKeydown"
           @paste="onPaste"

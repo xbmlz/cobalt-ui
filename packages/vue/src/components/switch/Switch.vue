@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { SwitchSize } from './types'
 import { computed } from 'vue'
+import { useComponentSize } from '../../config'
 import Spin from '../spin/Spin.vue'
 
 const {
-  size = 'md',
+  size,
   disabled = false,
   loading = false,
 } = defineProps<{
@@ -14,10 +15,14 @@ const {
 }>()
 
 const model = defineModel<boolean>({ default: false })
+const resolvedSize = useComponentSize('Switch', {
+  local: () => size,
+  fallback: 'md',
+})
 
 const classes = computed(() => [
   'ud-switch',
-  `ud-switch--${size}`,
+  `ud-switch--${resolvedSize}`,
   {
     'ud-switch--checked': model.value,
     'ud-switch--disabled': disabled,
@@ -47,7 +52,7 @@ function onClick() {
         v-if="loading"
         class="ud-switch__spinner"
         :style="{
-          '--ud-spin-size': size === 'sm' ? '7px' : '11px',
+          '--ud-spin-size': resolvedSize === 'sm' ? '7px' : '11px',
           '--ud-spin-color': 'var(--ud-switch-spinner-color)',
         }"
         aria-hidden="true"

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { SpinColor, SpinDirection, SpinSize } from './types'
 import { computed, onBeforeUnmount, shallowRef, watch } from 'vue'
+import { useLocale } from '../../config'
 
 const {
   spinning = true,
@@ -9,7 +10,7 @@ const {
   tip,
   direction = 'vertical',
   delay = 0,
-  label = 'Loading',
+  label,
 } = defineProps<{
   spinning?: boolean
   size?: SpinSize | number
@@ -20,6 +21,8 @@ const {
   label?: string
 }>()
 
+const locale = useLocale()
+const resolvedLabel = computed(() => label ?? locale.value.spin.label)
 const shown = shallowRef(spinning && delay <= 0)
 let timer: ReturnType<typeof setTimeout> | undefined
 
@@ -66,7 +69,7 @@ const indicatorStyle = computed(() => (typeof resolvedSize.value === 'number'
         :class="indicatorClasses"
         :style="indicatorStyle"
         role="status"
-        :aria-label="tip ? undefined : label"
+        :aria-label="tip ? undefined : resolvedLabel"
       >
         <svg
           class="ud-spin__ring"
@@ -92,7 +95,7 @@ const indicatorStyle = computed(() => (typeof resolvedSize.value === 'number'
     :class="indicatorClasses"
     :style="indicatorStyle"
     role="status"
-    :aria-label="tip ? undefined : label"
+    :aria-label="tip ? undefined : resolvedLabel"
   >
     <svg
       class="ud-spin__ring"

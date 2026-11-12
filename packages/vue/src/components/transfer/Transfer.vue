@@ -2,6 +2,7 @@
 import type { TransferItem } from './types'
 import { Close, Search } from '@icon-park/vue-next'
 import { computed, shallowRef } from 'vue'
+import { useLocale } from '../../config'
 import CheckBox from '../../internal/check-box.vue'
 import ParkIcon from '../../internal/park-icon.vue'
 import { allChecked, chosenItems, matchingItems } from './state'
@@ -17,15 +18,15 @@ import { allChecked, chosenItems, matchingItems } from './state'
  */
 const {
   data,
-  titles = ['All options', 'Selected'],
+  titles,
   searchable = false,
   height = 320,
   disabled = false,
-  leftEmptyText = 'No data',
-  rightEmptyText = 'No items selected',
+  leftEmptyText,
+  rightEmptyText,
   label,
-  searchPlaceholder = 'Search',
-  clearText = 'Clear',
+  searchPlaceholder,
+  clearText,
 } = defineProps<{
   data: TransferItem[]
   titles?: [string, string]
@@ -42,6 +43,16 @@ const {
 const model = defineModel<string[]>({
   default: () => [],
 })
+
+const locale = useLocale()
+const resolvedTitles = computed<[string, string]>(() => titles ?? [
+  locale.value.transfer.allOptions,
+  locale.value.transfer.selected,
+])
+const resolvedLeftEmptyText = computed(() => leftEmptyText ?? locale.value.transfer.noData)
+const resolvedRightEmptyText = computed(() => rightEmptyText ?? locale.value.transfer.noSelection)
+const resolvedSearchPlaceholder = computed(() => searchPlaceholder ?? locale.value.transfer.search)
+const resolvedClearText = computed(() => clearText ?? locale.value.transfer.clear)
 
 const leftQuery = shallowRef('')
 
@@ -123,8 +134,8 @@ function clear() {
             />
             <input
               class="ud-transfer__search-input"
-              :aria-label="searchPlaceholder"
-              :placeholder="searchPlaceholder"
+              :aria-label="resolvedSearchPlaceholder"
+              :placeholder="resolvedSearchPlaceholder"
               :value="leftQuery"
               :disabled="disabled"
               @input="leftQuery = ($event.target as HTMLInputElement).value"
@@ -143,7 +154,7 @@ function clear() {
               :indeterminate="leftSome"
               :disabled="disabled"
             />
-            <span class="ud-transfer__count-label">{{ titles[0] }}（{{ leftCheckedCount }}/{{ leftItems.length }}）</span>
+            <span class="ud-transfer__count-label">{{ resolvedTitles[0] }}（{{ leftCheckedCount }}/{{ leftItems.length }}）</span>
           </button>
         </div>
         <div class="ud-transfer__list">
@@ -172,22 +183,22 @@ function clear() {
             v-if="!leftItems.length"
             class="ud-transfer__empty"
           >
-            {{ leftEmptyText }}
+            {{ resolvedLeftEmptyText }}
           </p>
         </div>
       </div>
 
       <div class="ud-transfer__panel">
         <div class="ud-transfer__header ud-transfer__header--selected">
-          <span class="ud-transfer__count-label">{{ titles[1] }}（{{ rightItems.length }}）</span>
+          <span class="ud-transfer__count-label">{{ resolvedTitles[1] }}（{{ rightItems.length }}）</span>
           <button
             type="button"
             class="ud-transfer__clear"
-            :aria-label="clearText"
+            :aria-label="resolvedClearText"
             :disabled="disabled || !selected.length"
             @click="clear"
           >
-            {{ clearText }}
+            {{ resolvedClearText }}
           </button>
         </div>
         <div class="ud-transfer__list ud-transfer__list--selected">
@@ -207,7 +218,7 @@ function clear() {
             <button
               type="button"
               class="ud-transfer__remove"
-              :aria-label="`Remove ${item.label}`"
+              :aria-label="locale.transfer.remove(item.label)"
               :disabled="disabled || item.disabled"
               @click="removeKey(item.key)"
             >

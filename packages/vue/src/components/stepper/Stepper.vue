@@ -2,6 +2,7 @@
 import type { StepperSize } from './types'
 import { Minus, Plus } from '@icon-park/vue-next'
 import { computed, onBeforeUnmount, shallowRef, useId, useTemplateRef, watch } from 'vue'
+import { useComponentSize, useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 
 /*
@@ -15,7 +16,7 @@ const {
   min = 0,
   max,
   step = 1,
-  size = 'md',
+  size,
   disabled = false,
   readonly = false,
   error = false,
@@ -38,6 +39,11 @@ const {
 }>()
 
 const model = defineModel<number | null>({ default: null })
+const locale = useLocale()
+const resolvedSize = useComponentSize('Stepper', {
+  local: () => size,
+  fallback: 'md',
+})
 
 const inputId = useId()
 const fieldRef = useTemplateRef<HTMLInputElement>('field')
@@ -166,7 +172,7 @@ function onKeydown(event: KeyboardEvent) {
   <div
     class="ud-stepper"
     :class="[
-      `ud-stepper--${size}`,
+      `ud-stepper--${resolvedSize}`,
       {
         'ud-stepper--disabled': disabled,
         'ud-stepper--readonly': readonly,
@@ -192,7 +198,7 @@ function onKeydown(event: KeyboardEvent) {
         type="button"
         class="ud-stepper__btn"
         :class="{ 'is-pressing': pressing === -1 }"
-        aria-label="Decrease"
+        :aria-label="locale.common.decrease"
         :disabled="downDisabled"
         @pointerdown="startRepeat(-1, $event)"
         @pointerup="stopRepeat"
@@ -223,7 +229,7 @@ function onKeydown(event: KeyboardEvent) {
         type="button"
         class="ud-stepper__btn"
         :class="{ 'is-pressing': pressing === 1 }"
-        aria-label="Increase"
+        :aria-label="locale.common.increase"
         :disabled="upDisabled"
         @pointerdown="startRepeat(1, $event)"
         @pointerup="stopRepeat"

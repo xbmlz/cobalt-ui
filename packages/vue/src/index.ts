@@ -32,6 +32,16 @@ export { Dropdown, DropdownItem } from './components/dropdown'
 export type { DropdownPlacement, DropdownTrigger } from './components/dropdown'
 export { Empty } from './components/empty'
 export type { EmptySize, EmptyVariant } from './components/empty'
+export { Form, FormItem } from './components/form'
+export type {
+  FormErrors,
+  FormGap,
+  FormLayout,
+  FormRule,
+  FormRules,
+  FormRuleValidator,
+  FormValidateTrigger,
+} from './components/form'
 export { ImageViewer } from './components/imageviewer'
 export type { ImageViewerImage } from './components/imageviewer'
 export { Input, InputAddon, InputArea, InputChars, InputGroup, InputNumber } from './components/input'
@@ -90,5 +100,37 @@ export { TreeSelect } from './components/tree-select'
 export type { TreeCheckState, TreeOption } from './components/tree-select'
 export { Upload } from './components/upload'
 export type { UploadFile, UploadHandlers, UploadListType, UploadSize, UploadStatus } from './components/upload'
+export {
+  builtInLocales,
+  ConfigProvider,
+  CONTROL_SIZES,
+  enUS,
+  normalizeDensity,
+  normalizeSize,
+  resolveComponentDensity,
+  resolveComponentSize,
+  resolveLocale,
+  SIZE_ORDER,
+  SIZE_SUPPORT,
+  useComponentDensity,
+  useComponentSize,
+  useLocale,
+  zhCN,
+} from './config'
+export type {
+  AppConfig,
+  ComponentConfig,
+  ComponentDefaults,
+  ComponentName,
+  ComponentSize,
+  ControlSize,
+  Density,
+  DensityInput,
+  LocaleCode,
+  LocaleInput,
+  LocaleMessages,
+  ResolvedAppConfig,
+  SizeInput,
+} from './config'
 export { resolveTheme, THEME_STORAGE_KEY, useTheme } from './internal/theme'
 export type { ThemeMode } from './internal/theme'

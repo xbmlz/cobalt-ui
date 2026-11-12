@@ -2,6 +2,7 @@
 import type { Component } from 'vue'
 import type { ButtonFloatPosition, ButtonFloatSize, ButtonIconPosition, ButtonSize, ButtonType } from './types'
 import { computed, inject, useSlots, useTemplateRef } from 'vue'
+import { useComponentSize } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import Spin from '../spin/Spin.vue'
 import { BUTTON_GROUP_SIZE } from './context'
@@ -46,7 +47,11 @@ const {
 const groupSize = inject(BUTTON_GROUP_SIZE, undefined)
 const slots = useSlots()
 const buttonRef = useTemplateRef<HTMLButtonElement>('button')
-const resolvedSize = computed(() => size ?? groupSize?.value ?? 'md')
+const resolvedSize = useComponentSize('Button', {
+  local: () => size,
+  context: groupSize,
+  fallback: 'md',
+})
 const hasIcon = computed(() => !!icon || !!slots.icon)
 const isIconOnly = computed(() => iconOnly || (hasIcon.value && !slots.default))
 const floatClasses = computed(() => (float

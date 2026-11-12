@@ -3,6 +3,7 @@ import type { NavMenuAction, NavMenuItem, NavMenuOrientation } from './types'
 import { Down, Left, More, Right } from '@icon-park/vue-next'
 import { useEventListener } from '@vueuse/core'
 import { computed, nextTick, onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import { placePanel } from '../../internal/placement'
 import { nextLayerZ } from '../dialog/scroll-lock'
@@ -21,8 +22,8 @@ const {
   collapsible = false,
   defaultExpandedKeys = [],
   maxVisible,
-  moreText = 'More',
-  label = 'Navigation menu',
+  moreText,
+  label,
 } = defineProps<{
   items: NavMenuItem[]
   /** Horizontal web bar or vertical web/desktop navigation. */
@@ -44,6 +45,9 @@ const emit = defineEmits<{
 
 const model = defineModel<string>({ default: '' })
 const collapsed = defineModel<boolean>('collapsed', { default: false })
+const locale = useLocale()
+const resolvedMoreText = computed(() => moreText ?? locale.value.navigationMenu.more)
+const resolvedLabel = computed(() => label ?? locale.value.navigationMenu.label)
 
 const rootRef = useTemplateRef<HTMLElement>('root')
 const tabsRef = useTemplateRef<HTMLElement>('tabs')
@@ -488,7 +492,7 @@ useEventListener(windowTarget, 'keydown', onKey)
       `ud-navigation-menu--${orientation}`,
       { 'ud-navigation-menu--collapsed': vertical && collapsed },
     ]"
-    :aria-label="label"
+    :aria-label="resolvedLabel"
   >
     <div class="ud-navigation-menu__brand">
       <slot name="brand" />
@@ -538,7 +542,7 @@ useEventListener(windowTarget, 'keydown', onKey)
           :aria-expanded="overflowOpen"
           @click="toggleOverflow"
         >
-          <span class="ud-navigation-menu__label">{{ moreText }}</span>
+          <span class="ud-navigation-menu__label">{{ resolvedMoreText }}</span>
           <ParkIcon
             class="ud-navigation-menu__arrow"
             :icon="Down"
@@ -627,15 +631,15 @@ useEventListener(windowTarget, 'keydown', onKey)
         v-if="collapsible"
         type="button"
         class="ud-navigation-menu__collapse"
-        :aria-label="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-        :title="collapsed ? 'Expand' : 'Collapse'"
+        :aria-label="collapsed ? locale.navigationMenu.expandSidebar : locale.navigationMenu.collapseSidebar"
+        :title="collapsed ? locale.common.expand : locale.common.collapse"
         @click="collapsed = !collapsed"
       >
         <ParkIcon :icon="collapsed ? Right : Left" />
         <span
           v-if="!collapsed"
           class="ud-navigation-menu__collapse-label"
-        >收起导航</span>
+        >{{ locale.navigationMenu.collapseSidebar }}</span>
       </button>
     </div>
     <Teleport to="body">

@@ -2,6 +2,7 @@
 import type { NoticeAction, NoticeActionPlacement, NoticeAlign, NoticeType } from './types'
 import { Attention, CheckOne, Close, CloseOne, Info } from '@icon-park/vue-next'
 import { computed, useSlots, useTemplateRef } from 'vue'
+import { useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import { Tooltip } from '../tooltip'
 
@@ -30,6 +31,9 @@ const {
 }>()
 
 const emit = defineEmits<{ close: [] }>()
+
+const locale = useLocale()
+
 const open = defineModel<boolean>('open', { default: true })
 const slots = useSlots()
 const contentRef = useTemplateRef<HTMLElement>('content')
@@ -135,7 +139,7 @@ function close() {
       v-if="closable"
       type="button"
       class="ud-notice__close"
-      aria-label="Close"
+      :aria-label="locale.common.close"
       @click="close"
     >
       <ParkIcon :icon="Close" />

@@ -2,6 +2,7 @@
 import type { TabValue } from './types'
 import { Close } from '@icon-park/vue-next'
 import { computed, inject, onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import { TABS } from './context'
 
@@ -16,6 +17,7 @@ const { value, disabled = false, badge = false, closable = false } = defineProps
 
 const emit = defineEmits<{ close: [] }>()
 const tabs = inject(TABS, null)
+const locale = useLocale()
 /*
  * A bare `badge` attribute reaches the component as "" because the prop's type
  * union starts with String. Treat that as the dot shorthand; `0` stays a count.
@@ -109,7 +111,7 @@ watch(() => value, (next, previous) => {
     <button
       type="button"
       class="ud-tab__close"
-      aria-label="Close tab"
+      :aria-label="locale.tabs.close"
       :disabled="disabled"
       @click="onClose"
     >

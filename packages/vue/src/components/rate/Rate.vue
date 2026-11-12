@@ -2,6 +2,7 @@
 import type { Component } from 'vue'
 import { Star } from '@icon-park/vue-next'
 import { computed, shallowRef } from 'vue'
+import { useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 
 /*
@@ -20,9 +21,9 @@ const {
   readonly = false,
   showText = false,
   texts,
-  emptyText = 'Rate',
+  emptyText,
   icon = Star,
-  label = 'Rating',
+  label,
 } = defineProps<{
   count?: number
   allowHalf?: boolean
@@ -37,14 +38,10 @@ const {
 }>()
 
 const model = defineModel<number>({ default: 0 })
-
-const DEFAULT_TEXTS = [
-  'Very poor',
-  'Poor',
-  'Average',
-  'Good',
-  'Excellent',
-]
+const locale = useLocale()
+const resolvedEmptyText = computed(() => emptyText ?? locale.value.rate.empty)
+const resolvedLabel = computed(() => label ?? locale.value.rate.label)
+const resolvedTexts = computed(() => texts ?? locale.value.rate.texts)
 
 const hover = shallowRef<number | null>(null)
 const items = computed(() => Array.from({ length: count }, (_, index) => index))
@@ -55,10 +52,10 @@ const text = computed(() => {
   if (!showText)
     return ''
   if (display.value <= 0)
-    return emptyText
+    return resolvedEmptyText.value
   /* A half star reads as the next whole star, per rate.md. */
   const index = Math.min(count - 1, Math.ceil(display.value) - 1)
-  return (texts ?? DEFAULT_TEXTS)[index] ?? ''
+  return resolvedTexts.value[index] ?? ''
 })
 
 function valueAt(index: number, event: PointerEvent | MouseEvent) {
@@ -110,7 +107,7 @@ function fillPercent(index: number) {
     <div
       class="ud-rate__stars"
       role="radiogroup"
-      :aria-label="label"
+      :aria-label="resolvedLabel"
       :aria-disabled="disabled || undefined"
     >
       <span
@@ -119,7 +116,7 @@ function fillPercent(index: number) {
         class="ud-rate__item"
         role="radio"
         :aria-checked="model === index + 1 || (allowHalf && model === index + 0.5)"
-        :aria-label="`${index + 1} star${index === 0 ? '' : 's'}`"
+        :aria-label="locale.rate.star(index + 1)"
         :tabindex="interactive ? 0 : -1"
         @pointermove="onHover($event, index)"
         @pointerleave="hover = null"

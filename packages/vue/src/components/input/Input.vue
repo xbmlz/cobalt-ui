@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import type { InputSize } from './types'
 import { CloseOne } from '@icon-park/vue-next'
 import { computed, inject, onBeforeUnmount, onMounted, shallowRef, useId, useTemplateRef } from 'vue'
+import { useComponentSize, useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import { INPUT_GROUP } from './context'
 
 const {
   type = 'text',
-  size = 'md',
+  size,
   disabled = false,
   readonly = false,
   error = false,
@@ -18,7 +20,7 @@ const {
   message,
 } = defineProps<{
   type?: 'text' | 'password'
-  size?: 'sm' | 'md' | 'lg'
+  size?: InputSize
   disabled?: boolean
   readonly?: boolean
   error?: boolean
@@ -33,7 +35,12 @@ const {
 const model = defineModel<string>({ default: '' })
 
 const group = inject(INPUT_GROUP, undefined)
-const resolvedSize = computed(() => group?.size.value ?? size)
+const locale = useLocale()
+const resolvedSize = useComponentSize('Input', {
+  local: () => size,
+  context: group?.size,
+  fallback: 'md',
+})
 const resolvedDisabled = computed(() => disabled || (group?.disabled.value ?? false))
 const resolvedReadonly = computed(() => readonly || (group?.readonly.value ?? false))
 const resolvedError = computed(() => error || (group?.error.value ?? false))
@@ -146,7 +153,7 @@ defineExpose({ focus })
             v-if="clearable && !resolvedDisabled && !resolvedReadonly && model"
             type="button"
             class="ud-input__clear"
-            aria-label="Clear"
+            :aria-label="locale.common.clear"
             @mousedown.prevent
             @click="clear"
           >

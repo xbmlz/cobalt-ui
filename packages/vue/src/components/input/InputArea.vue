@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { InputSize } from './types'
 import { computed, nextTick, onBeforeUnmount, onMounted, useId, useTemplateRef, watch } from 'vue'
+import { useComponentSize } from '../../config'
 
 const {
-  size = 'md',
+  size,
   disabled = false,
   readonly = false,
   error = false,
@@ -31,6 +32,10 @@ const {
 }>()
 
 const model = defineModel<string>({ default: '' })
+const resolvedSize = useComponentSize('InputArea', {
+  local: () => size,
+  fallback: 'md',
+})
 
 const fieldId = useId()
 const fieldRef = useTemplateRef<HTMLTextAreaElement>('field')
@@ -115,7 +120,7 @@ defineExpose({ focus })
   <div
     class="ud-input-area"
     :class="[
-      `ud-input-area--${size}`,
+      `ud-input-area--${resolvedSize}`,
       {
         'ud-input-area--autosize': autosize,
         'ud-input-area--disabled': disabled,

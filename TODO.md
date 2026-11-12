@@ -1,6 +1,6 @@
 # Backlog
 
-Deferred work. The implementation backlog is the Cascader, TreeSelect and
+Deferred work. The implementation backlog is the Form, Cascader, TreeSelect and
 Transfer group at the end; the other items are blocked on artwork, test
 tooling, or a dependency decision.
 
@@ -13,15 +13,15 @@ tooling, or a dependency decision.
 
 ## Dependencies and remaining components
 
-Two data-entry components still need dayjs, Form needs Zod, and Table needs TanStack Table. Each dependency still needs a yes before install.
+DatePicker and TimePicker still need dayjs, and Table needs TanStack Table. Each dependency still needs a yes before install.
 
-- **data-entry**: Form, DatePicker, TimePicker
+- **data-entry**: DatePicker, TimePicker
 - **data-display**: Table
 
 ## Documentation
 
 - **Docs site** — the docs package is now a VitePress site modelled on Element Plus docs. Pages live in `guide/` and `components/`; examples live in `docs/examples/<component>/` and are rendered by `:::demo <component>/<example>` through `Demo.vue`. Sidebar data is `docs/.vitepress/sidebar.ts`. Design specs stay at the repository root.
-- **Component docs** — add one component page at a time. Pages cover usage, examples and handwritten API tables. Thirty-six pages exist (Icon, Button, Input, Select, Checkbox, Radio, Switch, Slider, Rate, Stepper, Avatar, Timeline, Card, Tabs, Tag, Badge, Tooltip, Popover, Collapse, Empty, Placeholder, ImageViewer, Anchor, NavigationMenu, Steps, Pagination, Breadcrumb, Dropdown, Dialog, Drawer, Notice, Notification, Progress, Toast, Spin, Skeleton); the remaining components in `packages/vue` still need pages.
+- **Component docs** — add one component page at a time. Pages cover usage, examples and handwritten API tables. All implemented components now have pages.
 - **Popover enter/leave** — CSS `<Transition>` under `Teleport` could stick at `opacity: 0` (enter-from never cleared). Animation removed until a reliable approach is found; duration is unspecified in the design anyway.
 
 ## Design
@@ -59,6 +59,7 @@ Two data-entry components still need dayjs, Form needs Zod, and Table needs TanS
 
 ## Complex components (keep for now)
 
+- **Form** — rule validation covers required / min / max / len / pattern / whitespace / validator, including async validators, but there is no FormList or field-array UI, no reset/dirty/touched state, no form-level disabled state, no scroll-to-error, no mobile column collapse, and no reserved (non-pushing) error row.
 - **Cascader** — base single-select clicking a selectable parent should also expand its children while keeping the panel open, and there is no "parent not selectable" mode (`cascader.md` state rules). Any-level multi-select is built. No search field is required by the doc, and lazy-loaded levels are not built.
 - **TreeSelect** — the chosen tags scroll inside a 188px field, as the doc allows, but the "fixed height keeps only the overflow count" variant is not offered.
 - **TreeSelect** — rows are a flat list with indentation; there is no custom node slot for icons or avatars.

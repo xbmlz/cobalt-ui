@@ -287,7 +287,7 @@ onBeforeUnmount(() => {
                 v-if="loading"
                 class="ud-popover__loading"
               >
-                <Spin label="Loading" />
+                <Spin />
               </div>
               <div
                 v-else-if="hasBody"

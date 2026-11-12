@@ -3,22 +3,11 @@ import type { ImageViewerImage, ImageViewerMode } from './types'
 import { Close, Download, Left, Right, Rotate, ZoomIn, ZoomOut } from '@icon-park/vue-next'
 import { useEventListener } from '@vueuse/core'
 import { computed, nextTick, onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import { lockScroll, unlockScroll } from '../dialog/scroll-lock'
 import { Tooltip } from '../tooltip'
 
-/*
- * Specified in imageviewer.md: an 80% black mask covers the window, the toolbar is
- * split into navigation, zoom and extra groups, zoom steps by 10% of the current
- * image, the fit button toggles between fitting the window and 1:1, the flip turns
- * counter-clockwise, and the keys are arrows, up/down zoom and Escape.
- *
- * Native preview windows are approximated by `mode="dialog"`: a light 720 x 490
- * window with a 540 x 400 minimum, capped to the viewport minus 64px, a standard
- * close button at the title bar's end, the toolbar at its start, and a title bar
- * that can be dragged while staying inside the viewport. Toolbar metrics and the
- * 24px padding are inferred.
- */
 const {
   images,
   downloadable = true,
@@ -26,7 +15,7 @@ const {
   mode = 'overlay',
   width = 720,
   height = 490,
-  label = 'Image preview',
+  label,
   total,
   // `undefined` defaults keep absent booleans from being cast to false, so
   // navigation can still fall back to the current index.
@@ -47,6 +36,21 @@ const {
   hasPrevious?: boolean
   hasNext?: boolean
 }>()
+
+/*
+ * Specified in imageviewer.md: an 80% black mask covers the window, the toolbar is
+ * split into navigation, zoom and extra groups, zoom steps by 10% of the current
+ * image, the fit button toggles between fitting the window and 1:1, the flip turns
+ * counter-clockwise, and the keys are arrows, up/down zoom and Escape.
+ *
+ * Native preview windows are approximated by `mode="dialog"`: a light 720 x 490
+ * window with a 540 x 400 minimum, capped to the viewport minus 64px, a standard
+ * close button at the title bar's end, the toolbar at its start, and a title bar
+ * that can be dragged while staying inside the viewport. Toolbar metrics and the
+ * 24px padding are inferred.
+ */
+const locale = useLocale()
+const resolvedLabel = computed(() => label ?? locale.value.imageViewer.label)
 
 const visible = defineModel<boolean>({ default: false })
 const current = defineModel<number>('index', { default: 0 })
@@ -346,7 +350,7 @@ const scaleText = computed(() => `${Math.round(scale.value * 100)}%`)
       :class="`ud-imageviewer--${mode}`"
       role="dialog"
       aria-modal="true"
-      :aria-label="label"
+      :aria-label="resolvedLabel"
       @click.self="onMaskClick"
     >
       <div
@@ -361,11 +365,11 @@ const scaleText = computed(() => `${Math.round(scale.value * 100)}%`)
           :class="{ 'is-dragging': dragging }"
           @pointerdown="startDrag"
         >
-          <Tooltip content="Close">
+          <Tooltip :content="locale.common.close">
             <button
               type="button"
               class="ud-imageviewer__button ud-imageviewer__header-close"
-              aria-label="Close"
+              :aria-label="locale.common.close"
               @click="close"
             >
               <ParkIcon :icon="Close" />
@@ -391,15 +395,15 @@ const scaleText = computed(() => `${Math.round(scale.value * 100)}%`)
           <span
             v-else
             class="ud-imageviewer__placeholder"
-          >No image</span>
+          >{{ locale.imageViewer.noImage }}</span>
         </div>
         <div class="ud-imageviewer__toolbar">
           <div class="ud-imageviewer__group">
-            <Tooltip content="Previous">
+            <Tooltip :content="locale.common.previous">
               <button
                 type="button"
                 class="ud-imageviewer__button"
-                aria-label="Previous"
+                :aria-label="locale.common.previous"
                 :disabled="previousDisabled"
                 @click="previous"
               >
@@ -410,11 +414,11 @@ const scaleText = computed(() => `${Math.round(scale.value * 100)}%`)
               v-if="knownTotal"
               class="ud-imageviewer__count"
             >{{ current + 1 }} / {{ count }}</span>
-            <Tooltip content="Next">
+            <Tooltip :content="locale.common.next">
               <button
                 type="button"
                 class="ud-imageviewer__button"
-                aria-label="Next"
+                :aria-label="locale.common.next"
                 :disabled="nextDisabled"
                 @click="next"
               >
@@ -424,35 +428,35 @@ const scaleText = computed(() => `${Math.round(scale.value * 100)}%`)
           </div>
           <span class="ud-imageviewer__divider" />
           <div class="ud-imageviewer__group">
-            <Tooltip content="Zoom out">
+            <Tooltip :content="locale.imageViewer.zoomOut">
               <button
                 type="button"
                 class="ud-imageviewer__button"
-                aria-label="Zoom out"
+                :aria-label="locale.imageViewer.zoomOut"
                 @click="zoomOut"
               >
                 <ParkIcon :icon="ZoomOut" />
               </button>
             </Tooltip>
             <span class="ud-imageviewer__count">{{ scaleText }}</span>
-            <Tooltip content="Zoom in">
+            <Tooltip :content="locale.imageViewer.zoomIn">
               <button
                 type="button"
                 class="ud-imageviewer__button"
-                aria-label="Zoom in"
+                :aria-label="locale.imageViewer.zoomIn"
                 @click="zoomIn"
               >
                 <ParkIcon :icon="ZoomIn" />
               </button>
             </Tooltip>
-            <Tooltip :content="fitted ? 'Show at 1:1' : 'Fit to window'">
+            <Tooltip :content="fitted ? locale.imageViewer.actualSize : locale.imageViewer.fit">
               <button
                 type="button"
                 class="ud-imageviewer__button"
-                :aria-label="fitted ? 'Show at 1:1' : 'Fit to window'"
+                :aria-label="fitted ? locale.imageViewer.actualSize : locale.imageViewer.fit"
                 @click="toggleFit"
               >
-                <span class="ud-imageviewer__fit">{{ fitted ? '1:1' : 'Fit' }}</span>
+                <span class="ud-imageviewer__fit">{{ fitted ? '1:1' : locale.imageViewer.fit }}</span>
               </button>
             </Tooltip>
           </div>
@@ -460,12 +464,12 @@ const scaleText = computed(() => `${Math.round(scale.value * 100)}%`)
           <div class="ud-imageviewer__group">
             <Tooltip
               v-if="rotate"
-              content="Rotate"
+              :content="locale.imageViewer.rotate"
             >
               <button
                 type="button"
                 class="ud-imageviewer__button"
-                aria-label="Rotate counterclockwise"
+                :aria-label="locale.imageViewer.rotate"
                 @click="turn"
               >
                 <ParkIcon :icon="Rotate" />
@@ -473,12 +477,12 @@ const scaleText = computed(() => `${Math.round(scale.value * 100)}%`)
             </Tooltip>
             <Tooltip
               v-if="downloadable"
-              content="Download"
+              :content="locale.imageViewer.download"
             >
               <button
                 type="button"
                 class="ud-imageviewer__button"
-                aria-label="Download"
+                :aria-label="locale.imageViewer.download"
                 @click="download"
               >
                 <ParkIcon :icon="Download" />
@@ -488,12 +492,12 @@ const scaleText = computed(() => `${Math.round(scale.value * 100)}%`)
           </div>
           <Tooltip
             v-if="mode === 'overlay'"
-            content="Close"
+            :content="locale.common.close"
           >
             <button
               type="button"
               class="ud-imageviewer__button ud-imageviewer__close"
-              aria-label="Close"
+              :aria-label="locale.common.close"
               @click="close"
             >
               <ParkIcon :icon="Close" />
