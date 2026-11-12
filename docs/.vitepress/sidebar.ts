@@ -13,6 +13,7 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: '开始', link: '/guide/' },
         { text: '安装', link: '/guide/installation' },
         { text: '主题与 Dark Mode', link: '/guide/theming' },
+        { text: '全局配置与国际化', link: '/guide/config' },
       ],
     },
   ],
@@ -28,6 +29,7 @@ export const sidebar: DefaultTheme.Sidebar = {
       items: [
         { text: 'Button 按钮', link: '/components/button' },
         { text: 'Input 输入框', link: '/components/input' },
+        { text: 'Form 表单', link: '/components/form' },
         { text: 'Select 选择器', link: '/components/select' },
         { text: 'Cascader 级联选择', link: '/components/cascader' },
         { text: 'TreeSelect 树选择', link: '/components/tree-select' },
