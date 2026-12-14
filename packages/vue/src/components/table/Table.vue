@@ -19,6 +19,7 @@ const {
   size = 'default',
   bordered = false,
   striped = false,
+  height,
   emptyText = 'No data',
 } = defineProps<{
   data: TableRow[]
@@ -26,6 +27,8 @@ const {
   size?: TableSize
   bordered?: boolean
   striped?: boolean
+  /** Caps the table height; the body scrolls inside and the header stays pinned. */
+  height?: number | string
   emptyText?: string
 }>()
 
@@ -126,6 +129,15 @@ function leafCount(items: TableColumn[]): number {
 
 const columnCount = computed(() => leafCount(columns))
 
+const scrollable = computed(() => height !== undefined)
+const rootStyle = computed(() => (height === undefined
+  ? {}
+  : {
+      height: typeof height === 'number'
+        ? `${height}px`
+        : height,
+    }))
+
 function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSortingHandler: () => ((event: unknown) => void) | undefined } }, event: MouseEvent) {
   if (!header.column.getCanSort())
     return
@@ -138,8 +150,13 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
     class="ud-table"
     :class="[
       `ud-table--${size}`,
-      { 'ud-table--bordered': bordered, 'ud-table--striped': striped },
+      {
+        'ud-table--bordered': bordered,
+        'ud-table--striped': striped,
+        'ud-table--scroll': scrollable,
+      },
     ]"
+    :style="rootStyle"
   >
     <table class="ud-table__table">
       <thead class="ud-table__head">

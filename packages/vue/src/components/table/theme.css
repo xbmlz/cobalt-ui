@@ -56,6 +56,13 @@
   border-left: 1px solid var(--ud-table-border-color);
 }
 
+/* table.md: with an internal scroll the header row stays pinned while the body moves. */
+.ud-table--scroll .ud-table__th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
 .ud-table__th.is-sortable {
   cursor: pointer;
 }
