@@ -206,6 +206,28 @@
   cursor: grab;
 }
 
+/* Tree mode: every row reserves an arrow slot so labels align by depth. */
+.ud-transfer__arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--ud-color-text-secondary);
+  cursor: pointer;
+}
+
+.ud-transfer__arrow.is-leaf {
+  cursor: inherit;
+}
+
+.ud-transfer__check {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
 .ud-transfer__row.is-dragging {
   opacity: 0.5;
 }

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { TransferItem } from './types'
-import { Close, Drag, Search } from '@icon-park/vue-next'
+import { Close, Down, Drag, Right, Search } from '@icon-park/vue-next'
 import { computed, shallowRef } from 'vue'
 import { useLocale } from '../../config'
 import CheckBox from '../../internal/check-box.vue'
 import ParkIcon from '../../internal/park-icon.vue'
-import { allChecked, chosenItems, matchingItems, orderedItems } from './state'
+import { allChecked, chosenItems, flattenItems, orderedItems } from './state'
 
 /*
  * Specified in transfer.md: the left panel lists every option with a checkbox, the
@@ -64,7 +64,10 @@ const resolvedClearText = computed(() => clearText ?? locale.value.transfer.clea
 const leftQuery = shallowRef('')
 
 const selected = computed(() => model.value ?? [])
-const leftItems = computed(() => matchingItems(data, leftQuery.value))
+const expanded = shallowRef<Set<string>>(new Set())
+// transfer.md: the option area may be a tree; the chosen area stays flat.
+const leftRows = computed(() => flattenItems(data, expanded.value, leftQuery.value))
+const leftItems = computed(() => leftRows.value.map(row => row.item))
 // Sortable mode follows the chosen order so a drag can change it; otherwise data order wins.
 const rightItems = computed(() => (sortable
   ? orderedItems(data, selected.value)
@@ -82,6 +85,31 @@ const rootStyle = computed(() => ({
 
 function isSelected(key: string) {
   return selected.value.includes(key)
+}
+
+function hasChildren(item: TransferItem) {
+  return Boolean(item.children?.length)
+}
+
+function isExpanded(item: TransferItem) {
+  return expanded.value.has(item.key)
+}
+
+function toggleExpand(item: TransferItem) {
+  const next = new Set(expanded.value)
+  if (next.has(item.key))
+    next.delete(item.key)
+  else
+    next.add(item.key)
+  expanded.value = next
+}
+
+/** A parent row only expands; its checkbox is what selects it (tree rule). */
+function onLeftRow(item: TransferItem) {
+  if (hasChildren(item))
+    toggleExpand(item)
+  else
+    toggle(item)
 }
 
 function toggle(item: TransferItem) {
@@ -217,29 +245,45 @@ function onDrop(target: TransferItem) {
         </div>
         <div class="ud-transfer__list">
           <button
-            v-for="item in leftItems"
-            :key="item.key"
+            v-for="row in leftRows"
+            :key="row.item.key"
             type="button"
             class="ud-transfer__row"
-            :class="{ 'is-disabled': item.disabled || disabled }"
-            :disabled="disabled || item.disabled"
-            @click="toggle(item)"
+            :class="{ 'is-disabled': row.item.disabled || disabled }"
+            :disabled="disabled || row.item.disabled"
+            :style="{ paddingLeft: `${8 + row.depth * 16}px` }"
+            @click="onLeftRow(row.item)"
           >
+            <span
+              class="ud-transfer__arrow"
+              :class="{ 'is-open': isExpanded(row.item), 'is-leaf': !hasChildren(row.item) }"
+              @click.stop="hasChildren(row.item) && toggleExpand(row.item)"
+            >
+              <ParkIcon
+                v-if="hasChildren(row.item)"
+                :icon="isExpanded(row.item) ? Down : Right"
+              />
+            </span>
             <slot
               name="left-item"
-              :item="item"
-              :selected="isSelected(item.key)"
+              :item="row.item"
+              :selected="isSelected(row.item.key)"
             >
-              <CheckBox
-                :checked="isSelected(item.key)"
-                :disabled="disabled || item.disabled"
-              />
+              <span
+                class="ud-transfer__check"
+                @click.stop="toggle(row.item)"
+              >
+                <CheckBox
+                  :checked="isSelected(row.item.key)"
+                  :disabled="disabled || row.item.disabled"
+                />
+              </span>
               <span class="ud-transfer__text">
-                <span class="ud-transfer__title">{{ item.label }}</span>
+                <span class="ud-transfer__title">{{ row.item.label }}</span>
                 <span
-                  v-if="item.description"
+                  v-if="row.item.description"
                   class="ud-transfer__description"
-                >{{ item.description }}</span>
+                >{{ row.item.description }}</span>
               </span>
             </slot>
           </button>
