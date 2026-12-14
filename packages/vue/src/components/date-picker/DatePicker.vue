@@ -152,13 +152,9 @@ watch(displayValue, (value) => {
 
 const footerVisible = computed(() => showFooter || isDateTime.value || shortcuts.length > 0)
 const canConfirm = computed(() => !isRange.value || (!!draftStart.value && !!draftEnd.value))
-const panelOffsets = computed(() => {
-  if (isDateTime.value)
-    return [0]
-  if (isRange.value)
-    return [0, 1]
-  return [0]
-})
+const panelOffsets = computed(() => (isRange.value
+  ? [0, 1]
+  : [0]))
 
 function panelView(offset: number): DatePanelView {
   if (isRange.value && view.value === 'year') {
@@ -172,7 +168,7 @@ function panelView(offset: number): DatePanelView {
 function panelDate(offset: number) {
   if (panelView(offset) !== 'date')
     return viewDate.value
-  return isRange.value && !isDateTime.value
+  return isRange.value
     ? viewDate.value.add(offset, 'month')
     : viewDate.value
 }

@@ -43,7 +43,7 @@ description: 输入或选择日期、月份、年份和日期范围的控件。
 
 ## 日期与时间
 
-`type="datetime"` / `type="datetimerange"` 在日历右侧加入时、分列，日期与时间共用同一个确认底栏；`format` 包含 `s` 时同时显示秒列。时间列会跟随当前编辑的开始或结束日期；`type="datetimerange"` 在此模式下使用单日历，便于同时查看时间列。
+`type="datetime"` / `type="datetimerange"` 在日历右侧加入时、分列，日期与时间共用同一个确认底栏；`format` 包含 `s` 时同时显示秒列。时间列会跟随当前编辑的开始或结束日期；`type="datetimerange"` 使用双面板，时间列位于面板右侧。
 
 :::demo date-picker/datetime 日期与时间
 :::

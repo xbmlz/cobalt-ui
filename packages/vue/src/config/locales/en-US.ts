@@ -42,6 +42,8 @@ export const enUS: LocaleMessages = {
     next: 'Next page',
     nextPages: count => `Next ${count} pages`,
     previousPages: count => `Previous ${count} pages`,
+    goTo: 'Go to',
+    page: 'page',
   },
   tag: {
     remove: 'Remove',
@@ -76,6 +78,7 @@ export const enUS: LocaleMessages = {
     clear: 'Clear color',
     recent: 'Recently used',
     recentlyUsed: swatch => `Recently used ${swatch}`,
+    customColor: 'Custom color',
   },
   imageViewer: {
     label: 'Image preview',
@@ -107,6 +110,7 @@ export const enUS: LocaleMessages = {
   anchor: {
     loading: 'Loading',
     failure: 'Failed to load',
+    retry: 'Retry',
   },
   timeline: {
     collapse: 'Collapse',

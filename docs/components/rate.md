@@ -103,12 +103,12 @@ Rate 用于展示评分，或为用户提供评分功能。已打分与未打分
 | `allowHalf` | 是否允许半星，点击左右半边分别给半星与全星 | `boolean` | `false` |
 | `clearable` | 再次点击当前分数是否清除 | `boolean` | `true` |
 | `showText` | 是否显示即时提示 | `boolean` | `false` |
-| `texts` | 各分数段的提示文案，索引 0 对应 1 分 | `string[]` | 很差 / 较差 / 一般 / 较好 / 很好 |
-| `emptyText` | 未评分时的提示文案 | `string` | `'Rate'` |
+| `texts` | 各分数段的提示文案，索引 0 对应 1 分 | `string[]` | 跟随 `locale.rate.texts`（zh-CN：很差 / 较差 / 一般 / 较好 / 很好） |
+| `emptyText` | 未评分时的提示文案 | `string` | 跟随 `locale.rate.empty`（zh-CN：评分） |
 | `icon` | 自定义图标组件 | `Component` | 星形 |
 | `disabled` | 是否禁用 | `boolean` | `false` |
 | `readonly` | 是否只读 | `boolean` | `false` |
-| `label` | 评分组的 `aria-label` | `string` | `'Rating'` |
+| `label` | 评分组的 `aria-label` | `string` | 跟随 `locale.rate.label`（zh-CN：评分） |
 
 ### 键盘操作
 
@@ -122,4 +122,4 @@ Rate 用于展示评分，或为用户提供评分功能。已打分与未打分
 | 变量 | 说明 | 默认值 |
 | --- | --- | --- |
 | `--ud-rate-active` | 已打分与悬停的颜色 | `--ud-yellow-500` |
-| `--ud-rate-idle` | 未打分的颜色 | `--ud-color-border` |
+| `--ud-rate-idle` | 未打分的颜色 | `--ud-color-border-muted` |

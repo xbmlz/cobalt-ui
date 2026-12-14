@@ -97,7 +97,7 @@ description: 选择、拖拽或图片墙上传文件，支持格式 / 大小 / �
 | `maxCount` | 附件数量上限，达到后禁用上传 | `number` | - |
 | `maxSize` | 单个文件大小上限（字节），超限文件标记错误 | `number` | - |
 | `listType` | 附件列表形态：文本 / 图片墙 | `'text' \| 'picture'` | `'text'` |
-| `size` | 附件行尺寸：常规 / 小 | `'normal' \| 'small'` | `'normal'` |
+| `size` | 附件行尺寸：常规 / 小 | `'normal' \| 'small'` | `-`（未设置时按 `normal` 解析） |
 | `action` | 上传接口地址；未提供时直接标记成功 | `string` | - |
 | `headers` | 上传请求头 | `Record<string, string>` | - |
 | `withCredentials` | 上传请求是否携带凭证 | `boolean` | `false` |

@@ -106,6 +106,8 @@ export interface LocaleMessages {
     next: string
     nextPages: (count: number) => string
     previousPages: (count: number) => string
+    goTo: string
+    page: string
   }
   tag: {
     remove: string
@@ -140,6 +142,7 @@ export interface LocaleMessages {
     clear: string
     recent: string
     recentlyUsed: (swatch: string) => string
+    customColor: string
   }
   imageViewer: {
     label: string
@@ -171,6 +174,7 @@ export interface LocaleMessages {
   anchor: {
     loading: string
     failure: string
+    retry: string
   }
   timeline: {
     collapse: string

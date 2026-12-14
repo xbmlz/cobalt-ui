@@ -476,7 +476,7 @@ function onChannel(channel: 'r' | 'g' | 'b', event: Event) {
               @click="openCustom"
             >
               <span class="ud-color-picker__rainbow" />
-              <span class="ud-color-picker__more-text">Custom color</span>
+              <span class="ud-color-picker__more-text">{{ locale.colorPicker.customColor }}</span>
               <ParkIcon
                 class="ud-color-picker__more-arrow"
                 :icon="Right"

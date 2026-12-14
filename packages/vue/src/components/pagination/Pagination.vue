@@ -182,7 +182,7 @@ function jumpWidth() {
       v-if="jumperShown"
       class="ud-pagination__jumper"
     >
-      Go to
+      {{ locale.pagination.goTo }}
       <input
         class="ud-pagination__jump"
         inputmode="numeric"
@@ -193,7 +193,7 @@ function jumpWidth() {
         @input="onDraft"
         @keydown.enter.prevent="commit"
       >
-      page
+      {{ locale.pagination.page }}
     </label>
   </nav>
 </template>

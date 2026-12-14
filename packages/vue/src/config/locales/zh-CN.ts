@@ -42,6 +42,8 @@ export const zhCN: LocaleMessages = {
     next: '下一页',
     nextPages: count => `后 ${count} 页`,
     previousPages: count => `前 ${count} 页`,
+    goTo: '跳至',
+    page: '页',
   },
   tag: {
     remove: '移除',
@@ -76,6 +78,7 @@ export const zhCN: LocaleMessages = {
     clear: '清除颜色',
     recent: '最近使用',
     recentlyUsed: swatch => `最近使用 ${swatch}`,
+    customColor: '自定义颜色',
   },
   imageViewer: {
     label: '图片预览',
@@ -107,6 +110,7 @@ export const zhCN: LocaleMessages = {
   anchor: {
     loading: '加载中',
     failure: '加载失败',
+    retry: '重试',
   },
   timeline: {
     collapse: '收起',

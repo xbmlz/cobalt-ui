@@ -51,7 +51,7 @@ const hasError = computed(() => Boolean(contextError.value) || error)
 const messageText = computed(() => hasError.value
   ? errorText.value
   : help ?? '')
-const resolvedSize = useComponentSize('Input', {
+const resolvedSize = useComponentSize('FormItem', {
   local: () => size,
   context: form?.size,
   fallback: 'md',

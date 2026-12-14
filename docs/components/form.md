@@ -114,7 +114,7 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 | `rules` | 按 `prop` 配置的校验规则 | `FormRules` | `{}` |
 | `layout` | 标题布局 | `'vertical' \| 'horizontal'` | `'vertical'` |
 | `columns` | 字段列数 | `1 \| 2 \| 3 \| 4` | `1` |
-| `size` | 传递给表单控件的尺寸 | `'sm' \| 'md' \| 'lg'` | `'md'` |
+| `size` | 传递给表单控件的尺寸 | `'sm' \| 'md' \| 'lg'` | `-`（未设置时按 `md` 解析） |
 | `gap` | 字段间距 | `'compact' \| 'default'` | `'default'` |
 | `validateTrigger` | 默认校验时机 | `'blur' \| 'input' \| 'submit'` | `'blur'` |
 | `labelWidth` | 横向布局的标题列宽 | `string \| number` | `'120px'` |

@@ -215,7 +215,7 @@ function go(key: string) {
         class="ud-anchor__retry"
         @click="emit('retry')"
       >
-        Retry
+        {{ locale.anchor.retry }}
       </button>
     </div>
     <ul

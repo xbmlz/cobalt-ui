@@ -281,7 +281,7 @@ function onMoreAction(command: string | undefined) {
                 >
                   <span class="ud-drawer__action">
                     <Button type="text">
-                      More
+                      {{ locale.common.more }}
                       <ParkIcon
                         class="ud-drawer__more-caret"
                         :icon="Down"

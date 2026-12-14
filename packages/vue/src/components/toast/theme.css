@@ -137,7 +137,8 @@
 /* Specified: 32px from the top on web, centred, newest at the bottom. The stack gap and side margin are inferred. */
 .ud-toast-host {
   position: fixed;
-  z-index: 1100;
+  /* toast.md:167 — Toast sits above everything in the app, including dialogs. */
+  z-index: 2000;
   left: 16px;
   right: 16px;
   display: flex;

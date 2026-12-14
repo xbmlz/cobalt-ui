@@ -259,31 +259,37 @@ const selectedKey = computed(() => draft.value
 const hourOptions = computed(() => {
   if (!draft.value)
     return []
-  return timePartOptions(24, hourStep, draft.value.hours).map(value => ({
-    value,
-    label: formatHour(value),
-    disabled: disabledFor({ hours: value, minutes: draft.value?.minutes ?? 0, seconds: draft.value?.seconds ?? 0 }),
-  }))
+  return timePartOptions(24, hourStep, draft.value.hours)
+    .map(value => ({
+      value,
+      label: formatHour(value),
+      disabled: disabledFor({ hours: value, minutes: draft.value?.minutes ?? 0, seconds: draft.value?.seconds ?? 0 }),
+    }))
+    .filter(option => !(option.disabled && hideDisabledOptions))
 })
 
 const minuteOptions = computed(() => {
   if (!draft.value)
     return []
-  return timePartOptions(60, minuteStep, draft.value.minutes).map(value => ({
-    value,
-    label: String(value).padStart(2, '0'),
-    disabled: disabledFor({ hours: draft.value?.hours ?? 0, minutes: value, seconds: draft.value?.seconds ?? 0 }),
-  }))
+  return timePartOptions(60, minuteStep, draft.value.minutes)
+    .map(value => ({
+      value,
+      label: String(value).padStart(2, '0'),
+      disabled: disabledFor({ hours: draft.value?.hours ?? 0, minutes: value, seconds: draft.value?.seconds ?? 0 }),
+    }))
+    .filter(option => !(option.disabled && hideDisabledOptions))
 })
 
 const secondOptions = computed(() => {
   if (!draft.value)
     return []
-  return timePartOptions(60, secondStep, draft.value.seconds).map(value => ({
-    value,
-    label: String(value).padStart(2, '0'),
-    disabled: disabledFor({ hours: draft.value?.hours ?? 0, minutes: draft.value?.minutes ?? 0, seconds: value }),
-  }))
+  return timePartOptions(60, secondStep, draft.value.seconds)
+    .map(value => ({
+      value,
+      label: String(value).padStart(2, '0'),
+      disabled: disabledFor({ hours: draft.value?.hours ?? 0, minutes: draft.value?.minutes ?? 0, seconds: value }),
+    }))
+    .filter(option => !(option.disabled && hideDisabledOptions))
 })
 
 function chooseCombined(option: { parts: TimeParts, disabled: boolean }) {

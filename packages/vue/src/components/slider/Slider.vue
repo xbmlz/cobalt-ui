@@ -74,21 +74,23 @@ function valueAt(clientX: number, clientY: number) {
 }
 
 function apply(index: number, value: number) {
-  const low = Math.min(pair.value[0], pair.value[1])
-  const high = Math.max(pair.value[0], pair.value[1])
   if (!isRange.value) {
     model.value = value
     return
   }
-  model.value = index === 0
-    ? [
-        Math.min(value, high),
-        high,
-      ]
-    : [
-        low,
-        Math.max(value, low),
-      ]
+  // slider.md: either thumb can be dragged past the other; the pair stays a
+  // two-value array and is sorted back into [start, end] on release.
+  const next: [number, number] = [pair.value[0], pair.value[1]]
+  next[index] = value
+  model.value = next
+}
+
+function normalizeRange() {
+  if (!isRange.value)
+    return
+  const [start, end] = pair.value
+  if (start > end)
+    model.value = [end, start]
 }
 
 function nearest(value: number) {
@@ -124,6 +126,7 @@ function onMove(event: PointerEvent) {
 }
 
 function stop() {
+  normalizeRange()
   dragging.value = null
 }
 
@@ -148,6 +151,7 @@ function onThumbKeydown(index: number, event: KeyboardEvent) {
     apply(index, event.key === 'Home'
       ? min
       : max)
+    normalizeRange()
     return
   }
   else {
@@ -159,6 +163,7 @@ function onThumbKeydown(index: number, event: KeyboardEvent) {
     pair.value[isRange.value ? index : 0]! + direction * step,
     { min, max, step },
   ))
+  normalizeRange()
 }
 
 useEventListener(windowTarget, 'pointermove', onMove)
@@ -202,6 +207,7 @@ function pickMark(value: number) {
   if (blocked.value)
     return
   apply(nearest(value), value)
+  normalizeRange()
 }
 
 const activeValue = computed(() => pair.value[dragging.value ?? focusedThumb.value ?? 0] ?? min)
