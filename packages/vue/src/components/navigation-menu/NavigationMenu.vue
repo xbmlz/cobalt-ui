@@ -47,6 +47,8 @@ const model = defineModel<string>({ default: '' })
 const collapsed = defineModel<boolean>('collapsed', { default: false })
 const locale = useLocale()
 const resolvedMoreText = computed(() => moreText ?? locale.value.navigationMenu.more)
+const showMoreText = computed(() => locale.value.navigationMenu.showMore)
+const showLessText = computed(() => locale.value.navigationMenu.showLess)
 const resolvedLabel = computed(() => label ?? locale.value.navigationMenu.label)
 
 const rootRef = useTemplateRef<HTMLElement>('root')
@@ -61,6 +63,10 @@ const thirdKey = shallowRef('')
 const overflowOpen = shallowRef(false)
 const autoCount = shallowRef<number | null>(null)
 const expandedKeys = shallowRef([...defaultExpandedKeys])
+/** Parents whose sub-items are fully expanded via the "查看更多" row. */
+const expandedChildren = shallowRef<string[]>([])
+/** navigation-menu.md: sub-items show five at most, then collapse behind "查看更多". */
+const DEFAULT_VISIBLE_CHILDREN = 5
 const panelStyle = shallowRef<Record<string, string>>({})
 const subPanelStyle = shallowRef<Record<string, string>>({})
 const thirdPanelStyle = shallowRef<Record<string, string>>({})
@@ -87,6 +93,10 @@ interface VerticalRow {
   expanded: boolean
   containsActive: boolean
   activeRow: boolean
+  /** Synthetic "查看更多 / 收起" row for an expanded parent with more than five children. */
+  moreParent?: string
+  moreLabel?: string
+  moreExpanded?: boolean
 }
 
 function containsActive(item: NavMenuItem): boolean {
@@ -109,14 +119,41 @@ const verticalRows = computed<VerticalRow[]>(() => {
         containsActive: containsActive(item),
         activeRow: false,
       })
-      if (expanded && !collapsed.value)
-        walk(item.children!, depth + 1)
+      if (expanded && !collapsed.value) {
+        const children = item.children!
+        const showAll = expandedChildren.value.includes(item.key)
+        const many = children.length > DEFAULT_VISIBLE_CHILDREN
+        walk(many && !showAll
+          ? children.slice(0, DEFAULT_VISIBLE_CHILDREN)
+          : children, depth + 1)
+        if (many) {
+          rows.push({
+            item: { key: `${item.key}::more`, label: '' },
+            depth: depth + 1,
+            hasChildren: false,
+            expanded: false,
+            containsActive: false,
+            activeRow: false,
+            moreParent: item.key,
+            moreLabel: showAll
+              ? showLessText.value
+              : showMoreText.value,
+            moreExpanded: showAll,
+          })
+        }
+      }
     }
   }
   walk(items)
   rows.forEach((row) => {
+    const children = row.item.children ?? []
+    const visibleChildren = row.expanded && !collapsed.value
+      ? (children.length > DEFAULT_VISIBLE_CHILDREN && !expandedChildren.value.includes(row.item.key)
+          ? children.slice(0, DEFAULT_VISIBLE_CHILDREN)
+          : children)
+      : []
     row.activeRow = row.containsActive
-      && !(row.expanded && !collapsed.value && row.item.children?.some(containsActive))
+      && !visibleChildren.some(containsActive)
   })
   return rows
 })
@@ -412,10 +449,12 @@ function select(key: string) {
 function toggleItem(item: NavMenuItem) {
   if (vertical.value) {
     if (item.children?.length) {
-      const index = expandedKeys.value.indexOf(item.key)
-      expandedKeys.value = index >= 0
+      const open = expandedKeys.value.includes(item.key)
+      expandedKeys.value = open
         ? expandedKeys.value.filter(key => key !== item.key)
         : [...expandedKeys.value, item.key]
+      if (open)
+        expandedChildren.value = expandedChildren.value.filter(key => key !== item.key)
       return
     }
     select(item.key)
@@ -429,6 +468,12 @@ function toggleItem(item: NavMenuItem) {
     showPanel(item.key)
   else
     select(item.key)
+}
+
+function toggleMore(parentKey: string) {
+  expandedChildren.value = expandedChildren.value.includes(parentKey)
+    ? expandedChildren.value.filter(key => key !== parentKey)
+    : [...expandedChildren.value, parentKey]
 }
 
 function onVerticalEnter(item: NavMenuItem) {
@@ -560,7 +605,7 @@ useEventListener(windowTarget, 'keydown', onKey)
         class="ud-navigation-menu__side-item"
         :class="{
           'is-active': row.activeRow,
-          'is-open': row.expanded,
+          'is-open': row.expanded || row.moreExpanded === true,
           'is-collapsed': collapsed,
           'has-actions': !collapsed && actionsOf(row.item).length > 0,
         }"
@@ -570,6 +615,24 @@ useEventListener(windowTarget, 'keydown', onKey)
         @mouseleave="hoverClose()"
       >
         <button
+          v-if="row.moreParent"
+          type="button"
+          class="ud-navigation-menu__side-link ud-navigation-menu__side-link--more"
+          :aria-expanded="row.moreExpanded"
+          @click="toggleMore(row.moreParent)"
+        >
+          <span
+            class="ud-navigation-menu__side-icon"
+            aria-hidden="true"
+          />
+          <span class="ud-navigation-menu__side-label">{{ row.moreLabel }}</span>
+          <ParkIcon
+            class="ud-navigation-menu__side-arrow"
+            :icon="Down"
+          />
+        </button>
+        <button
+          v-if="!row.moreParent"
           type="button"
           class="ud-navigation-menu__side-link"
           :aria-current="model === row.item.key ? 'page' : undefined"

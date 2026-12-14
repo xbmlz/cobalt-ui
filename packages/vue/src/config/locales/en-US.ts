@@ -98,6 +98,8 @@ export const enUS: LocaleMessages = {
   navigationMenu: {
     label: 'Navigation menu',
     more: 'More',
+    showMore: 'Show more',
+    showLess: 'Show less',
     expandSidebar: 'Expand sidebar',
     collapseSidebar: 'Collapse sidebar',
   },

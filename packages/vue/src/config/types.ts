@@ -162,6 +162,8 @@ export interface LocaleMessages {
   navigationMenu: {
     label: string
     more: string
+    showMore: string
+    showLess: string
     expandSidebar: string
     collapseSidebar: string
   }

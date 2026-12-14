@@ -98,6 +98,8 @@ export const zhCN: LocaleMessages = {
   navigationMenu: {
     label: '导航菜单',
     more: '更多',
+    showMore: '查看更多',
+    showLess: '收起',
     expandSidebar: '展开侧栏',
     collapseSidebar: '收起侧栏',
   },
