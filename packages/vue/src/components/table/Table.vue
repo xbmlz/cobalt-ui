@@ -26,6 +26,7 @@ const {
   expandable = false,
   groupBy,
   rowSortable = false,
+  columnSortable = false,
   summaryPosition = 'bottom',
   height,
   emptyText = 'No data',
@@ -47,6 +48,8 @@ const {
   groupBy?: string
   /** Drag handle on each row; the parent reorders its data on `rowMove`. */
   rowSortable?: boolean
+  /** Drag handle on each header; the parent reorders its columns on `columnMove`. */
+  columnSortable?: boolean
   /** Where the `summary` slot row sits. */
   summaryPosition?: 'top' | 'bottom'
   /** Caps the table height; the body scrolls inside and the header stays pinned. */
@@ -59,6 +62,8 @@ const emit = defineEmits<{
   sortChange: [key: string | null, direction: 'asc' | 'desc' | null]
   /** A dragged row was dropped on another one; the parent reorders `data`. */
   rowMove: [from: string, to: string]
+  /** A dragged column was dropped on another one; the parent reorders `columns`. */
+  columnMove: [from: string, to: string]
 }>()
 
 const sorting = shallowRef<SortingState>([])
@@ -134,6 +139,23 @@ function onRowDrop(target: string) {
   if (!dragged || dragged === target)
     return
   emit('rowMove', dragged, target)
+}
+
+const draggingColumnKey = shallowRef<string | null>(null)
+
+function onColumnDragStart(key: string, event: DragEvent) {
+  draggingColumnKey.value = key
+  event.dataTransfer?.setData('text/plain', key)
+  if (event.dataTransfer)
+    event.dataTransfer.effectAllowed = 'move'
+}
+
+function onColumnDrop(target: string) {
+  const dragged = draggingColumnKey.value
+  draggingColumnKey.value = null
+  if (!dragged || dragged === target)
+    return
+  emit('columnMove', dragged, target)
 }
 
 function isRowExpanded(key: string) {
@@ -435,15 +457,30 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
               'is-sorted': header.column.getIsSorted(),
               'is-fixed-left': metaOf(header)?.fixed === 'left',
               'is-fixed-right': metaOf(header)?.fixed === 'right',
+              'is-dragging': draggingColumnKey === metaOf(header)?.key,
             }"
             :colspan="header.colSpan"
             :style="headerStyle(header)"
             @click="toggleSort(header, $event)"
+            @dragover.prevent
+            @drop.prevent="columnSortable && metaOf(header) && onColumnDrop(metaOf(header)!.key)"
           >
             <span
               v-if="!header.isPlaceholder"
               class="ud-table__th-content"
             >
+              <!-- table.md: column drag shows a handle in the header on hover. -->
+              <span
+                v-if="columnSortable && metaOf(header)"
+                class="ud-table__col-drag"
+                draggable="true"
+                :aria-hidden="true"
+                @click.stop
+                @dragstart="onColumnDragStart(metaOf(header)!.key, $event)"
+                @dragend="draggingColumnKey = null"
+              >
+                <ParkIcon :icon="Drag" />
+              </span>
               {{ header.column.columnDef.header }}
               <span
                 v-if="header.column.getCanSort()"

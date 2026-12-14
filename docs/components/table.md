@@ -46,6 +46,13 @@ description: 将大量数据进行结构化展示，支持排序、可选边界�
 :::demo table/row-drag 行拖拽排序
 :::
 
+## 列拖拽排序
+
+`column-sortable` 在表头提供拖拽手柄，拖到另一列表头放下时触发 `columnMove(from, to)`，由调用方按事件重排 `columns`；拖动中的表头透明度降为 50%。
+
+:::demo table/column-drag 列拖拽排序
+:::
+
 ## 分组表格
 
 `group-by` 按指定列聚合行：分组行整行都是展开 / 收起热区，组内行按原顺序展示；分组只对一级数据生效。
@@ -111,7 +118,7 @@ description: 将大量数据进行结构化展示，支持排序、可选边界�
 
 ## 实现范围
 
-已实现基础表格、排序、三种尺寸、边界、条纹、多级表头、固定表头与内部滚动、固定列、勾选列与批量操作栏、树形表格、嵌套表格、分组表格、行拖拽排序、总结行、空状态、`cell` / `batch` / `expand` / `summary` 插槽。后续规划：列拖拽、分页联动与虚拟滚动。
+已实现基础表格、排序、三种尺寸、边界、条纹、多级表头、固定表头与内部滚动、固定列、勾选列与批量操作栏、树形表格、嵌套表格、分组表格、行 / 列拖拽排序、总结行、空状态、`cell` / `batch` / `expand` / `summary` 插槽。后续规划：分页联动与虚拟滚动。
 
 ## API
 
@@ -136,6 +143,7 @@ description: 将大量数据进行结构化展示，支持排序、可选边界�
 | `expandable` | 显示 28px 展开列，展开内容由 `expand` 插槽提供 | `boolean` | `false` |
 | `groupBy` | 按该列聚合行，分组行可展开 / 收起 | `string` | - |
 | `rowSortable` | 行带拖拽手柄，放下时触发 `rowMove` | `boolean` | `false` |
+| `columnSortable` | 表头带拖拽手柄，放下时触发 `columnMove` | `boolean` | `false` |
 | `summaryPosition` | 总结行位置 | `'top' \| 'bottom'` | `'bottom'` |
 | `height` | 表格高度上限；内部滚动时表头吸顶 | `number \| string` | - |
 | `emptyText` | 无数据文案 | `string` | `'No data'` |
@@ -146,6 +154,7 @@ description: 将大量数据进行结构化展示，支持排序、可选边界�
 | --- | --- | --- |
 | `sortChange` | 排序变化；恢复默认时 `key` 与 `direction` 为 `null` | `(key: string \| null, direction: 'asc' \| 'desc' \| null)` |
 | `rowMove` | 行被拖放到另一行，参数为两行的行键 | `(from: string, to: string)` |
+| `columnMove` | 列被拖放到另一列，参数为两列的列键 | `(from: string, to: string)` |
 
 ### Table Slots
 

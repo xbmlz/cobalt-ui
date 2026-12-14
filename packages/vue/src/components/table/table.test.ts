@@ -151,6 +151,31 @@ describe('table', () => {
     expect(childTree.attributes('style')).toContain('padding-left: 16px')
   })
 
+  it('emits columnMove when a column is dropped on another', async () => {
+    const wrapper = mount(Table, {
+      props: {
+        columns: [
+          { key: 'name', label: 'Name' },
+          { key: 'role', label: 'Role' },
+        ],
+        data: [
+          { id: 1, name: 'A', role: 'Dev' },
+        ],
+        columnSortable: true,
+      },
+    })
+    const handles = wrapper.findAll('.ud-table__col-drag')
+    expect(handles).toHaveLength(2)
+    const dataTransfer = {
+      setData: vi.fn(),
+      effectAllowed: '',
+    }
+    await handles[1]!.trigger('dragstart', { dataTransfer })
+    await wrapper.findAll('.ud-table__th')[0]!.trigger('dragover')
+    await wrapper.findAll('.ud-table__th')[0]!.trigger('drop')
+    expect(wrapper.emitted('columnMove')?.at(-1)).toEqual(['role', 'name'])
+  })
+
   it('emits rowMove when a row is dropped on another', async () => {
     const wrapper = mount(Table, {
       props: {

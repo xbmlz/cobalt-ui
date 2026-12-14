@@ -129,6 +129,27 @@
   text-align: center;
 }
 
+/* table.md: a column drag handle appears on header hover; the dragged header fades. */
+.ud-table__col-drag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  color: var(--ud-color-text-secondary);
+  cursor: grab;
+  opacity: 0;
+}
+
+.ud-table__th:hover .ud-table__col-drag {
+  opacity: 1;
+}
+
+.ud-table__th.is-dragging {
+  opacity: 0.5;
+}
+
 /* table.md: the drag handle appears on row hover; the dragged row fades to 50%. */
 .ud-table__drag-cell {
   box-sizing: border-box;
