@@ -151,6 +151,40 @@ describe('table', () => {
     expect(childTree.attributes('style')).toContain('padding-left: 16px')
   })
 
+  it('renders a summary row at the bottom or top', () => {
+    const bottom = mount(Table, {
+      props: {
+        columns: [
+          { key: 'name', label: 'Name' },
+        ],
+        data: [
+          { id: 1, name: 'A' },
+        ],
+      },
+      slots: {
+        summary: '<span class="summary-text">total</span>',
+      },
+    })
+    expect(bottom.find('tfoot .summary-text').exists()).toBe(true)
+
+    const top = mount(Table, {
+      props: {
+        columns: [
+          { key: 'name', label: 'Name' },
+        ],
+        data: [
+          { id: 1, name: 'A' },
+        ],
+        summaryPosition: 'top',
+      },
+      slots: {
+        summary: '<span class="summary-text">total</span>',
+      },
+    })
+    expect(top.find('thead .summary-text').exists()).toBe(true)
+    expect(top.find('tfoot').exists()).toBe(false)
+  })
+
   it('expands a nested row through the expand slot', async () => {
     const wrapper = mount(Table, {
       props: {

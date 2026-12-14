@@ -24,6 +24,7 @@ const {
   rowKey = 'id',
   tree = false,
   expandable = false,
+  summaryPosition = 'bottom',
   height,
   emptyText = 'No data',
 } = defineProps<{
@@ -40,6 +41,8 @@ const {
   tree?: boolean
   /** Shows the 28px expand column; the `expand` slot fills the nested row. */
   expandable?: boolean
+  /** Where the `summary` slot row sits. */
+  summaryPosition?: 'top' | 'bottom'
   /** Caps the table height; the body scrolls inside and the header stays pinned. */
   height?: number | string
   emptyText?: string
@@ -379,6 +382,18 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
             </span>
           </th>
         </tr>
+        <tr
+          v-if="summaryPosition === 'top' && $slots.summary"
+          class="ud-table__summary-row"
+        >
+          <td :colspan="columnCount + (selectable ? 1 : 0) + (expandable ? 1 : 0)">
+            <slot
+              name="summary"
+              :columns="columns"
+              :data="data"
+            />
+          </td>
+        </tr>
       </thead>
       <tbody class="ud-table__body">
         <template
@@ -475,6 +490,17 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
           </td>
         </tr>
       </tbody>
+      <tfoot v-if="summaryPosition === 'bottom' && $slots.summary">
+        <tr class="ud-table__summary-row">
+          <td :colspan="columnCount + (selectable ? 1 : 0) + (expandable ? 1 : 0)">
+            <slot
+              name="summary"
+              :columns="columns"
+              :data="data"
+            />
+          </td>
+        </tr>
+      </tfoot>
     </table>
     <!-- table.md: the batch bar slides out once rows are selected and sticks to the bottom. -->
     <div
