@@ -96,6 +96,27 @@
   --ud-input-border-color-focus: transparent;
 }
 
+/* Same chrome as Select's underline variant, so the two fields can sit side by side. */
+.ud-input--underline .ud-input__control {
+  border: 0;
+  border-bottom: 1px solid var(--ud-color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.ud-input--underline .ud-input__control:hover {
+  border-bottom-color: var(--ud-input-border-color-hover);
+}
+
+.ud-input--underline:focus-within .ud-input__control {
+  border-bottom-color: var(--ud-input-border-color-focus);
+}
+
+.ud-input--underline.ud-input--readonly .ud-input__control:hover,
+.ud-input--underline.ud-input--disabled .ud-input__control:hover {
+  border-bottom-color: var(--ud-color-border);
+}
+
 .ud-input__label {
   margin: 0 0 var(--ud-input-label-gap);
   color: var(--ud-color-text);

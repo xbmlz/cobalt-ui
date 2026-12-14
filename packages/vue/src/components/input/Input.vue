@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { InputSize } from './types'
+import type { InputSize, InputVariant } from './types'
 import { CloseOne } from '@icon-park/vue-next'
 import { computed, inject, onBeforeUnmount, onMounted, shallowRef, useId, useTemplateRef } from 'vue'
 import { useComponentSize, useLocale } from '../../config'
@@ -13,6 +13,7 @@ const {
   readonly = false,
   error = false,
   required = false,
+  variant,
   borderless = false,
   clearable = false,
   label,
@@ -25,6 +26,8 @@ const {
   readonly?: boolean
   error?: boolean
   required?: boolean
+  /** Field chrome; `borderless` is kept as a deprecated shorthand for `variant="borderless"`. */
+  variant?: InputVariant
   borderless?: boolean
   clearable?: boolean
   label?: string
@@ -35,6 +38,10 @@ const {
 const model = defineModel<string>({ default: '' })
 
 const group = inject(INPUT_GROUP, undefined)
+// `borderless` predates `variant`; it stays as a shorthand for variant="borderless".
+const resolvedVariant = computed<InputVariant>(() => variant ?? (borderless
+  ? 'borderless'
+  : 'default'))
 const locale = useLocale()
 const resolvedSize = useComponentSize('Input', {
   local: () => size,
@@ -102,7 +109,8 @@ defineExpose({ focus, clear })
         'ud-input--error': resolvedError,
         'ud-input--disabled': resolvedDisabled,
         'ud-input--readonly': resolvedReadonly,
-        'ud-input--borderless': borderless,
+        'ud-input--borderless': resolvedVariant === 'borderless',
+        'ud-input--underline': resolvedVariant === 'underline',
       },
     ]"
     :style="$slots['addon-before'] || $slots['addon-after'] ? { '--ud-input-field-min': addonFloor } : undefined"
