@@ -4,6 +4,7 @@ import type { TableColumn, TableRow, TableSize } from './types'
 import { Down, Up } from '@icon-park/vue-next'
 import { coreFeatures, createSortedRowModel, rowSortingFeature, sortFn_alphanumeric, sortFn_datetime, sortFn_text, useTable } from '@tanstack/vue-table'
 import { computed, shallowRef } from 'vue'
+import CheckBox from '../../internal/check-box.vue'
 import ParkIcon from '../../internal/park-icon.vue'
 
 /*
@@ -19,6 +20,8 @@ const {
   size = 'default',
   bordered = false,
   striped = false,
+  selectable = false,
+  rowKey = 'id',
   height,
   emptyText = 'No data',
 } = defineProps<{
@@ -27,6 +30,10 @@ const {
   size?: TableSize
   bordered?: boolean
   striped?: boolean
+  /** Shows the 40px selection column and the batch bar. */
+  selectable?: boolean
+  /** Field that identifies a row for selection. */
+  rowKey?: string
   /** Caps the table height; the body scrolls inside and the header stays pinned. */
   height?: number | string
   emptyText?: string
@@ -38,6 +45,25 @@ const emit = defineEmits<{
 }>()
 
 const sorting = shallowRef<SortingState>([])
+const selected = defineModel<string[]>('selected', {
+  default: () => [],
+})
+
+const selectionWidth = computed(() => (selectable ? 40 : 0))
+
+function keyOf(row: TableRow): string {
+  return String(row[rowKey] ?? '')
+}
+
+function toggleRow(key: string) {
+  selected.value = selected.value.includes(key)
+    ? selected.value.filter(item => item !== key)
+    : [...selected.value, key]
+}
+
+function clearSelection() {
+  selected.value = []
+}
 
 function toColumnDef(column: TableColumn): ColumnDef<any, TableRow> {
   if (column.children?.length) {
@@ -90,6 +116,21 @@ const table = useTable({
   onSortingChange,
 } as any)
 
+const visibleKeys = computed(() => table.getRowModel().rows.map(row => keyOf(row.original)))
+const allSelected = computed(() => visibleKeys.value.length > 0 && visibleKeys.value.every(key => selected.value.includes(key)))
+const someSelected = computed(() => !allSelected.value && visibleKeys.value.some(key => selected.value.includes(key)))
+
+function toggleAll() {
+  selected.value = allSelected.value
+    ? selected.value.filter(key => !visibleKeys.value.includes(key))
+    : [
+        ...new Set([
+          ...selected.value,
+          ...visibleKeys.value,
+        ]),
+      ]
+}
+
 type MetaSource = {
   columnDef?: { meta?: unknown }
   column?: { columnDef?: { meta?: unknown } }
@@ -119,7 +160,8 @@ function pxOf(width?: number | string): number {
 const fixedOffsets = computed(() => {
   const leaves = flattenColumns(columns)
   const left: Record<string, number> = {}
-  let total = 0
+  // A selection column sits at the very left edge, so fixed-left columns start after it.
+  let total = selectionWidth.value
   for (const column of leaves) {
     if (column.fixed === 'left') {
       left[column.key] = total
@@ -209,9 +251,22 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
     <table class="ud-table__table">
       <thead class="ud-table__head">
         <tr
-          v-for="group in table.getHeaderGroups()"
+          v-for="(group, groupIndex) in table.getHeaderGroups()"
           :key="group.id"
         >
+          <!-- table.md: the selection column is 40px wide and sits at the far left. -->
+          <th
+            v-if="selectable && groupIndex === 0"
+            class="ud-table__th ud-table__selection is-fixed-left"
+            :rowspan="table.getHeaderGroups().length"
+            :style="{ width: '40px', left: '0px' }"
+          >
+            <CheckBox
+              :checked="allSelected"
+              :indeterminate="someSelected"
+              @click="toggleAll"
+            />
+          </th>
           <th
             v-for="header in group.headers"
             :key="header.id"
@@ -255,6 +310,16 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
           class="ud-table__row"
         >
           <td
+            v-if="selectable"
+            class="ud-table__td ud-table__selection is-fixed-left"
+            :style="{ width: '40px', left: '0px' }"
+          >
+            <CheckBox
+              :checked="selected.includes(keyOf(row.original))"
+              @click="toggleRow(keyOf(row.original))"
+            />
+          </td>
+          <td
             v-for="cell in row.getAllCells()"
             :key="cell.id"
             class="ud-table__td"
@@ -285,5 +350,24 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
         </tr>
       </tbody>
     </table>
+    <!-- table.md: the batch bar slides out once rows are selected and sticks to the bottom. -->
+    <div
+      v-if="selectable && selected.length"
+      class="ud-table__batch"
+    >
+      <span class="ud-table__batch-count">{{ selected.length }} selected</span>
+      <slot
+        name="batch"
+        :selected="selected"
+        :clear="clearSelection"
+      />
+      <button
+        type="button"
+        class="ud-table__batch-clear"
+        @click="clearSelection"
+      >
+        Clear
+      </button>
+    </div>
   </div>
 </template>

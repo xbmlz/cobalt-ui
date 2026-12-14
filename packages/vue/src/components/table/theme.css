@@ -128,3 +128,45 @@
   color: var(--ud-color-text-secondary);
   text-align: center;
 }
+
+/* table.md: the selection column is fixed at 40px. */
+.ud-table__selection {
+  box-sizing: border-box;
+  width: 40px;
+  min-width: 40px;
+  max-width: 40px;
+  padding-right: 0;
+  padding-left: 12px;
+  text-align: left;
+}
+
+/* table.md: the batch bar slides out after a selection and sticks to the bottom. */
+.ud-table__batch {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--ud-table-border-color);
+  background: var(--ud-color-bg-white);
+  box-shadow: var(--ud-shadow-up-s1);
+}
+
+.ud-table__batch-count {
+  color: var(--ud-color-text-secondary);
+  font-size: var(--ud-font-size-body-sm);
+}
+
+.ud-table__batch-clear {
+  margin-left: auto;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--ud-radius-xs);
+  background: transparent;
+  color: var(--ud-color-brand-text);
+  font: inherit;
+  cursor: pointer;
+}

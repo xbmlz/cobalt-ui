@@ -46,6 +46,13 @@ description: 将大量数据进行结构化展示，支持排序、可选边界�
 :::demo table/fixed-columns 固定姓名列与操作列
 :::
 
+## 勾选与批量操作
+
+`selectable` 在最左侧显示 40px 勾选列（表头可全选当前行），勾选后底部浮出批量操作栏；用 `v-model:selected` 绑定选中的行键，`batch` 插槽放置批量按钮。
+
+:::demo table/selection 勾选列与批量操作栏
+:::
+
 ## 边界与条纹
 
 `bordered` 为表格及单元格添加 1px 分割线，`striped` 为偶数行添加底色；两者默认关闭。
@@ -69,9 +76,15 @@ description: 将大量数据进行结构化展示，支持排序、可选边界�
 
 ## 实现范围
 
-已实现基础表格、排序、三种尺寸、边界、条纹、多级表头、固定表头与内部滚动、固定列、空状态与 `cell` 插槽。后续规划：树形与分组表格、行 / 列拖拽、勾选列与批量操作栏、总结行、分页联动与虚拟滚动。
+已实现基础表格、排序、三种尺寸、边界、条纹、多级表头、固定表头与内部滚动、固定列、勾选列与批量操作栏、空状态、`cell` 与 `batch` 插槽。后续规划：树形与分组表格、行 / 列拖拽、总结行、分页联动与虚拟滚动。
 
 ## API
+
+### Table Models
+
+| 名称 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `v-model:selected` | 选中的行键 | `string[]` | `[]` |
 
 ### Table Attributes
 
@@ -82,6 +95,8 @@ description: 将大量数据进行结构化展示，支持排序、可选边界�
 | `size` | 行高尺寸 | `'compact' \| 'default' \| 'loose'` | `'default'` |
 | `bordered` | 显示边框 | `boolean` | `false` |
 | `striped` | 偶数行显示底色 | `boolean` | `false` |
+| `selectable` | 显示勾选列与批量操作栏 | `boolean` | `false` |
+| `rowKey` | 行的唯一键字段 | `string` | `'id'` |
 | `height` | 表格高度上限；内部滚动时表头吸顶 | `number \| string` | - |
 | `emptyText` | 无数据文案 | `string` | `'No data'` |
 
@@ -96,6 +111,7 @@ description: 将大量数据进行结构化展示，支持排序、可选边界�
 | 名称 | 说明 | 作用域 |
 | --- | --- | --- |
 | `cell` | 自定义单元格内容 | `{ row, column, value, index }` |
+| `batch` | 批量操作栏的按钮区（仅 `selectable` 且有选中行时显示） | `{ selected, clear }` |
 
 ### TableColumn
 

@@ -85,6 +85,41 @@ describe('table', () => {
     expect(empty.attributes('colspan')).toBe('2')
   })
 
+  it('selects rows and shows the batch bar', async () => {
+    const wrapper = mount(Table, {
+      props: {
+        columns: [
+          { key: 'name', label: 'Name' },
+        ],
+        data: [
+          { id: 1, name: 'A' },
+          { id: 2, name: 'B' },
+        ],
+        selectable: true,
+      },
+    })
+    const selectionHeader = wrapper.findAll('.ud-table__th')[0]!
+    expect(selectionHeader.classes()).toContain('ud-table__selection')
+    const rowChecks = () => wrapper.findAll('.ud-table__row .ud-table__selection .ud-check-box')
+    expect(rowChecks()).toHaveLength(2)
+    expect(wrapper.find('.ud-table__batch').exists()).toBe(false)
+
+    await rowChecks()[0]!.trigger('click')
+    expect(wrapper.emitted('update:selected')?.at(-1)).toEqual([
+      ['1'],
+    ])
+    await wrapper.setProps({
+      selected: ['1'],
+    })
+    expect(wrapper.find('.ud-table__batch').exists()).toBe(true)
+    expect(wrapper.find('.ud-table__batch-count').text()).toContain('1 selected')
+
+    await selectionHeader.find('.ud-check-box').trigger('click')
+    expect(wrapper.emitted('update:selected')?.at(-1)).toEqual([
+      ['1', '2'],
+    ])
+  })
+
   it('stacks fixed columns against their table edge', () => {
     const wrapper = mount(Table, {
       props: {
