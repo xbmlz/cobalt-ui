@@ -20,6 +20,16 @@ export function chosenItems(data: TransferItem[], selected: string[]): TransferI
   return data.filter(item => selected.includes(item.key))
 }
 
+/** The right list in the order the keys were chosen, used by sortable mode. */
+export function orderedItems(data: TransferItem[], selected: string[]): TransferItem[] {
+  return selected.flatMap((key) => {
+    const item = data.find(entry => entry.key === key)
+    return item
+      ? [item]
+      : []
+  })
+}
+
 /** Adds the checked keys, keeping the original order of the data. */
 export function moveRight(data: TransferItem[], selected: string[], checked: string[]): string[] {
   const order = data.map(item => item.key)

@@ -197,6 +197,19 @@
   cursor: not-allowed;
 }
 
+/* A sortable chosen row starts its drag from this handle (transfer.md drag rule). */
+.ud-transfer__drag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--ud-color-text-secondary);
+  cursor: grab;
+}
+
+.ud-transfer__row.is-dragging {
+  opacity: 0.5;
+}
+
 .ud-transfer__text {
   display: flex;
   flex: 1;

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { TransferItem } from './types'
-import { Close, Search } from '@icon-park/vue-next'
+import { Close, Drag, Search } from '@icon-park/vue-next'
 import { computed, shallowRef } from 'vue'
 import { useLocale } from '../../config'
 import CheckBox from '../../internal/check-box.vue'
 import ParkIcon from '../../internal/park-icon.vue'
-import { allChecked, chosenItems, matchingItems } from './state'
+import { allChecked, chosenItems, matchingItems, orderedItems } from './state'
 
 /*
  * Specified in transfer.md: the left panel lists every option with a checkbox, the
@@ -20,6 +20,7 @@ const {
   data,
   titles,
   searchable = false,
+  sortable = false,
   height = 320,
   disabled = false,
   leftEmptyText,
@@ -31,6 +32,7 @@ const {
   data: TransferItem[]
   titles?: [string, string]
   searchable?: boolean
+  sortable?: boolean
   height?: number | string
   disabled?: boolean
   leftEmptyText?: string
@@ -63,7 +65,10 @@ const leftQuery = shallowRef('')
 
 const selected = computed(() => model.value ?? [])
 const leftItems = computed(() => matchingItems(data, leftQuery.value))
-const rightItems = computed(() => chosenItems(data, selected.value))
+// Sortable mode follows the chosen order so a drag can change it; otherwise data order wins.
+const rightItems = computed(() => (sortable
+  ? orderedItems(data, selected.value)
+  : chosenItems(data, selected.value)))
 
 const leftCheckedCount = computed(() => leftItems.value.filter(item => selected.value.includes(item.key)).length)
 const leftAll = computed(() => allChecked(leftItems.value, selected.value))
@@ -118,6 +123,38 @@ function clear() {
     return
   model.value = []
   emit('change', [])
+}
+
+/** Sortable mode moves a chosen row onto another, rewriting the selected order. */
+const draggingKey = shallowRef<string | null>(null)
+
+function onDragStart(item: TransferItem, event: DragEvent) {
+  if (disabled || item.disabled)
+    return
+  draggingKey.value = item.key
+  event.dataTransfer?.setData('text/plain', item.key)
+  if (event.dataTransfer)
+    event.dataTransfer.effectAllowed = 'move'
+}
+
+function onDrop(target: TransferItem) {
+  const dragged = draggingKey.value
+  draggingKey.value = null
+  if (!dragged || dragged === target.key)
+    return
+  const from = selected.value.indexOf(dragged)
+  let to = selected.value.indexOf(target.key)
+  if (from < 0 || to < 0)
+    return
+  const next = [
+    ...selected.value,
+  ]
+  next.splice(from, 1)
+  if (from < to)
+    to -= 1
+  next.splice(to, 0, dragged)
+  model.value = next
+  emit('change', next)
 }
 </script>
 
@@ -242,8 +279,24 @@ function clear() {
             v-for="item in rightItems"
             :key="item.key"
             class="ud-transfer__row"
-            :class="{ 'is-disabled': item.disabled || disabled }"
+            :class="{
+              'is-disabled': item.disabled || disabled,
+              'is-dragging': draggingKey === item.key,
+            }"
+            @dragover.prevent
+            @drop.prevent="sortable && onDrop(item)"
           >
+            <!-- transfer.md: a sortable chosen row carries a drag icon that starts the drag. -->
+            <span
+              v-if="sortable"
+              class="ud-transfer__drag"
+              draggable="true"
+              :aria-hidden="true"
+              @dragstart="onDragStart(item, $event)"
+              @dragend="draggingKey = null"
+            >
+              <ParkIcon :icon="Drag" />
+            </span>
             <slot
               name="right-item"
               :item="item"
