@@ -9,7 +9,7 @@ import { computed, nextTick, onMounted, shallowRef, useTemplateRef, watch } from
 import { useComponentSize, useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import { nextLayerZ } from '../dialog/scroll-lock'
-import { formatTimeParts, minutesToParts, parseTimeInput, TIME_FORMAT, timePartOptions, timePartsKey } from './time'
+import { formatTimeParts, minutesToParts, parseTimeInput, TIME_FORMAT, timeMinutes, timePartOptions, timePartsKey } from './time'
 
 const {
   size,
@@ -26,6 +26,8 @@ const {
   hideDisabledOptions = false,
   showNow = false,
   showFooter = false,
+  min,
+  max,
   disabledTime,
   label,
   placeholder,
@@ -47,6 +49,10 @@ const {
   hideDisabledOptions?: boolean
   showNow?: boolean
   showFooter?: boolean
+  /** Earliest selectable time (for example '09:30'); earlier options are disabled. */
+  min?: string
+  /** Latest selectable time (for example '18:00'); later options are disabled. */
+  max?: string
   disabledTime?: (time: Dayjs) => boolean
   label?: string
   placeholder?: string
@@ -105,8 +111,23 @@ watch(model, () => {
   inputText.value = displayValue.value
 }, { immediate: true })
 
+const minParts = computed(() => (min
+  ? parseTimeInput(min)
+  : null))
+const maxParts = computed(() => (max
+  ? parseTimeInput(max)
+  : null))
+
+/** Bounds and disabledTime both block an option; two pickers can link through them. */
 function disabledFor(parts: TimeParts) {
-  return disabledTime?.(dayjs().hour(parts.hours).minute(parts.minutes).second(parts.seconds)) ?? false
+  if (disabledTime?.(dayjs().hour(parts.hours).minute(parts.minutes).second(parts.seconds)))
+    return true
+  const value = timeMinutes(parts)
+  if (minParts.value && value < timeMinutes(minParts.value))
+    return true
+  if (maxParts.value && value > timeMinutes(maxParts.value))
+    return true
+  return false
 }
 
 function place() {

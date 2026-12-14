@@ -42,11 +42,18 @@ description: 选择符合要求的格式化时间点。
 :::demo time-picker/states 禁用、确认与错误状态
 :::
 
+## 时间跨度联动
+
+规范不单独提供时间段选择器，而是组合两个选择器并做联动：把结束面板的 `min` 绑定开始时间，开始面板的 `max` 绑定结束时间，两端就只允许选择合法的跨度。
+
+:::demo time-picker/linked 开始与结束时间联动
+:::
+
 ## 实现范围
 
-已实现：时分合并、独立时分秒、12 小时制、步进、秒、禁用时间、隐藏禁用项、清除、此刻、确认与取消、尺寸和错误状态。
+已实现：时分合并、独立时分秒、12 小时制、步进、秒、禁用时间、`min` / `max` 时间边界（用于两个选择器的跨度联动）、隐藏禁用项、清除、此刻、确认与取消、尺寸和错误状态。
 
-日期 + 时间合并面板请使用 DatePicker 的 `type="datetime"`；尚未实现时间段选择器的联动和移动端特殊布局。
+日期 + 时间合并面板请使用 DatePicker 的 `type="datetime"`；移动端特殊布局尚未实现。
 
 ## API
 
@@ -67,6 +74,8 @@ description: 选择符合要求的格式化时间点。
 | `hourStep` | 小时步进 | `number` | `1` |
 | `secondStep` | 秒步进 | `number` | `1` |
 | `use12Hours` | 是否使用 12 小时制 | `boolean` | `false` |
+| `min` | 最早可选时间（含），更早的选项禁用 | `string` | - |
+| `max` | 最晚可选时间（含），更晚的选项禁用 | `string` | - |
 | `disabledTime` | 禁用时间；参数为 dayjs 对象 | `(time: Dayjs) => boolean` | - |
 | `hideDisabledOptions` | 是否隐藏禁用项 | `boolean` | `false` |
 | `showNow` | 是否显示「此刻」 | `boolean` | `false` |
