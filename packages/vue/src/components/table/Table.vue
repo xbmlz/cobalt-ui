@@ -24,6 +24,7 @@ const {
   rowKey = 'id',
   tree = false,
   expandable = false,
+  groupBy,
   summaryPosition = 'bottom',
   height,
   emptyText = 'No data',
@@ -41,6 +42,8 @@ const {
   tree?: boolean
   /** Shows the 28px expand column; the `expand` slot fills the nested row. */
   expandable?: boolean
+  /** Column key to aggregate rows by; each group renders a collapsible group row. */
+  groupBy?: string
   /** Where the `summary` slot row sits. */
   summaryPosition?: 'top' | 'bottom'
   /** Caps the table height; the body scrolls inside and the header stays pinned. */
@@ -192,6 +195,54 @@ const table = useTable({
 const visibleKeys = computed(() => table.getRowModel().rows.map(row => keyOf(row.original)))
 const allSelected = computed(() => visibleKeys.value.length > 0 && visibleKeys.value.every(key => selected.value.includes(key)))
 const someSelected = computed(() => !allSelected.value && visibleKeys.value.some(key => selected.value.includes(key)))
+
+const collapsedGroups = shallowRef<Set<string>>(new Set())
+
+type DisplayItem
+  = | { kind: 'row', row: (typeof table.getRowModel)['rows'][number] }
+    | { kind: 'group', value: string, count: number }
+
+/** table.md: a grouped table aggregates one column and each group row toggles its rows. */
+const displayItems = computed<DisplayItem[]>(() => {
+  const rows = table.getRowModel().rows
+  if (!groupBy) {
+    return rows.map(row => ({
+      kind: 'row' as const,
+      row,
+    }))
+  }
+  const groups = new Map<string, typeof rows>()
+  for (const row of rows) {
+    const value = String(row.original[groupBy] ?? '')
+    groups.set(value, [
+      ...(groups.get(value) ?? []),
+      row,
+    ])
+  }
+  return [
+    ...groups.entries(),
+  ].flatMap(([value, groupRows]) => {
+    const items: DisplayItem[] = [
+      { kind: 'group', value, count: groupRows.length },
+    ]
+    if (!collapsedGroups.value.has(value))
+      items.push(...groupRows.map(row => ({ kind: 'row' as const, row })))
+    return items
+  })
+})
+
+function isGroupCollapsed(value: string) {
+  return collapsedGroups.value.has(value)
+}
+
+function toggleGroup(value: string) {
+  const next = new Set(collapsedGroups.value)
+  if (next.has(value))
+    next.delete(value)
+  else
+    next.add(value)
+  collapsedGroups.value = next
+}
 
 function toggleAll() {
   selected.value = allSelected.value
@@ -397,12 +448,26 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
       </thead>
       <tbody class="ud-table__body">
         <template
-          v-for="row in table.getRowModel().rows"
-          :key="row.id"
+          v-for="item in displayItems"
+          :key="item.kind === 'group' ? item.value : item.row.id"
         >
           <tr
+            v-if="item.kind === 'group'"
+            class="ud-table__group"
+            @click="toggleGroup(item.value)"
+          >
+            <td :colspan="columnCount + (selectable ? 1 : 0) + (expandable ? 1 : 0)">
+              <span class="ud-table__group-toggle">
+                <ParkIcon :icon="isGroupCollapsed(item.value) ? Right : Down" />
+                <span class="ud-table__group-label">{{ item.value }}</span>
+                <span class="ud-table__group-count">（{{ item.count }}）</span>
+              </span>
+            </td>
+          </tr>
+          <tr
+            v-else
             class="ud-table__row"
-            :class="{ 'is-expanded': tree && isExpanded(keyOf(row.original)) }"
+            :class="{ 'is-expanded': tree && isExpanded(keyOf(item.row.original)) }"
           >
             <td
               v-if="selectable"
@@ -410,8 +475,8 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
               :style="{ width: '40px', left: '0px' }"
             >
               <CheckBox
-                :checked="selected.includes(keyOf(row.original))"
-                @click="toggleRow(keyOf(row.original))"
+                :checked="selected.includes(keyOf(item.row.original))"
+                @click="toggleRow(keyOf(item.row.original))"
               />
             </td>
             <!-- table.md: the expand icon column sits right of the selection column. -->
@@ -423,14 +488,14 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
               <button
                 type="button"
                 class="ud-table__expand-toggle"
-                :aria-label="isRowExpanded(keyOf(row.original)) ? 'Collapse' : 'Expand'"
-                @click="toggleRowExpand(keyOf(row.original))"
+                :aria-label="isRowExpanded(keyOf(item.row.original)) ? 'Collapse' : 'Expand'"
+                @click="toggleRowExpand(keyOf(item.row.original))"
               >
-                <ParkIcon :icon="isRowExpanded(keyOf(row.original)) ? Down : Right" />
+                <ParkIcon :icon="isRowExpanded(keyOf(item.row.original)) ? Down : Right" />
               </button>
             </td>
             <td
-              v-for="cell in row.getAllCells()"
+              v-for="cell in item.row.getAllCells()"
               :key="cell.id"
               class="ud-table__td"
               :class="{
@@ -443,15 +508,15 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
               <span
                 v-if="tree && metaOf(cell)?.key === firstColumnKey"
                 class="ud-table__tree"
-                :style="{ paddingLeft: `${(depthOf.get(keyOf(row.original)) ?? 0) * 16}px` }"
+                :style="{ paddingLeft: `${(depthOf.get(keyOf(item.row.original)) ?? 0) * 16}px` }"
               >
                 <button
-                  v-if="childrenOf(row.original).length"
+                  v-if="childrenOf(item.row.original).length"
                   type="button"
                   class="ud-table__tree-toggle"
-                  @click.stop="toggleExpand(keyOf(row.original))"
+                  @click.stop="toggleExpand(keyOf(item.row.original))"
                 >
-                  <ParkIcon :icon="isExpanded(keyOf(row.original)) ? Down : Right" />
+                  <ParkIcon :icon="isExpanded(keyOf(item.row.original)) ? Down : Right" />
                 </button>
                 <span
                   v-else
@@ -460,23 +525,23 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
               </span>
               <slot
                 name="cell"
-                :row="row.original"
+                :row="item.row.original"
                 :column="metaOf(cell)"
                 :value="cell.getValue()"
-                :index="row.index"
+                :index="item.row.index"
               >
                 {{ cell.getValue() ?? '' }}
               </slot>
             </td>
           </tr>
           <tr
-            v-if="expandable && isRowExpanded(keyOf(row.original))"
+            v-if="expandable && isRowExpanded(keyOf(item.row.original))"
             class="ud-table__nested"
           >
             <td :colspan="columnCount + (selectable ? 1 : 0) + 1">
               <slot
                 name="expand"
-                :row="row.original"
+                :row="item.row.original"
               />
             </td>
           </tr>

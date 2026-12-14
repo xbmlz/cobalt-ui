@@ -129,6 +129,27 @@
   text-align: center;
 }
 
+/* table.md: a group row spans the table, takes N100 and toggles on any click. */
+.ud-table__group > td {
+  padding: var(--ud-table-padding-y) var(--ud-table-padding-x);
+  border-bottom: 1px solid var(--ud-table-border-color);
+  background: var(--ud-color-bg-1);
+  cursor: pointer;
+}
+
+.ud-table__group-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ud-color-text);
+  font-weight: var(--ud-font-weight-medium);
+}
+
+.ud-table__group-count {
+  color: var(--ud-color-text-secondary);
+  font-weight: var(--ud-font-weight-regular);
+}
+
 /* table.md: the summary row can sit at the top or bottom and stays put while scrolling. */
 .ud-table__summary-row > td {
   padding: var(--ud-table-padding-y) var(--ud-table-padding-x);

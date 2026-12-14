@@ -151,6 +151,27 @@ describe('table', () => {
     expect(childTree.attributes('style')).toContain('padding-left: 16px')
   })
 
+  it('groups rows by a column and collapses a group on click', async () => {
+    const wrapper = mount(Table, {
+      props: {
+        columns: [
+          { key: 'name', label: 'Name' },
+          { key: 'department', label: 'Department' },
+        ],
+        data: [
+          { id: 1, name: 'A', department: '研发部' },
+          { id: 2, name: 'B', department: '设计部' },
+          { id: 3, name: 'C', department: '研发部' },
+        ],
+        groupBy: 'department',
+      },
+    })
+    expect(wrapper.findAll('.ud-table__group')).toHaveLength(2)
+    expect(wrapper.findAll('.ud-table__row')).toHaveLength(3)
+    await wrapper.findAll('.ud-table__group')[0]!.trigger('click')
+    expect(wrapper.findAll('.ud-table__row')).toHaveLength(1)
+  })
+
   it('renders a summary row at the bottom or top', () => {
     const bottom = mount(Table, {
       props: {
