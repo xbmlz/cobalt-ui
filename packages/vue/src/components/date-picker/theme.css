@@ -456,11 +456,8 @@
   flex: none;
   box-sizing: border-box;
   height: var(--ud-date-picker-time-height);
-  margin:
-    calc(var(--ud-date-picker-panel-pad) * -1)
-    calc(var(--ud-date-picker-panel-pad) * -1)
-    calc(var(--ud-date-picker-footer-gap) * -1)
-    0;
+  margin: calc(var(--ud-date-picker-panel-pad) * -1) calc(var(--ud-date-picker-panel-pad) * -1)
+    calc(var(--ud-date-picker-footer-gap) * -1) 0;
   padding-top: var(--ud-date-picker-time-top-pad);
   border-left: 1px solid var(--ud-date-picker-footer-border);
 }
@@ -538,9 +535,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  margin:
-    var(--ud-date-picker-footer-gap)
-    calc(var(--ud-date-picker-panel-pad) * -1)
+  margin: var(--ud-date-picker-footer-gap) calc(var(--ud-date-picker-panel-pad) * -1)
     calc(var(--ud-date-picker-panel-pad) * -1);
   padding: 11px var(--ud-date-picker-panel-pad);
   border-top: 1px solid var(--ud-date-picker-footer-border);
