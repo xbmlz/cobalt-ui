@@ -297,6 +297,12 @@ describe('contrast', () => {
 })
 
 describe('component CSS', () => {
+  /*
+   * Only two files may spell colours out: the colour picker paints the hue wheel,
+   * the channel tracks and the alpha fades, which are the spectrum itself rather
+   * than a palette role, and the image viewer's 80% mask is a fixed overlay.
+   * Everything else reads a token.
+   */
   const allowlist = [
     /[/\\]color-picker[/\\]theme\.css$/,
     /[/\\]imageviewer[/\\]theme\.css$/,
