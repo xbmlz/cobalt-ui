@@ -33,7 +33,12 @@ const labelText = shallowRef('')
 // Only the selected tab is tab-focusable, or the first enabled tab when nothing
 // is selected (docs/components/tabs.md roving tabindex contract).
 const focusable = computed(() => {
-  if (!tabs || tabs.model.value != null) {
+  if (!tabs)
+    return 0
+  // A non-null model that matches no tab counts as "nothing selected", so the
+  // first enabled tab still gets Tab focus.
+  const hasSelected = tabs.items.some(item => item.value === tabs.model.value)
+  if (tabs.model.value != null && hasSelected) {
     return selected.value
       ? 0
       : -1
@@ -164,7 +169,7 @@ watch(() => value, (next, previous) => {
     class="ud-tab"
     :class="{ 'ud-tab--selected': selected }"
     :aria-selected="selected"
-    :tabindex="selected || tabs?.model.value == null ? 0 : -1"
+    :tabindex="focusable"
     :disabled="disabled"
     @click="onClick"
   >
