@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { InputSize } from '../input/types'
 import type { FormErrors, FormField, FormGap, FormLayout, FormRule, FormRules, FormValidateTrigger } from './types'
-import { computed, provide, reactive } from 'vue'
+import { computed, nextTick, provide, reactive, useTemplateRef } from 'vue'
 import { FORM_CONTEXT } from './context'
 import { clearFieldErrors, getValueByPath, normalizeRules, validateRules } from './validation'
 
@@ -14,6 +14,7 @@ const {
   gap = 'default',
   validateTrigger = 'blur',
   labelWidth = '120px',
+  scrollToError = false,
 } = defineProps<{
   rules?: FormRules
   layout?: FormLayout
@@ -23,6 +24,7 @@ const {
   gap?: FormGap
   validateTrigger?: FormValidateTrigger
   labelWidth?: string | number
+  scrollToError?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -33,6 +35,7 @@ const emit = defineEmits<{
 const model = defineModel<Record<string, unknown>>({
   default: () => ({}),
 })
+const rootRef = useTemplateRef<HTMLElement>('root')
 const errors = reactive<FormErrors>({})
 const touched = reactive(new Set<string>())
 const fields = new Map<string, FormField>()
@@ -132,13 +135,25 @@ function markTouched(prop: string) {
   touched.add(prop)
 }
 
+/** Brings the first error field into view after a failed submit. */
+function scrollToFirstError() {
+  nextTick(() => {
+    const target = rootRef.value?.querySelector('.ud-form-item--error')
+    target?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  })
+}
+
 async function onSubmit(event: Event) {
   event.preventDefault()
   const valid = await validate()
-  if (valid)
+  if (valid) {
     emit('submit', { ...model.value })
-  else
+  }
+  else {
     emit('invalid', { ...errors })
+    if (scrollToError)
+      scrollToFirstError()
+  }
 }
 
 provide(FORM_CONTEXT, {
@@ -162,6 +177,7 @@ defineExpose({
   validateField,
   clearValidate,
   resetFields,
+  scrollToError: scrollToFirstError,
   dirty,
   touched,
   errors,
@@ -170,6 +186,7 @@ defineExpose({
 
 <template>
   <form
+    ref="root"
     class="ud-form"
     :class="[
       `ud-form--${layout}`,

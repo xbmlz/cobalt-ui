@@ -65,6 +65,13 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 :::demo form/reset 重置、脏状态与 touched
 :::
 
+## 提交失败定位
+
+`scroll-to-error` 在提交校验失败时自动滚动到第一个错误字段；也可以在自定义提交逻辑里调用 `scrollToError()` 手动定位。
+
+:::demo form/scroll-to-error 提交失败后定位错误
+:::
+
 ## 校验
 
 `Form` 的 `rules` 是 `Record<string, FormRule | FormRule[]>`；`FormItem` 也接受 `rules`，同一字段的局部规则会先于表单规则执行，可用于局部覆盖。
@@ -134,6 +141,7 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 | `gap` | 字段间距 | `'compact' \| 'default'` | `'default'` |
 | `validateTrigger` | 默认校验时机 | `'blur' \| 'input' \| 'submit'` | `'blur'` |
 | `labelWidth` | 横向布局的标题列宽 | `string \| number` | `'120px'` |
+| `scrollToError` | 提交校验失败时滚动到第一个错误字段 | `boolean` | `false` |
 
 ### Form Events
 
@@ -157,6 +165,7 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 | `validateField` | 校验单个字段，参数为 `prop` 路径，可传校验时机 |
 | `clearValidate` | 清除全部或指定字段的错误 |
 | `resetFields` | 恢复到挂载时的值，并清除错误与 touched 标记 |
+| `scrollToError` | 手动滚动到第一个错误字段 |
 | `dirty` | 当前值是否与挂载时不同 |
 | `touched` | 失焦过的字段路径集合 |
 | `errors` | 当前错误映射 |
