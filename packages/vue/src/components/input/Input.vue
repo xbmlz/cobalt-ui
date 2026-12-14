@@ -90,7 +90,7 @@ function clear() {
   fieldRef.value?.focus()
 }
 
-defineExpose({ focus })
+defineExpose({ focus, clear })
 </script>
 
 <template>
