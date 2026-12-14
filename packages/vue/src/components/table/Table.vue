@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ColumnDef, SortingState, Updater } from '@tanstack/vue-table'
 import type { TableColumn, TableRow, TableSize } from './types'
-import { Down, Right, Up } from '@icon-park/vue-next'
+import { Down, Drag, Right, Up } from '@icon-park/vue-next'
 import { coreFeatures, createSortedRowModel, rowSortingFeature, sortFn_alphanumeric, sortFn_datetime, sortFn_text, useTable } from '@tanstack/vue-table'
 import { computed, shallowRef } from 'vue'
 import CheckBox from '../../internal/check-box.vue'
@@ -25,6 +25,7 @@ const {
   tree = false,
   expandable = false,
   groupBy,
+  rowSortable = false,
   summaryPosition = 'bottom',
   height,
   emptyText = 'No data',
@@ -44,6 +45,8 @@ const {
   expandable?: boolean
   /** Column key to aggregate rows by; each group renders a collapsible group row. */
   groupBy?: string
+  /** Drag handle on each row; the parent reorders its data on `rowMove`. */
+  rowSortable?: boolean
   /** Where the `summary` slot row sits. */
   summaryPosition?: 'top' | 'bottom'
   /** Caps the table height; the body scrolls inside and the header stays pinned. */
@@ -54,6 +57,8 @@ const {
 const emit = defineEmits<{
   /** The active sort column changed; direction is null when sorting is cleared. */
   sortChange: [key: string | null, direction: 'asc' | 'desc' | null]
+  /** A dragged row was dropped on another one; the parent reorders `data`. */
+  rowMove: [from: string, to: string]
 }>()
 
 const sorting = shallowRef<SortingState>([])
@@ -112,7 +117,24 @@ function toggleExpand(key: string) {
 
 const selectionWidth = computed(() => (selectable ? 40 : 0))
 const expandWidth = computed(() => (expandable ? 28 : 0))
+const dragWidth = computed(() => (rowSortable ? 24 : 0))
+const draggingKey = shallowRef<string | null>(null)
 const expandedRowKeys = shallowRef<Set<string>>(new Set())
+
+function onRowDragStart(key: string, event: DragEvent) {
+  draggingKey.value = key
+  event.dataTransfer?.setData('text/plain', key)
+  if (event.dataTransfer)
+    event.dataTransfer.effectAllowed = 'move'
+}
+
+function onRowDrop(target: string) {
+  const dragged = draggingKey.value
+  draggingKey.value = null
+  if (!dragged || dragged === target)
+    return
+  emit('rowMove', dragged, target)
+}
 
 function isRowExpanded(key: string) {
   return expandedRowKeys.value.has(key)
@@ -284,8 +306,8 @@ function pxOf(width?: number | string): number {
 const fixedOffsets = computed(() => {
   const leaves = flattenColumns(columns)
   const left: Record<string, number> = {}
-  // A selection column and an expand column sit at the left edge, so fixed-left columns start after them.
-  let total = selectionWidth.value + expandWidth.value
+  // Selection, expand and drag columns sit at the left edge, so fixed-left columns start after them.
+  let total = selectionWidth.value + expandWidth.value + dragWidth.value
   for (const column of leaves) {
     if (column.fixed === 'left') {
       left[column.key] = total
@@ -399,6 +421,12 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
             :style="{ width: '28px' }"
           />
           <th
+            v-if="rowSortable && groupIndex === 0"
+            class="ud-table__th ud-table__drag-head"
+            :rowspan="table.getHeaderGroups().length"
+            :style="{ width: '24px' }"
+          />
+          <th
             v-for="header in group.headers"
             :key="header.id"
             class="ud-table__th"
@@ -467,8 +495,29 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
           <tr
             v-else
             class="ud-table__row"
-            :class="{ 'is-expanded': tree && isExpanded(keyOf(item.row.original)) }"
+            :class="{
+              'is-expanded': tree && isExpanded(keyOf(item.row.original)),
+              'is-dragging': draggingKey === keyOf(item.row.original),
+            }"
+            @dragover.prevent
+            @drop.prevent="onRowDrop(keyOf(item.row.original))"
           >
+            <!-- table.md: a sortable row shows a drag handle on hover. -->
+            <td
+              v-if="rowSortable"
+              class="ud-table__td ud-table__drag-cell"
+              :style="{ width: '24px' }"
+            >
+              <span
+                class="ud-table__drag"
+                draggable="true"
+                :aria-hidden="true"
+                @dragstart="onRowDragStart(keyOf(item.row.original), $event)"
+                @dragend="draggingKey = null"
+              >
+                <ParkIcon :icon="Drag" />
+              </span>
+            </td>
             <td
               v-if="selectable"
               class="ud-table__td ud-table__selection is-fixed-left"

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import Table from './Table.vue'
 
@@ -149,6 +149,31 @@ describe('table', () => {
     expect(rows[0]!.classes()).toContain('is-expanded')
     const childTree = rows[1]!.find('.ud-table__tree')
     expect(childTree.attributes('style')).toContain('padding-left: 16px')
+  })
+
+  it('emits rowMove when a row is dropped on another', async () => {
+    const wrapper = mount(Table, {
+      props: {
+        columns: [
+          { key: 'name', label: 'Name' },
+        ],
+        data: [
+          { id: 1, name: 'A' },
+          { id: 2, name: 'B' },
+        ],
+        rowSortable: true,
+      },
+    })
+    const handles = wrapper.findAll('.ud-table__drag')
+    expect(handles).toHaveLength(2)
+    const dataTransfer = {
+      setData: vi.fn(),
+      effectAllowed: '',
+    }
+    await handles[1]!.trigger('dragstart', { dataTransfer })
+    await wrapper.findAll('.ud-table__row')[0]!.trigger('dragover')
+    await wrapper.findAll('.ud-table__row')[0]!.trigger('drop')
+    expect(wrapper.emitted('rowMove')?.at(-1)).toEqual(['2', '1'])
   })
 
   it('groups rows by a column and collapses a group on click', async () => {
