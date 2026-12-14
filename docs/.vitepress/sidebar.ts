@@ -54,6 +54,7 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: 'Card 卡片', link: '/components/card' },
         { text: 'Tabs 标签页', link: '/components/tabs' },
         { text: 'Tag 标签', link: '/components/tag' },
+        { text: 'Table 表格', link: '/components/table' },
         { text: 'Badge 徽标', link: '/components/badge' },
         { text: 'Tooltip 文字提示', link: '/components/tooltip' },
         { text: 'Popover 气泡卡片', link: '/components/popover' },

@@ -1,0 +1,87 @@
+// @vitest-environment jsdom
+import { mount } from '@vue/test-utils'
+import { describe, expect, it } from 'vitest'
+import { nextTick } from 'vue'
+import Table from './Table.vue'
+
+const columns = [
+  { key: 'name', label: 'Name' },
+  {
+    key: 'amount',
+    label: 'Amount',
+    sortable: true,
+    align: 'right' as const,
+  },
+]
+
+const data = [
+  { id: 1, name: 'B', amount: 30 },
+  { id: 2, name: 'A', amount: 10 },
+  { id: 3, name: 'C', amount: 20 },
+]
+
+function mountTable() {
+  return mount(Table, {
+    props: { columns, data },
+  })
+}
+
+function amounts(wrapper: ReturnType<typeof mountTable>) {
+  return wrapper.findAll('.ud-table__row').map(row => row.findAll('.ud-table__td')[1]!.text())
+}
+
+describe('table', () => {
+  it('renders one row per item and aligns the numeric column', () => {
+    const wrapper = mountTable()
+    expect(wrapper.findAll('.ud-table__row')).toHaveLength(3)
+    const cells = wrapper.findAll('.ud-table__row')[0]!.findAll('.ud-table__td')
+    expect(cells[1]!.attributes('style')).toContain('text-align: right')
+  })
+
+  it('cycles ascending, descending and back to the original order', async () => {
+    const wrapper = mountTable()
+    const header = () => wrapper.findAll('.ud-table__th')[1]!
+    expect(amounts(wrapper)).toEqual(['30', '10', '20'])
+
+    await header().trigger('click')
+    await nextTick()
+    expect(amounts(wrapper)).toEqual(['10', '20', '30'])
+
+    await header().trigger('click')
+    await nextTick()
+    expect(amounts(wrapper)).toEqual(['30', '20', '10'])
+
+    await header().trigger('click')
+    await nextTick()
+    expect(amounts(wrapper)).toEqual(['30', '10', '20'])
+  })
+
+  it('emits sortChange with the active column', async () => {
+    const wrapper = mountTable()
+    await wrapper.findAll('.ud-table__th')[1]!.trigger('click')
+    await nextTick()
+    expect(wrapper.emitted('sortChange')?.at(-1)).toEqual(['amount', 'asc'])
+  })
+
+  it('renders the empty row with the leaf column count', () => {
+    const wrapper = mount(Table, {
+      props: {
+        columns: [
+          {
+            key: 'group',
+            label: 'Group',
+            children: [
+              { key: 'a', label: 'A' },
+              { key: 'b', label: 'B' },
+            ],
+          },
+        ],
+        data: [],
+        emptyText: 'Nothing here',
+      },
+    })
+    const empty = wrapper.find('.ud-table__empty')
+    expect(empty.text()).toBe('Nothing here')
+    expect(empty.attributes('colspan')).toBe('2')
+  })
+})

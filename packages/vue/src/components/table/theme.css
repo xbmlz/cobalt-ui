@@ -1,0 +1,103 @@
+/*
+ * Specified in table.md: header text 14px Medium N600, body text 14px Regular,
+ * row padding 8 / 12 / 16px by size, optional 1px N900*15% borders and stripes,
+ * and a centered group header row above the leaf headers.
+ */
+.ud-table {
+  --ud-table-padding-y: 12px;
+  --ud-table-padding-x: 12px;
+  --ud-table-border-color: var(--ud-color-text-a15);
+  --ud-table-header-color: var(--ud-color-text-secondary);
+  --ud-table-text-color: var(--ud-color-text);
+  --ud-table-hover-bg: var(--ud-color-bg-1);
+  --ud-table-striped-bg: var(--ud-color-bg-1);
+  --ud-table-font-size: var(--ud-font-size-body);
+
+  display: block;
+  width: 100%;
+  overflow: auto;
+  color: var(--ud-table-text-color);
+  font-family: var(--ud-font-family);
+  font-size: var(--ud-table-font-size);
+  line-height: var(--ud-line-body);
+}
+
+.ud-table--compact {
+  --ud-table-padding-y: 8px;
+}
+
+.ud-table--loose {
+  --ud-table-padding-y: 16px;
+}
+
+.ud-table__table {
+  box-sizing: border-box;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.ud-table--bordered .ud-table__table {
+  border: 1px solid var(--ud-table-border-color);
+}
+
+.ud-table__th {
+  padding: var(--ud-table-padding-y) var(--ud-table-padding-x);
+  border-bottom: 1px solid var(--ud-table-border-color);
+  background: var(--ud-color-bg-white);
+  color: var(--ud-table-header-color);
+  font-weight: var(--ud-font-weight-medium);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ud-table--bordered .ud-table__th + .ud-table__th,
+.ud-table--bordered .ud-table__td + .ud-table__td {
+  border-left: 1px solid var(--ud-table-border-color);
+}
+
+.ud-table__th.is-sortable {
+  cursor: pointer;
+}
+
+.ud-table__th.is-sorted {
+  color: var(--ud-table-text-color);
+}
+
+.ud-table__th-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ud-table__sort {
+  display: inline-flex;
+  flex-direction: column;
+  color: var(--ud-color-text-secondary);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.ud-table__sort .is-active {
+  color: var(--ud-color-brand-text);
+}
+
+.ud-table__td {
+  padding: var(--ud-table-padding-y) var(--ud-table-padding-x);
+  border-bottom: 1px solid var(--ud-table-border-color);
+  vertical-align: middle;
+}
+
+.ud-table__row:hover {
+  background: var(--ud-table-hover-bg);
+}
+
+.ud-table--striped .ud-table__row:nth-child(even) {
+  background: var(--ud-table-striped-bg);
+}
+
+.ud-table__empty {
+  padding: 48px var(--ud-table-padding-x);
+  color: var(--ud-color-text-secondary);
+  text-align: center;
+}

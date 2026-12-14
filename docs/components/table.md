@@ -1,0 +1,96 @@
+---
+title: Table
+description: 将大量数据进行结构化展示，支持排序、可选边界与条纹、多级表头和自定义单元格。
+---
+
+# Table 表格
+
+表格用于大量数据的结构化展示，通常伴随排序、筛选与行操作。基础表格默认无边界、无条纹、基础尺寸；需要时再按场景开启边界或条纹。
+
+## 使用规则
+
+- 同一产品内的相同功能模块应使用同一种样式（都有 / 都没有边界与条纹）与尺寸。
+- 文本、时间、标签、状态、人员与操作列左对齐；金额、百分比等数值列右对齐。
+- 有勾选列时放在最左侧，操作列放在最右侧。
+
+## 基础表格
+
+`data` 为行对象数组，`columns` 描述列；`key` 取行对象上的字段。列可设置 `width` / `minWidth`、`align` 与 `sortable`。
+
+:::demo table/basic 基础表格与数值右对齐
+:::
+
+## 排序
+
+`sortable` 列的表头可点击：首次点击升序，再次点击降序，第三次恢复默认顺序；同一时间只按一列排序。每次变化触发 `sortChange`。
+
+## 尺寸
+
+按行高提供三种尺寸，对应单元格上下内边距 `8px` / `12px` / `16px`：
+
+- `size="compact"`：紧凑型。
+- `size="default"`（默认）：基础型。
+- `size="loose"`：宽松型。
+
+## 边界与条纹
+
+`bordered` 为表格及单元格添加 1px 分割线，`striped` 为偶数行添加底色；两者默认关闭。
+
+:::demo table/states 边界、条纹与空状态
+:::
+
+## 多级表头
+
+列支持 `children`，形成多级表头；有层级时分组表头居中展示。
+
+:::demo table/grouped 多级表头
+:::
+
+## 自定义单元格
+
+`cell` 插槽可替换单元格内容，作用域提供 `row`、`column`、`value` 与 `index`。
+
+:::demo table/cell-slot 用 cell 插槽自定义单元格
+:::
+
+## 实现范围
+
+已实现基础表格、排序、三种尺寸、边界、条纹、多级表头、空状态与 `cell` 插槽。后续规划：树形与分组表格、固定列 / 固定表头、行 / 列拖拽、勾选列与批量操作栏、总结行、分页联动与虚拟滚动。
+
+## API
+
+### Table Attributes
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `data` | 行数据 | `TableRow[]` | - |
+| `columns` | 列定义 | `TableColumn[]` | - |
+| `size` | 行高尺寸 | `'compact' \| 'default' \| 'loose'` | `'default'` |
+| `bordered` | 显示边框 | `boolean` | `false` |
+| `striped` | 偶数行显示底色 | `boolean` | `false` |
+| `emptyText` | 无数据文案 | `string` | `'No data'` |
+
+### Table Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `sortChange` | 排序变化；恢复默认时 `key` 与 `direction` 为 `null` | `(key: string \| null, direction: 'asc' \| 'desc' \| null)` |
+
+### Table Slots
+
+| 名称 | 说明 | 作用域 |
+| --- | --- | --- |
+| `cell` | 自定义单元格内容 | `{ row, column, value, index }` |
+
+### TableColumn
+
+| 字段 | 说明 | 类型 |
+| --- | --- | --- |
+| `key` | 取值字段 | `string` |
+| `label` | 表头文本 | `string` |
+| `width` | 固定列宽 | `number \| string` |
+| `minWidth` | 最小列宽 | `number \| string` |
+| `align` | 对齐方式 | `'left' \| 'center' \| 'right'` |
+| `sortable` | 是否可排序 | `boolean` |
+| `fixed` | 固定列方向（后续版本启用） | `'left' \| 'right'` |
+| `children` | 子列，用于多级表头 | `TableColumn[]` |
