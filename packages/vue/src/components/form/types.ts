@@ -44,6 +44,7 @@ export interface FormField {
 
 export interface FormContext {
   size: ComputedRef<InputSize | undefined>
+  disabled: ComputedRef<boolean>
   layout: ComputedRef<FormLayout>
   validateTrigger: ComputedRef<FormValidateTrigger>
   errors: FormErrors

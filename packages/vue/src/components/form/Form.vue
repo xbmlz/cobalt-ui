@@ -9,6 +9,7 @@ const {
   rules,
   layout = 'vertical',
   size,
+  disabled = false,
   columns = 1,
   gap = 'default',
   validateTrigger = 'blur',
@@ -17,6 +18,7 @@ const {
   rules?: FormRules
   layout?: FormLayout
   size?: InputSize
+  disabled?: boolean
   columns?: 1 | 2 | 3 | 4
   gap?: FormGap
   validateTrigger?: FormValidateTrigger
@@ -119,6 +121,7 @@ async function onSubmit(event: Event) {
 
 provide(FORM_CONTEXT, {
   size: computed(() => size),
+  disabled: computed(() => disabled),
   layout: computed(() => layout),
   validateTrigger: computed(() => validateTrigger),
   errors,
@@ -141,7 +144,11 @@ defineExpose({
 <template>
   <form
     class="ud-form"
-    :class="[`ud-form--${layout}`, `ud-form--${gap}`]"
+    :class="[
+      `ud-form--${layout}`,
+      `ud-form--${gap}`,
+      { 'ud-form--disabled': disabled },
+    ]"
     novalidate
     @submit="onSubmit"
   >

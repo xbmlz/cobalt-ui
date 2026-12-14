@@ -67,6 +67,9 @@ const isRequired = computed(() => required || resolvedRules.value.some(rule => r
 const slotNodes = computed(() => slots.default?.() ?? [])
 const controlExtra = computed(() => ({
   size: resolvedSize.value,
+  ...(form?.disabled.value
+    ? { disabled: true }
+    : {}),
   ...(hasError.value
     ? { error: true }
     : {}),

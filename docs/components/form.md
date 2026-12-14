@@ -39,6 +39,7 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 - `layout="horizontal"`：标题在字段左侧并右对齐，标题与字段间距 16px；通过 `label-width` 控制标题列宽。
 - `columns` 支持 1–4 列；`FormItem` 的 `span` 可以让字段跨列。
 - `size` 会把 `sm` / `md` / `lg` 传给表单控件；控件显式设置 `size` 时保留自己的尺寸。
+- `disabled` 会把禁用态传给表单内所有控件；控件显式设置 `disabled` 时以控件为准。
 - `gap="default"` 使用 28px，`gap="compact"` 使用 20px。
 - 规则里带 `required: true` 的字段会自动显示必填星号；`FormItem` 的 `required` 用于手动强制显示星号。
 
@@ -48,6 +49,13 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 横向标题只适合表单较少、空间有限的筛选或设置区域；页面级表单仍建议标题在上方。
 
 :::demo form/horizontal 横向标题布局
+:::
+
+## 表单级禁用
+
+`disabled` 作用于整个表单，内部控件统一进入禁用态；个别控件仍可通过自身的 `disabled` 单独控制。
+
+:::demo form/disabled 整表禁用
 :::
 
 ## 校验
@@ -115,6 +123,7 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 | `layout` | 标题布局 | `'vertical' \| 'horizontal'` | `'vertical'` |
 | `columns` | 字段列数 | `1 \| 2 \| 3 \| 4` | `1` |
 | `size` | 传递给表单控件的尺寸 | `'sm' \| 'md' \| 'lg'` | `-`（未设置时按 `md` 解析） |
+| `disabled` | 禁用表单内所有控件 | `boolean` | `false` |
 | `gap` | 字段间距 | `'compact' \| 'default'` | `'default'` |
 | `validateTrigger` | 默认校验时机 | `'blur' \| 'input' \| 'submit'` | `'blur'` |
 | `labelWidth` | 横向布局的标题列宽 | `string \| number` | `'120px'` |
