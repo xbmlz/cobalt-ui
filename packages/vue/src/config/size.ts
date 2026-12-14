@@ -47,7 +47,7 @@ export const SIZE_SUPPORT = {
   Popover: ['sm', 'lg'] as const,
   RadioGroup: CONTROL_SIZES,
   Select: CONTROL_SIZES,
-  Spin: CONTROL_SIZES,
+  Spin: ['md', 'lg'] as const,
   Stepper: CONTROL_SIZES,
   Switch: ['sm', 'md'] as const,
   Tabs: CONTROL_SIZES,

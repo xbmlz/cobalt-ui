@@ -120,10 +120,7 @@ watch(() => props.collapseLoading, (loading, was) => {
       >
         <template v-if="props.collapseLoading">
           <span>{{ resolvedLoadingText }}</span>
-          <Spin
-            size="sm"
-            :label="resolvedLoadingText"
-          />
+          <Spin :label="resolvedLoadingText" />
         </template>
         <template v-else>
           <span>{{ expandLabel }}</span>

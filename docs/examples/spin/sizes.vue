@@ -2,7 +2,6 @@
 import { Spin } from '@universe-ui/vue'
 
 const SIZES = [
-  { size: 'sm', label: 'sm · 14px' },
   { size: 'md', label: 'md · 24px' },
   { size: 'lg', label: 'lg · 40px' },
 ] as const
