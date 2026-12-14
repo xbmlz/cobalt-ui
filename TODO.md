@@ -64,7 +64,7 @@ Table needs TanStack Table. That dependency still needs a yes before install.
 - **Form** — rule validation covers required / min / max / len / pattern / whitespace / validator, including async validators, but there is no FormList or field-array UI, no reset/dirty/touched state, no form-level disabled state, no scroll-to-error, no mobile column collapse, and no reserved (non-pushing) error row.
 - **DatePicker** — single date, month, year, dual-panel date range, the date + time combined panel and the dual-panel range + time are built; single-panel range combination and mobile panel collapse are not.
 - **TimePicker** — combined / split hour and minute selection, 12-hour mode, seconds, disabled time and confirm footer are built; linked time-range selection is not.
-- **Cascader** — base single-select clicking a selectable parent should also expand its children while keeping the panel open, and there is no "parent not selectable" mode (`cascader.md` state rules). Any-level multi-select is built. No search field is required by the doc, and lazy-loaded levels are not built.
+- **Cascader** — lazy-loaded levels are not built; no search field is required by the doc. Base single-select already expands a parent and keeps the panel open, and parent-not-selectable is now expressed with `selectable: false` (`cascader.md` state rules). Any-level multi-select is built.
 - **TreeSelect** — the chosen tags scroll inside a 188px field, as the doc allows, but the "fixed height keeps only the overflow count" variant is not offered.
 - **TreeSelect** — rows are a flat list with indentation; there is no custom node slot for icons or avatars.
 - **TreeSelect** — `tree-select.md:62` 的「父级不可选、点击展开、Hover 展开」模式没有实现；需要先在数据或 prop 上给定表达方式。

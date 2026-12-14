@@ -136,9 +136,14 @@ const display = computed(() => {
 const showClear = computed(() => clearable && selectedValues.value.length > 0 && !resolvedDisabled.value && !resolvedReadonly.value)
 const hasTags = computed(() => multiple && displayValues.value.length > 0)
 
+/** Defaults to true; a parent marked false only expands and is never the result. */
+function isSelectable(option: CascaderOption) {
+  return option.selectable !== false
+}
+
 /** Base multi-select only lets a leaf be picked; any-level multi adds parent checkboxes. */
 function showCheckbox(option: CascaderOption) {
-  return multiple && (!option.children?.length || changeOnSelect)
+  return multiple && (!option.children?.length || changeOnSelect) && isSelectable(option)
 }
 
 function checkOn(option: CascaderOption) {
@@ -228,6 +233,8 @@ useEventListener(windowTarget, 'scroll', place, { capture: true, passive: true }
 useEventListener(windowTarget, 'resize', place)
 
 function toggleValue(option: CascaderOption) {
+  if (!isSelectable(option))
+    return
   if (multiple) {
     const next = selectedValues.value.includes(option.value)
       ? selectedValues.value.filter(value => value !== option.value)
@@ -275,6 +282,9 @@ function onOption(option: CascaderOption, index: number, column: number) {
       toggleValue(option)
     return
   }
+  // A non-selectable leaf still expands the path but is never written to the model.
+  if (!isSelectable(option))
+    return
   toggleValue(option)
   if (!multiple && !changeOnSelect)
     closePanel()
