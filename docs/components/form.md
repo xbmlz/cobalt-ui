@@ -38,6 +38,7 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 - `layout="vertical"`（默认）：标题在字段上方，适合页面级表单。
 - `layout="horizontal"`：标题在字段左侧并右对齐，标题与字段间距 16px；通过 `label-width` 控制标题列宽。
 - `columns` 支持 1–4 列；`FormItem` 的 `span` 可以让字段跨列。
+- `responsive`（默认开启）在视口小于 600px 时把表单折成一列，`span` 随之收敛为 1；不需要该行为时设为 `false`。
 - `size` 会把 `sm` / `md` / `lg` 传给表单控件；控件显式设置 `size` 时保留自己的尺寸。
 - `disabled` 会把禁用态传给表单内所有控件；控件显式设置 `disabled` 时以控件为准。
 - `gap="default"` 使用 28px，`gap="compact"` 使用 20px。
@@ -133,7 +134,7 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 
 已实现：纵向 / 横向布局、1–4 列栅格、字段跨度、字段尺寸、20 / 28px 间距、必填标识、帮助文本、info 提示、规则校验（required / min / max / len / pattern / whitespace / validator）、同步与异步自定义校验、输入 / 失焦 / 提交触发、按规则配置触发时机、嵌套路径错误、提交与 invalid 事件、`validate` / `validateField` / `clearValidate` / `resetFields` 暴露方法、`dirty` / `touched` 状态、表单级禁用、提交失败滚动定位、预留错误行、字段数组（`FormList`）。
 
-尚未实现：移动端列数自动折叠；独立的 FormSection / StepForm 组件；内置的跨字段组合校验（可通过 `validator` 自行实现）。
+尚未实现：独立的 FormSection / StepForm 组件；内置的跨字段组合校验（可通过 `validator` 自行实现）。
 
 ## API
 
@@ -152,6 +153,7 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 | `columns` | 字段列数 | `1 \| 2 \| 3 \| 4` | `1` |
 | `size` | 传递给表单控件的尺寸 | `'sm' \| 'md' \| 'lg'` | `-`（未设置时按 `md` 解析） |
 | `disabled` | 禁用表单内所有控件 | `boolean` | `false` |
+| `responsive` | 视口小于 600px 时折叠为一列 | `boolean` | `true` |
 | `gap` | 字段间距 | `'compact' \| 'default'` | `'default'` |
 | `validateTrigger` | 默认校验时机 | `'blur' \| 'input' \| 'submit'` | `'blur'` |
 | `labelWidth` | 横向布局的标题列宽 | `string \| number` | `'120px'` |

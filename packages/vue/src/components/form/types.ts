@@ -44,6 +44,8 @@ export interface FormField {
 
 export interface FormContext {
   size: ComputedRef<InputSize | undefined>
+  /** Columns in effect; a narrow viewport collapses a responsive form to one. */
+  columns: ComputedRef<number>
   disabled: ComputedRef<boolean>
   layout: ComputedRef<FormLayout>
   validateTrigger: ComputedRef<FormValidateTrigger>

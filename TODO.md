@@ -61,7 +61,7 @@ Table needs TanStack Table. That dependency still needs a yes before install.
 
 ## Complex components (keep for now)
 
-- **Form** — rule validation covers required / min / max / len / pattern / whitespace / validator, including async validators; FormList, reset/dirty/touched state, form-level disabled, scroll-to-error and the reserved error row are built. Mobile column collapse and a FormSection / StepForm split remain.
+- **Form** — rule validation covers required / min / max / len / pattern / whitespace / validator, including async validators; FormList, reset/dirty/touched state, form-level disabled, scroll-to-error, the reserved error row and mobile column collapse (below 600px, `responsive`) are built. A FormSection / StepForm split remains; StepForm is already achievable by composing Steps with Form.
 - **DatePicker** — single date, month, year, dual-panel date range, the date + time combined panel and the dual-panel range + time are built; single-panel range combination is available by composing two single panels with `min` / `max` linkage. Mobile panel collapse is not built.
 - **TimePicker** — combined / split hour and minute selection, 12-hour mode, seconds, disabled time, `min` / `max` bounds for linked time-range selection and the confirm footer are built; mobile layout is not.
 - **Cascader** — lazy-loaded levels are not built; no search field is required by the doc. Base single-select already expands a parent and keeps the panel open, and parent-not-selectable is now expressed with `selectable: false` (`cascader.md` state rules). Any-level multi-select is built.

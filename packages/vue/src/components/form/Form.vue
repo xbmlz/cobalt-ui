@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { InputSize } from '../input/types'
 import type { FormErrors, FormField, FormGap, FormLayout, FormRule, FormRules, FormValidateTrigger } from './types'
-import { computed, nextTick, provide, reactive, useTemplateRef } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, provide, reactive, shallowRef, useTemplateRef } from 'vue'
 import { FORM_CONTEXT } from './context'
 import { clearFieldErrors, getValueByPath, normalizeRules, validateRules } from './validation'
 
@@ -10,6 +10,7 @@ const {
   layout = 'vertical',
   size,
   disabled = false,
+  responsive = true,
   columns = 1,
   gap = 'default',
   validateTrigger = 'blur',
@@ -20,6 +21,8 @@ const {
   layout?: FormLayout
   size?: InputSize
   disabled?: boolean
+  /** Collapse to one column below 600px (the responsive spec's phone breakpoint). */
+  responsive?: boolean
   columns?: 1 | 2 | 3 | 4
   gap?: FormGap
   validateTrigger?: FormValidateTrigger
@@ -45,8 +48,24 @@ const dirty = computed(() => JSON.stringify(model.value ?? {}) !== JSON.stringif
 const labelWidthValue = computed(() => typeof labelWidth === 'number'
   ? `${labelWidth}px`
   : labelWidth)
+// responsive-design puts the phone breakpoint at 0-599px.
+const narrow = shallowRef(false)
+onMounted(() => {
+  if (typeof window === 'undefined' || !window.matchMedia)
+    return
+  const query = window.matchMedia('(max-width: 599px)')
+  narrow.value = query.matches
+  const onChange = (event: MediaQueryListEvent) => {
+    narrow.value = event.matches
+  }
+  query.addEventListener('change', onChange)
+  onBeforeUnmount(() => query.removeEventListener('change', onChange))
+})
+const effectiveColumns = computed(() => (responsive && narrow.value
+  ? 1
+  : columns))
 const fieldsStyle = computed<Record<string, string>>(() => ({
-  '--ud-form-columns': String(columns),
+  '--ud-form-columns': String(effectiveColumns.value),
   '--ud-form-label-width': labelWidthValue.value,
 }))
 
@@ -158,6 +177,7 @@ async function onSubmit(event: Event) {
 
 provide(FORM_CONTEXT, {
   size: computed(() => size),
+  columns: effectiveColumns,
   disabled: computed(() => disabled),
   layout: computed(() => layout),
   validateTrigger: computed(() => validateTrigger),

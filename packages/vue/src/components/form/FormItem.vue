@@ -82,8 +82,10 @@ const itemStyle = computed<Record<string, string>>(() => {
   const width = typeof labelWidth === 'number'
     ? `${labelWidth}px`
     : labelWidth
+  // A collapsed form has one column, so a larger span would overflow the grid.
+  const spanCap = form?.columns.value ?? span
   return {
-    gridColumn: `span ${Math.max(1, span)}`,
+    gridColumn: `span ${Math.min(Math.max(1, span), Math.max(1, spanCap))}`,
     ...(width
       ? { '--ud-form-label-width': width }
       : {}),
