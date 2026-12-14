@@ -1,0 +1,74 @@
+// @vitest-environment jsdom
+import { mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
+import { nextTick } from 'vue'
+import TreeSelect from './TreeSelect.vue'
+
+const options = [
+  {
+    value: 'hangzhou',
+    label: '杭州分公司',
+    selectable: false,
+    children: [
+      { value: 'chenxi', label: '陈曦' },
+      { value: 'linan', label: '林安' },
+    ],
+  },
+  { value: 'zhaoyun', label: '赵云' },
+]
+
+function mountTree(props: Record<string, unknown> = {}) {
+  return mount(TreeSelect, {
+    props: {
+      options,
+      modelValue: null,
+      ...props,
+    },
+  })
+}
+
+function rows() {
+  return Array.from(document.body.querySelectorAll<HTMLElement>('.ud-tree-select__row'))
+}
+
+async function openPanel(wrapper: ReturnType<typeof mountTree>) {
+  await wrapper.find('.ud-tree-select__field').trigger('click')
+  await nextTick()
+  await nextTick()
+}
+
+afterEach(() => {
+  document.body.innerHTML = ''
+})
+
+describe('tree select', () => {
+  it('expands a non-selectable parent without writing a value', async () => {
+    const wrapper = mountTree()
+    await openPanel(wrapper)
+    expect(rows()).toHaveLength(2)
+    rows()[0]!.click()
+    await nextTick()
+    expect(rows()).toHaveLength(4)
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('writes a value from a selectable leaf and closes the panel', async () => {
+    const wrapper = mountTree()
+    await openPanel(wrapper)
+    rows()[0]!.click()
+    await nextTick()
+    const leaf = rows().find(row => row.textContent?.includes('陈曦'))
+    expect(leaf).toBeTruthy()
+    leaf!.click()
+    await nextTick()
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['chenxi'])
+    expect(document.body.querySelector('.ud-tree-select__panel')).toBeNull()
+  })
+
+  it('hides the checkbox of a non-selectable parent in multiple mode', async () => {
+    const wrapper = mountTree({ multiple: true })
+    await openPanel(wrapper)
+    const firstRow = rows()[0]!
+    expect(firstRow.querySelector('.ud-tree-select__check')).toBeNull()
+  })
+})
