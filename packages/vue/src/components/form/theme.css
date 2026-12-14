@@ -116,6 +116,11 @@
   color: var(--ud-form-error-color);
 }
 
+/* A reserved row keeps the caption line height when it has no text. */
+.ud-form-item > .ud-form-item__message.is-placeholder {
+  min-height: var(--ud-line-caption);
+}
+
 .ud-form--horizontal .ud-form-item > .ud-form-item__message {
   grid-column: 2;
   margin-top: 0;

@@ -72,6 +72,13 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 :::demo form/scroll-to-error 提交失败后定位错误
 :::
 
+## 预留错误行
+
+`reserve-message` 让字段在没有提示或错误时也保留一行高度，错误出现时表单不会跳动。适合规则必填较多、需要稳定布局的表单。
+
+:::demo form/reserve-message 预留错误行
+:::
+
 ## 校验
 
 `Form` 的 `rules` 是 `Record<string, FormRule | FormRule[]>`；`FormItem` 也接受 `rules`，同一字段的局部规则会先于表单规则执行，可用于局部覆盖。
@@ -185,6 +192,7 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 | `span` | 在栅格中跨越的列数 | `number` | `1` |
 | `labelWidth` | 覆盖横向布局的标题列宽 | `string \| number` | - |
 | `validateTrigger` | 覆盖表单的默认校验时机 | `'blur' \| 'input' \| 'submit'` | - |
+| `reserveMessage` | 无文案时也保留一行提示高度，避免错误出现时撑开布局 | `boolean` | `false` |
 
 ### FormItem Slots
 

@@ -22,6 +22,7 @@ const {
   size,
   labelWidth,
   validateTrigger,
+  reserveMessage = false,
   rules: itemRules,
 } = defineProps<{
   prop?: string
@@ -35,6 +36,8 @@ const {
   size?: InputSize
   labelWidth?: string | number
   validateTrigger?: FormValidateTrigger
+  /** Keep a message row even with no text, so an error does not push the layout down. */
+  reserveMessage?: boolean
   rules?: FormRule | FormRule[]
 }>()
 
@@ -204,9 +207,9 @@ onBeforeUnmount(() => {
       />
     </div>
     <p
-      v-if="messageText"
+      v-if="messageText || reserveMessage"
       class="ud-form-item__message"
-      :class="{ 'is-error': hasError }"
+      :class="{ 'is-error': hasError, 'is-placeholder': !messageText }"
       :role="hasError ? 'alert' : undefined"
     >
       {{ messageText }}
