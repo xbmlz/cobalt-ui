@@ -111,6 +111,13 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 :::demo form/grouped 分组表单
 :::
 
+## 字段数组
+
+规范中的「联动表单」可添加一组组合表单项（如工作经历、教育经历）。`FormList` 管理一个对象数组，每行通过默认插槽渲染字段并自带删除图标，底部提供「添加」按钮；`v-model` 可直接绑定到表单数据里的数组。
+
+:::demo form/field-array 可增删的工作经历
+:::
+
 ## 样式与尺寸
 
 - 字段标题与字段之间默认 6px；错误文案在字段下方 2px。
@@ -124,9 +131,9 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 
 ## 实现范围
 
-已实现：纵向 / 横向布局、1–4 列栅格、字段跨度、字段尺寸、20 / 28px 间距、必填标识、帮助文本、info 提示、规则校验（required / min / max / len / pattern / whitespace / validator）、同步与异步自定义校验、输入 / 失焦 / 提交触发、按规则配置触发时机、嵌套路径错误、提交与 invalid 事件、`validate` / `validateField` / `clearValidate` 暴露方法。
+已实现：纵向 / 横向布局、1–4 列栅格、字段跨度、字段尺寸、20 / 28px 间距、必填标识、帮助文本、info 提示、规则校验（required / min / max / len / pattern / whitespace / validator）、同步与异步自定义校验、输入 / 失焦 / 提交触发、按规则配置触发时机、嵌套路径错误、提交与 invalid 事件、`validate` / `validateField` / `clearValidate` / `resetFields` 暴露方法、`dirty` / `touched` 状态、表单级禁用、提交失败滚动定位、预留错误行、字段数组（`FormList`）。
 
-尚未实现：字段数组 UI（例如可增删的 FormList）；reset / dirty / touched 状态；表单级禁用；错误后的自动聚焦或滚动定位；移动端列数自动折叠；独立的 FormSection / StepForm 组件；内置的跨字段组合校验（可通过 `validator` 自行实现）。
+尚未实现：移动端列数自动折叠；独立的 FormSection / StepForm 组件；内置的跨字段组合校验（可通过 `validator` 自行实现）。
 
 ## API
 
@@ -176,6 +183,27 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 | `dirty` | 当前值是否与挂载时不同 |
 | `touched` | 失焦过的字段路径集合 |
 | `errors` | 当前错误映射 |
+
+### FormList Models
+
+| 名称 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `v-model` | 行数据数组 | `Record<string, unknown>[]` | `[]` |
+
+### FormList Attributes
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `addText` | 添加按钮文案 | `string` | `'Add'` |
+| `removeText` | 删除按钮的无障碍文案 | `string` | `'Remove'` |
+| `max` | 最大行数，达到后隐藏添加按钮 | `number` | - |
+| `disabled` | 禁用增删操作 | `boolean` | `false` |
+
+### FormList Slots
+
+| 名称 | 说明 | 作用域 |
+| --- | --- | --- |
+| `default` | 每行的字段内容 | `{ item, index, remove }` |
 
 ### FormItem Attributes
 

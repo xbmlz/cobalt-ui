@@ -34,7 +34,7 @@ export { Dropdown, DropdownItem } from './components/dropdown'
 export type { DropdownPlacement, DropdownTrigger } from './components/dropdown'
 export { Empty } from './components/empty'
 export type { EmptySize, EmptyVariant } from './components/empty'
-export { Form, FormItem } from './components/form'
+export { Form, FormItem, FormList } from './components/form'
 export type {
   FormErrors,
   FormGap,

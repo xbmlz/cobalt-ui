@@ -39,6 +39,76 @@
   gap: 8px;
 }
 
+/* Specified in form.md: added field groups carry a delete icon and stack vertically. */
+.ud-form-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.ud-form-list__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ud-form-list__fields {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ud-form-list__remove {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: var(--ud-radius-xs);
+  background: transparent;
+  color: var(--ud-color-text-secondary);
+  cursor: pointer;
+}
+
+.ud-form-list__remove:hover {
+  background: var(--ud-color-bg-1);
+  color: var(--ud-color-text);
+}
+
+.ud-form-list__remove:disabled {
+  color: var(--ud-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ud-form-list__add {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--ud-radius-xs);
+  background: transparent;
+  color: var(--ud-color-brand-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ud-form-list__add:hover {
+  background: var(--ud-color-brand-subtle);
+}
+
+.ud-form-list__add:disabled {
+  color: var(--ud-color-text-disabled);
+  cursor: not-allowed;
+}
+
 .ud-form-item {
   display: flex;
   flex-direction: column;
