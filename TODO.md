@@ -13,10 +13,10 @@ tooling, or a dependency decision.
 
 ## Dependencies and remaining components
 
-Table needs TanStack Table. That dependency still needs a yes before install.
+@tanstack/vue-table is installed and powers Table; no component package remains unbuilt.
 
 - **data-entry**: none remaining
-- **data-display**: Table
+- **data-display**: none remaining (Table covers sorting, multi-level headers, fixed header and columns, selection, tree, nested, grouped rows, row / column drag, summary rows and slots; pagination composes with Pagination and virtual scrolling is out of scope)
 
 ## Documentation
 
