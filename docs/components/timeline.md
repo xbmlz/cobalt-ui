@@ -138,7 +138,7 @@ Loading 用 `collapse-loading` 由宿主控制异步展开。
 | --- | --- | --- | --- |
 | `title` | 节点标题 | `string` | - |
 | `time` | 节点时间 | `string` | - |
-| `status` | 节点状态 | `wait \| process \| finish \| success \| warning \| error \| failed \| loading` | `wait` |
+| `status` | 节点状态 | `wait \| process \| finish \| secondary \| success \| warning \| error \| failed \| loading` | `wait` |
 
 ### TimelineItem Slots
 
