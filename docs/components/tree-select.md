@@ -48,6 +48,9 @@ description: 树形结构单选、多选与勾选型选择，支持搜索和已�
 :::demo tree-select/searchable 搜索部门或人员
 :::
 
+:::demo tree-select/node-slot 用 node 插槽自定义节点
+:::
+
 ## 尺寸与状态
 
 与 Input / Select 对齐，提供 `sm`、`md`、`lg`；支持 `disabled`、`readonly`、`error`、`required`、`clearable` 和底部 `message`。
@@ -116,6 +119,12 @@ description: 树形结构单选、多选与勾选型选择，支持搜索和已�
 | `change` | 用户勾选或改选时触发（程序写入 `v-model` 不触发） | `(value: string \| string[] \| null)` |
 | `clear` | 点击清除按钮后触发 | - |
 | `visibleChange` | 面板展开或收起时触发 | `(open: boolean)` |
+
+### TreeSelect Slots
+
+| 名称 | 说明 | 作用域 |
+| --- | --- | --- |
+| `node` | 自定义节点内容，用于在文本前放置图标、头像或图片 | `{ option, depth, selected, checked, expanded }` |
 
 ### TreeOption
 

@@ -460,7 +460,20 @@ watch(() => options, () => {
                 :disabled="row.option.disabled"
               />
             </span>
-            <span class="ud-tree-select__label">{{ row.option.label }}</span>
+            <!--
+              tree-select.md: text may carry an icon, avatar or image in front of it.
+              The node slot lets callers supply that; the default stays plain text.
+            -->
+            <slot
+              name="node"
+              :option="row.option"
+              :depth="row.depth"
+              :selected="selectedValues.includes(row.option.value)"
+              :checked="isChecked(row.option)"
+              :expanded="isExpanded(row.option)"
+            >
+              <span class="ud-tree-select__label">{{ row.option.label }}</span>
+            </slot>
           </button>
         </div>
       </div>
