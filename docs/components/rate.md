@@ -108,6 +108,9 @@ Rate 用于展示评分，或为用户提供评分功能。已打分与未打分
 | `icon` | 自定义图标组件 | `Component` | 星形 |
 | `disabled` | 是否禁用 | `boolean` | `false` |
 | `readonly` | 是否只读 | `boolean` | `false` |
+| `required` | 是否必填 | `boolean` | `false` |
+| `error` | 是否处于错误态 | `boolean` | `false` |
+| `message` | 辅助或错误文案 | `string` | - |
 | `label` | 评分组的 `aria-label` | `string` | 跟随 `locale.rate.label`（zh-CN：评分） |
 
 ### 键盘操作

@@ -22,6 +22,9 @@
   --ud-color-picker-hue-size: 26px;
   --ud-color-picker-field-height: 26px;
   --ud-color-picker-hover-ring: var(--ud-color-focus-ring);
+  /* The label row reuses .ud-input__label. */
+  --ud-input-label-gap: 8px;
+  --ud-input-required-color: var(--ud-color-danger);
 
   display: flex;
   flex-direction: column;

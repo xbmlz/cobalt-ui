@@ -110,6 +110,9 @@ description: 选择、拖拽或图片墙上传文件，支持格式 / 大小 / �
 | `previewable` | 图片墙使用内置 ImageViewer | `boolean` | `false` |
 | `showFileIcon` | 文本列表展示文件类型图标 | `boolean` | `false` |
 | `tip` | 辅助说明文本 | `string` | - |
+| `required` | 是否必填，在标签前显示星号 | `boolean` | `false` |
+| `error` | 是否处于错误态 | `boolean` | `false` |
+| `message` | 辅助或错误文案 | `string` | - |
 | `fieldName` | XHR 表单中的文件字段名 | `string` | `'file'` |
 | `placeholder` | 拖拽区域主文案 | `string` | `'Click or drag files here to upload'` |
 | `buttonText` | 选择上传按钮文案 | `string` | `'Choose file'` |

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SliderMarks } from './types'
 import { useEventListener } from '@vueuse/core'
-import { computed, onMounted, shallowRef, useTemplateRef } from 'vue'
+import { computed, onMounted, shallowRef, useId, useTemplateRef } from 'vue'
 import { useLocale } from '../../config'
 import { clampNumber } from '../input/number'
 
@@ -20,6 +20,9 @@ const {
   vertical = false,
   showTooltip = true,
   marks,
+  required = false,
+  error = false,
+  message,
   label,
   labelFormatter,
 } = defineProps<{
@@ -31,12 +34,17 @@ const {
   vertical?: boolean
   showTooltip?: boolean
   marks?: SliderMarks
+  required?: boolean
+  error?: boolean
+  message?: string
   label?: string
   labelFormatter?: (value: number) => string
 }>()
 
 const model = defineModel<number | [number, number]>({ default: 0 })
 const locale = useLocale()
+const sliderId = useId()
+const messageId = computed(() => `${sliderId}-message`)
 
 const trackRef = useTemplateRef<HTMLElement>('track')
 const dragging = shallowRef<number | null>(null)
@@ -230,12 +238,21 @@ const bubbleText = computed(() => (labelFormatter
       'ud-slider--disabled': disabled,
       'ud-slider--readonly': readonly,
       'ud-slider--range': isRange,
+      'ud-slider--error': error,
+      'ud-slider--required': required,
     }"
   >
     <label
       v-if="label"
       class="ud-slider__label"
-    >{{ label }}</label>
+      :for="sliderId"
+    >
+      <span
+        v-if="required"
+        class="ud-input__required"
+        aria-hidden="true"
+      >*</span>{{ label }}
+    </label>
     <div
       ref="track"
       class="ud-slider__track"
@@ -260,6 +277,7 @@ const bubbleText = computed(() => (labelFormatter
       </span>
       <button
         v-for="index in thumbs"
+        :id="index === 0 ? sliderId : undefined"
         :key="index"
         type="button"
         class="ud-slider__thumb"
@@ -270,6 +288,9 @@ const bubbleText = computed(() => (labelFormatter
         :aria-valuemin="min"
         :aria-valuemax="max"
         :aria-orientation="vertical ? 'vertical' : 'horizontal'"
+        :aria-required="required || undefined"
+        :aria-invalid="error || undefined"
+        :aria-describedby="message ? messageId : undefined"
         :aria-disabled="blocked || undefined"
         @pointerdown="start(index, $event)"
         @keydown="onThumbKeydown(index, $event)"
@@ -282,5 +303,12 @@ const bubbleText = computed(() => (labelFormatter
         :style="bubbleStyle"
       >{{ bubbleText }}</span>
     </div>
+    <p
+      v-if="message"
+      :id="messageId"
+      class="ud-input__message"
+    >
+      {{ message }}
+    </p>
   </div>
 </template>

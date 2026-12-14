@@ -87,5 +87,8 @@ description: 全量与限量颜色选择，支持自定义色相、色值输入�
 | `size` | 入口尺寸 | `'sm' \| 'md' \| 'lg'` | `'md'` |
 | `placeholder` | 未选择时的文案 | `string` | `'Select color'` |
 | `label` | 字段标签 | `string` | - |
+| `required` | 是否必填，在标签前显示星号 | `boolean` | `false` |
+| `error` | 是否处于错误态 | `boolean` | `false` |
+| `message` | 辅助或错误文案 | `string` | - |
 | `remember` | 在本面板记录最近使用的颜色 | `boolean` | `true` |
 | `storageKey` | 最近颜色持久化到 localStorage 的键名 | `string` | - |

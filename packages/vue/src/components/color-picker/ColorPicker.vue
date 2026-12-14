@@ -2,7 +2,7 @@
 import type { ColorPickerSize } from './types'
 import { Check, Down, Right } from '@icon-park/vue-next'
 import { useEventListener } from '@vueuse/core'
-import { computed, nextTick, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onMounted, shallowRef, useId, useTemplateRef, watch } from 'vue'
 import { useComponentSize, useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import { placePanel } from '../../internal/placement'
@@ -25,6 +25,9 @@ const {
   size,
   placeholder,
   label,
+  required = false,
+  error = false,
+  message,
   remember = true,
   storageKey,
 } = defineProps<{
@@ -36,6 +39,9 @@ const {
   size?: ColorPickerSize
   placeholder?: string
   label?: string
+  required?: boolean
+  error?: boolean
+  message?: string
   /** Keep the most recently chosen colours available below the palette. */
   remember?: boolean
   /** Persist remembered colours in localStorage under this key. */
@@ -44,6 +50,8 @@ const {
 
 const model = defineModel<string>({ default: '' })
 const locale = useLocale()
+const fieldId = useId()
+const messageId = computed(() => `${fieldId}-message`)
 const resolvedPlaceholder = computed(() => placeholder ?? locale.value.colorPicker.placeholder)
 
 const resolvedSize = useComponentSize('ColorPicker', {
@@ -313,18 +321,35 @@ function onChannel(channel: 'r' | 'g' | 'b', event: Event) {
 <template>
   <div
     class="ud-color-picker"
-    :class="[`ud-color-picker--${resolvedSize}`, { 'ud-color-picker--disabled': disabled }]"
+    :class="[
+      `ud-color-picker--${resolvedSize}`,
+      {
+        'ud-color-picker--disabled': disabled,
+        'ud-color-picker--error': error,
+      },
+    ]"
   >
     <label
       v-if="label"
       class="ud-input__label"
-    >{{ label }}</label>
+      :for="fieldId"
+    >
+      <span
+        v-if="required"
+        class="ud-input__required"
+        aria-hidden="true"
+      >*</span>{{ label }}
+    </label>
     <button
+      :id="fieldId"
       ref="trigger"
       type="button"
       class="ud-color-picker__trigger"
       :disabled="disabled"
       :aria-expanded="open"
+      :aria-required="required || undefined"
+      :aria-invalid="error || undefined"
+      :aria-describedby="message ? messageId : undefined"
       @click="toggle"
     >
       <span
@@ -486,5 +511,12 @@ function onChannel(channel: 'r' | 'g' | 'b', event: Event) {
         </template>
       </div>
     </Teleport>
+    <p
+      v-if="message"
+      :id="messageId"
+      class="ud-input__message"
+    >
+      {{ message }}
+    </p>
   </div>
 </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
 import { Star } from '@icon-park/vue-next'
-import { computed, shallowRef } from 'vue'
+import { computed, shallowRef, useId } from 'vue'
 import { useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 
@@ -23,6 +23,9 @@ const {
   texts,
   emptyText,
   icon = Star,
+  required = false,
+  error = false,
+  message,
   label,
 } = defineProps<{
   count?: number
@@ -34,6 +37,9 @@ const {
   texts?: string[]
   emptyText?: string
   icon?: Component
+  required?: boolean
+  error?: boolean
+  message?: string
   label?: string
 }>()
 
@@ -42,6 +48,8 @@ const locale = useLocale()
 const resolvedEmptyText = computed(() => emptyText ?? locale.value.rate.empty)
 const resolvedLabel = computed(() => label ?? locale.value.rate.label)
 const resolvedTexts = computed(() => texts ?? locale.value.rate.texts)
+const groupId = useId()
+const messageId = computed(() => `${groupId}-message`)
 
 const hover = shallowRef<number | null>(null)
 const items = computed(() => Array.from({ length: count }, (_, index) => index))
@@ -102,12 +110,20 @@ function fillPercent(index: number) {
 <template>
   <div
     class="ud-rate"
-    :class="{ 'ud-rate--disabled': disabled, 'ud-rate--readonly': readonly }"
+    :class="{
+      'ud-rate--disabled': disabled,
+      'ud-rate--readonly': readonly,
+      'ud-rate--error': error,
+      'ud-rate--required': required,
+    }"
   >
     <div
       class="ud-rate__stars"
       role="radiogroup"
       :aria-label="resolvedLabel"
+      :aria-required="required || undefined"
+      :aria-invalid="error || undefined"
+      :aria-describedby="message ? messageId : undefined"
       :aria-disabled="disabled || undefined"
     >
       <span
@@ -145,5 +161,12 @@ function fillPercent(index: number) {
       v-if="showText && text"
       class="ud-rate__text"
     >{{ text }}</span>
+    <p
+      v-if="message"
+      :id="messageId"
+      class="ud-input__message"
+    >
+      {{ message }}
+    </p>
   </div>
 </template>

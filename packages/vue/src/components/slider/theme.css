@@ -23,6 +23,12 @@
   --ud-slider-label-gap: 12px;
   /* Measured 215,217,219 (#D7D9DB) for the unfilled rail, one step lighter than the control border. */
   --ud-slider-rail-color: var(--ud-color-border-muted);
+  /* The message row reuses .ud-input__message. */
+  --ud-input-message-gap: 2px;
+  --ud-input-message-color: var(--ud-color-text-secondary);
+  --ud-input-required-color: var(--ud-color-danger);
+  /* Error is unspecified by slider.md; reuse the Input error colour. */
+  --ud-slider-error-color: var(--ud-color-danger);
   --ud-slider-fill-color: var(--ud-color-brand);
   --ud-slider-thumb-color: var(--ud-color-white);
   --ud-slider-thumb-ring: var(--ud-color-border);
@@ -105,6 +111,14 @@
   top: auto;
   left: 0;
   width: 100%;
+}
+
+.ud-slider--error .ud-slider__fill {
+  background: var(--ud-slider-error-color);
+}
+
+.ud-slider--error .ud-slider__thumb {
+  --ud-slider-thumb-ring: var(--ud-slider-error-color);
 }
 
 .ud-slider__thumb {

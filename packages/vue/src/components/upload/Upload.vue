@@ -37,6 +37,9 @@ const {
   placeholder,
   buttonText,
   label,
+  required = false,
+  error = false,
+  message,
   emptyText,
 } = defineProps<{
   accept?: string
@@ -66,6 +69,9 @@ const {
   placeholder?: string
   buttonText?: string
   label?: string
+  required?: boolean
+  error?: boolean
+  message?: string
   emptyText?: string
 }>()
 
@@ -342,6 +348,7 @@ onBeforeUnmount(() => {
       'ud-upload--disabled': disabled,
       'ud-upload--full': full,
       'ud-upload--sm': resolvedSize === 'sm',
+      'ud-upload--error': error,
       'ud-upload--actions-hover': actionsOnHover,
     }"
     @dragover.prevent="onRootDragOver"
@@ -351,7 +358,13 @@ onBeforeUnmount(() => {
     <label
       v-if="label"
       class="ud-input__label"
-    >{{ label }}</label>
+    >
+      <span
+        v-if="required"
+        class="ud-input__required"
+        aria-hidden="true"
+      >*</span>{{ label }}
+    </label>
     <div
       v-if="drag && (drag !== 'hidden' || dragging) && listType !== 'picture'"
       class="ud-upload__drop"
@@ -499,5 +512,11 @@ onBeforeUnmount(() => {
       :images="pictureFiles"
       label="Attachment preview"
     />
+    <p
+      v-if="message"
+      class="ud-input__message"
+    >
+      {{ message }}
+    </p>
   </div>
 </template>
