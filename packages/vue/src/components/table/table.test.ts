@@ -151,6 +151,29 @@ describe('table', () => {
     expect(childTree.attributes('style')).toContain('padding-left: 16px')
   })
 
+  it('expands a nested row through the expand slot', async () => {
+    const wrapper = mount(Table, {
+      props: {
+        columns: [
+          { key: 'name', label: 'Name' },
+        ],
+        data: [
+          { id: 1, name: 'A' },
+          { id: 2, name: 'B' },
+        ],
+        expandable: true,
+      },
+      slots: {
+        expand: '<p class="nested-content">detail</p>',
+      },
+    })
+    expect(wrapper.findAll('.ud-table__row .ud-table__expand')).toHaveLength(2)
+    expect(wrapper.find('.nested-content').exists()).toBe(false)
+    await wrapper.findAll('.ud-table__expand-toggle')[0]!.trigger('click')
+    expect(wrapper.find('.nested-content').exists()).toBe(true)
+    expect(wrapper.findAll('.ud-table__nested')).toHaveLength(1)
+  })
+
   it('stacks fixed columns against their table edge', () => {
     const wrapper = mount(Table, {
       props: {

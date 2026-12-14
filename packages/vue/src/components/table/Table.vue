@@ -23,6 +23,7 @@ const {
   selectable = false,
   rowKey = 'id',
   tree = false,
+  expandable = false,
   height,
   emptyText = 'No data',
 } = defineProps<{
@@ -37,6 +38,8 @@ const {
   rowKey?: string
   /** Rows carry `children`; the first column grows an expand toggle and indentation. */
   tree?: boolean
+  /** Shows the 28px expand column; the `expand` slot fills the nested row. */
+  expandable?: boolean
   /** Caps the table height; the body scrolls inside and the header stays pinned. */
   height?: number | string
   emptyText?: string
@@ -102,6 +105,21 @@ function toggleExpand(key: string) {
 }
 
 const selectionWidth = computed(() => (selectable ? 40 : 0))
+const expandWidth = computed(() => (expandable ? 28 : 0))
+const expandedRowKeys = shallowRef<Set<string>>(new Set())
+
+function isRowExpanded(key: string) {
+  return expandedRowKeys.value.has(key)
+}
+
+function toggleRowExpand(key: string) {
+  const next = new Set(expandedRowKeys.value)
+  if (next.has(key))
+    next.delete(key)
+  else
+    next.add(key)
+  expandedRowKeys.value = next
+}
 
 function keyOf(row: TableRow): string {
   return String(row[rowKey] ?? '')
@@ -212,8 +230,8 @@ function pxOf(width?: number | string): number {
 const fixedOffsets = computed(() => {
   const leaves = flattenColumns(columns)
   const left: Record<string, number> = {}
-  // A selection column sits at the very left edge, so fixed-left columns start after it.
-  let total = selectionWidth.value
+  // A selection column and an expand column sit at the left edge, so fixed-left columns start after them.
+  let total = selectionWidth.value + expandWidth.value
   for (const column of leaves) {
     if (column.fixed === 'left') {
       left[column.key] = total
@@ -319,6 +337,13 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
               @click="toggleAll"
             />
           </th>
+          <!-- table.md: the expand column is 28px and sits right of the selection column. -->
+          <th
+            v-if="expandable && groupIndex === 0"
+            class="ud-table__th ud-table__expand"
+            :rowspan="table.getHeaderGroups().length"
+            :style="{ width: '28px' }"
+          />
           <th
             v-for="header in group.headers"
             :key="header.id"
@@ -356,62 +381,91 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
         </tr>
       </thead>
       <tbody class="ud-table__body">
-        <tr
+        <template
           v-for="row in table.getRowModel().rows"
           :key="row.id"
-          class="ud-table__row"
-          :class="{ 'is-expanded': tree && isExpanded(keyOf(row.original)) }"
         >
-          <td
-            v-if="selectable"
-            class="ud-table__td ud-table__selection is-fixed-left"
-            :style="{ width: '40px', left: '0px' }"
+          <tr
+            class="ud-table__row"
+            :class="{ 'is-expanded': tree && isExpanded(keyOf(row.original)) }"
           >
-            <CheckBox
-              :checked="selected.includes(keyOf(row.original))"
-              @click="toggleRow(keyOf(row.original))"
-            />
-          </td>
-          <td
-            v-for="cell in row.getAllCells()"
-            :key="cell.id"
-            class="ud-table__td"
-            :class="{
-              'is-fixed-left': metaOf(cell)?.fixed === 'left',
-              'is-fixed-right': metaOf(cell)?.fixed === 'right',
-            }"
-            :style="cellStyle(cell)"
-          >
-            <!-- table.md: the tree toggle lives in the first column and indents by depth. -->
-            <span
-              v-if="tree && metaOf(cell)?.key === firstColumnKey"
-              class="ud-table__tree"
-              :style="{ paddingLeft: `${(depthOf.get(keyOf(row.original)) ?? 0) * 16}px` }"
+            <td
+              v-if="selectable"
+              class="ud-table__td ud-table__selection is-fixed-left"
+              :style="{ width: '40px', left: '0px' }"
+            >
+              <CheckBox
+                :checked="selected.includes(keyOf(row.original))"
+                @click="toggleRow(keyOf(row.original))"
+              />
+            </td>
+            <!-- table.md: the expand icon column sits right of the selection column. -->
+            <td
+              v-if="expandable"
+              class="ud-table__td ud-table__expand"
+              :style="{ width: '28px' }"
             >
               <button
-                v-if="childrenOf(row.original).length"
                 type="button"
-                class="ud-table__tree-toggle"
-                @click.stop="toggleExpand(keyOf(row.original))"
+                class="ud-table__expand-toggle"
+                :aria-label="isRowExpanded(keyOf(row.original)) ? 'Collapse' : 'Expand'"
+                @click="toggleRowExpand(keyOf(row.original))"
               >
-                <ParkIcon :icon="isExpanded(keyOf(row.original)) ? Down : Right" />
+                <ParkIcon :icon="isRowExpanded(keyOf(row.original)) ? Down : Right" />
               </button>
-              <span
-                v-else
-                class="ud-table__tree-spacer"
-              />
-            </span>
-            <slot
-              name="cell"
-              :row="row.original"
-              :column="metaOf(cell)"
-              :value="cell.getValue()"
-              :index="row.index"
+            </td>
+            <td
+              v-for="cell in row.getAllCells()"
+              :key="cell.id"
+              class="ud-table__td"
+              :class="{
+                'is-fixed-left': metaOf(cell)?.fixed === 'left',
+                'is-fixed-right': metaOf(cell)?.fixed === 'right',
+              }"
+              :style="cellStyle(cell)"
             >
-              {{ cell.getValue() ?? '' }}
-            </slot>
-          </td>
-        </tr>
+              <!-- table.md: the tree toggle lives in the first column and indents by depth. -->
+              <span
+                v-if="tree && metaOf(cell)?.key === firstColumnKey"
+                class="ud-table__tree"
+                :style="{ paddingLeft: `${(depthOf.get(keyOf(row.original)) ?? 0) * 16}px` }"
+              >
+                <button
+                  v-if="childrenOf(row.original).length"
+                  type="button"
+                  class="ud-table__tree-toggle"
+                  @click.stop="toggleExpand(keyOf(row.original))"
+                >
+                  <ParkIcon :icon="isExpanded(keyOf(row.original)) ? Down : Right" />
+                </button>
+                <span
+                  v-else
+                  class="ud-table__tree-spacer"
+                />
+              </span>
+              <slot
+                name="cell"
+                :row="row.original"
+                :column="metaOf(cell)"
+                :value="cell.getValue()"
+                :index="row.index"
+              >
+                {{ cell.getValue() ?? '' }}
+              </slot>
+            </td>
+          </tr>
+          <tr
+            v-if="expandable && isRowExpanded(keyOf(row.original))"
+            class="ud-table__nested"
+          >
+            <td :colspan="columnCount + (selectable ? 1 : 0) + 1">
+              <slot
+                name="expand"
+                :row="row.original"
+              />
+            </td>
+          </tr>
+        </template>
         <tr v-if="!table.getRowModel().rows.length">
           <td
             class="ud-table__empty"

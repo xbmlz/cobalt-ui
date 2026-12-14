@@ -129,6 +129,39 @@
   text-align: center;
 }
 
+/* table.md: the expand column is 28px; the nested row uses N50 and aligns with the first cell. */
+.ud-table__expand {
+  box-sizing: border-box;
+  width: 28px;
+  min-width: 28px;
+  max-width: 28px;
+  padding-right: 0;
+  padding-left: 8px;
+}
+
+.ud-table__expand-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: var(--ud-radius-xs);
+  background: transparent;
+  color: var(--ud-color-text-secondary);
+  cursor: pointer;
+}
+
+.ud-table__expand-toggle:hover {
+  background: var(--ud-color-bg-1);
+  color: var(--ud-color-text);
+}
+
+.ud-table__nested > td {
+  padding: var(--ud-table-padding-y) var(--ud-table-padding-x) calc(var(--ud-table-padding-y) + 4px);
+  background: var(--ud-color-bg-1);
+}
+
 /* table.md: the tree toggle lives in the first column; an expanded row is highlighted. */
 .ud-table__tree {
   display: inline-flex;
