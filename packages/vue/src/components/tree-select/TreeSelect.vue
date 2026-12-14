@@ -34,6 +34,7 @@ const {
   placeholder,
   message,
   emptyText,
+  maxTagCount,
 } = defineProps<{
   options: TreeOption[]
   multiple?: boolean
@@ -49,6 +50,8 @@ const {
   placeholder?: string
   message?: string
   emptyText?: string
+  /** Caps the visible tags and shows the rest as a +N count. */
+  maxTagCount?: number
 }>()
 
 const emit = defineEmits<{
@@ -118,6 +121,10 @@ const displayValues = computed(() => selectedValues.value.filter((value) => {
 }))
 
 const hasTags = computed(() => multiple && displayValues.value.length > 0)
+const visibleValues = computed(() => (maxTagCount === undefined
+  ? displayValues.value
+  : displayValues.value.slice(0, Math.max(0, maxTagCount))))
+const overflowCount = computed(() => displayValues.value.length - visibleValues.value.length)
 const showClear = computed(() => clearable && selectedValues.value.length > 0 && !resolvedDisabled.value && !resolvedReadonly.value)
 
 function labelOf(value: string) {
@@ -374,7 +381,7 @@ watch(() => options, () => {
         class="ud-tree-select__tags"
       >
         <span
-          v-for="value in displayValues"
+          v-for="value in visibleValues"
           :key="value"
           class="ud-tree-select__tag"
         >
@@ -388,6 +395,12 @@ watch(() => options, () => {
           >
             <ParkIcon :icon="Close" />
           </button>
+        </span>
+        <span
+          v-if="overflowCount > 0"
+          class="ud-tree-select__tag ud-tree-select__tag--more"
+        >
+          +{{ overflowCount }}
         </span>
       </span>
       <span class="ud-tree-select__suffix">

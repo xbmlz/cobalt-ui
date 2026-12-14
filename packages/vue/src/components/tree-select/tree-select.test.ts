@@ -65,6 +65,23 @@ describe('tree select', () => {
     expect(document.body.querySelector('.ud-tree-select__panel')).toBeNull()
   })
 
+  it('caps the visible tags and shows the overflow count', () => {
+    const wrapper = mount(TreeSelect, {
+      props: {
+        options: [
+          { value: 'a', label: 'A' },
+          { value: 'b', label: 'B' },
+          { value: 'c', label: 'C' },
+        ],
+        modelValue: ['a', 'b', 'c'],
+        multiple: true,
+        maxTagCount: 2,
+      },
+    })
+    expect(wrapper.findAll('.ud-tree-select__tag:not(.ud-tree-select__tag--more)')).toHaveLength(2)
+    expect(wrapper.find('.ud-tree-select__tag--more').text()).toBe('+1')
+  })
+
   it('hides the checkbox of a non-selectable parent in multiple mode', async () => {
     const wrapper = mountTree({ multiple: true })
     await openPanel(wrapper)

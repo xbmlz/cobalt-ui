@@ -143,6 +143,12 @@
   white-space: nowrap;
 }
 
+/* The fixed-height variant keeps the overflow as a single +N chip. */
+.ud-tree-select__tag--more {
+  flex: none;
+  color: var(--ud-color-text-secondary);
+}
+
 .ud-tree-select__tag-remove {
   display: inline-flex;
   align-items: center;
