@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SpinColor, SpinDirection, SpinSize } from './types'
 import { computed, onBeforeUnmount, shallowRef, watch } from 'vue'
-import { useLocale } from '../../config'
+import { useComponentSize, useLocale } from '../../config'
 
 const {
   spinning = true,
@@ -41,7 +41,14 @@ watch(() => [spinning, delay] as const, ([active, wait]) => {
 
 onBeforeUnmount(() => clearTimeout(timer))
 
-const resolvedSize = computed(() => size ?? 'md')
+// Spin registers as a ComponentName, so ConfigProvider sizes must reach it.
+const componentSize = useComponentSize('Spin', {
+  local: () => size,
+  fallback: 'md',
+})
+const resolvedSize = computed(() => (typeof size === 'number'
+  ? size
+  : componentSize.value))
 const indicatorClasses = computed(() => [
   'ud-spin',
   `ud-spin--${color}`,

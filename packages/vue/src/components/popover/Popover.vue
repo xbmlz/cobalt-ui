@@ -3,6 +3,7 @@ import type { PopoverPlacement, PopoverSize, PopoverTrigger, PopoverType } from 
 import { Attention, CheckOne, CloseOne, Info } from '@icon-park/vue-next'
 import { useEventListener } from '@vueuse/core'
 import { computed, nextTick, onBeforeUnmount, onMounted, shallowRef, useSlots, useTemplateRef, watch } from 'vue'
+import { useComponentSize } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import { nextLayerZ } from '../dialog/scroll-lock'
 import Spin from '../spin/Spin.vue'
@@ -32,6 +33,12 @@ const props = withDefaults(defineProps<{
 })
 
 const open = defineModel<boolean>('open', { default: false })
+
+// Popover registers as a ComponentName, so ConfigProvider sizes must reach it.
+const resolvedSize = useComponentSize('Popover', {
+  local: () => props.size,
+  fallback: 'sm',
+})
 
 const slots = useSlots()
 const triggerRef = useTemplateRef<HTMLElement>('trigger')
@@ -214,7 +221,7 @@ watch(() => [
   props.loading,
   props.content,
   props.title,
-  props.size,
+  resolvedSize,
   props.type,
 ], () => {
   if (open.value)
@@ -254,7 +261,7 @@ onBeforeUnmount(() => {
         v-if="open"
         ref="card"
         class="ud-popover"
-        :class="[`ud-popover--${side}`, `ud-popover--${size}`, { 'ud-popover--divided': divided }]"
+        :class="[`ud-popover--${side}`, `ud-popover--${resolvedSize}`, { 'ud-popover--divided': divided }]"
         role="dialog"
         :style="cardStyle"
         @pointerenter="show"

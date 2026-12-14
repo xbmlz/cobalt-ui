@@ -64,7 +64,7 @@ description: 选择、拖拽或图片墙上传文件，支持格式 / 大小 / �
 
 ## 附件列表
 
-- **尺寸**：`size="normal"` 行高 60px，`size="small"` 行高 40px。
+- **尺寸**：`size="md"` 行高 60px，`size="sm"` 行高 40px。旧的 `normal` / `small` 仍可用，分别等同 `md` / `sm`。
 - **操作**：`actions-on-hover` 会在常规状态隐藏 Retry / 删除按钮，悬停或聚焦整行时显示。
 - **图标**：`show-file-icon` 按扩展名匹配 IconPark 文件类型图标，可通过 `file-icon` 插槽替换。
 - **预览**：点击附件行触发 `preview` 事件；图片墙在 `previewable` 下使用内置预览。
@@ -97,7 +97,7 @@ description: 选择、拖拽或图片墙上传文件，支持格式 / 大小 / �
 | `maxCount` | 附件数量上限，达到后禁用上传 | `number` | - |
 | `maxSize` | 单个文件大小上限（字节），超限文件标记错误 | `number` | - |
 | `listType` | 附件列表形态：文本 / 图片墙 | `'text' \| 'picture'` | `'text'` |
-| `size` | 附件行尺寸：常规 / 小 | `'normal' \| 'small'` | `-`（未设置时按 `normal` 解析） |
+| `size` | 附件行尺寸：大 / 小 | `'sm' \| 'md'`（兼容 `'normal'` / `'small'`） | `-`（未设置时按 `md` 解析） |
 | `action` | 上传接口地址；未提供时直接标记成功 | `string` | - |
 | `headers` | 上传请求头 | `Record<string, string>` | - |
 | `withCredentials` | 上传请求是否携带凭证 | `boolean` | `false` |

@@ -2,7 +2,7 @@
 import type { UploadFile, UploadHandlers, UploadListType, UploadSize } from './types'
 import { Close, FileExcel, FileJpg, FileMusic, FilePdf, FilePpt, FileText, FileWord, FileZip, Plus } from '@icon-park/vue-next'
 import { computed, onBeforeUnmount, shallowRef, useTemplateRef } from 'vue'
-import { useComponentDensity, useLocale } from '../../config'
+import { useComponentDensity, useComponentSize, useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import { ImageViewer } from '../imageviewer'
 import { formatSize, matchesAccept } from './format'
@@ -71,14 +71,22 @@ const {
 
 const emit = defineEmits<{ preview: [file: UploadFile] }>()
 const locale = useLocale()
-const resolvedDensity = useComponentDensity('Upload', {
-  local: () => size === 'small'
-    ? 'compact'
-    : size === 'normal'
-      ? 'default'
-      : undefined,
-  fallback: 'default',
+// `normal` / `small` are deprecated aliases; the size scale itself is shared.
+const componentSize = useComponentSize('Upload', {
+  local: () => {
+    if (size === 'small')
+      return 'sm'
+    if (size === 'normal')
+      return 'md'
+    return size
+  },
+  fallback: 'md',
 })
+// Density still controls the row when no explicit size is set (docs/guide/config.md).
+const density = useComponentDensity('Upload', { fallback: 'default' })
+const resolvedSize = computed(() => (size == null && density.value === 'compact'
+  ? 'sm'
+  : componentSize.value))
 const resolvedPlaceholder = computed(() => placeholder ?? locale.value.upload.placeholder)
 const resolvedButtonText = computed(() => buttonText ?? locale.value.upload.button)
 const resolvedEmptyText = computed(() => emptyText ?? locale.value.upload.empty)
@@ -333,7 +341,7 @@ onBeforeUnmount(() => {
     :class="{
       'ud-upload--disabled': disabled,
       'ud-upload--full': full,
-      'ud-upload--small': resolvedDensity === 'compact',
+      'ud-upload--sm': resolvedSize === 'sm',
       'ud-upload--actions-hover': actionsOnHover,
     }"
     @dragover.prevent="onRootDragOver"

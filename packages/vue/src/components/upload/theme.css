@@ -138,7 +138,7 @@
   font-size: 20px;
 }
 
-.ud-upload--small .ud-upload__file {
+.ud-upload--sm .ud-upload__file {
   --ud-upload-row: 40px;
   padding-block: 4px;
 }

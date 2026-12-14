@@ -75,7 +75,7 @@ import { ConfigProvider } from '@universe-ui/vue'
 | Stepper / Tabs / RadioGroup / ColorPicker / Drawer | `sm` / `md` / `lg` | 是 |
 | Tag | `xs` / `sm` / `md` / `lg` | 否，仅组件级配置 |
 | Dialog | `sm` / `md` / `lg` / `xl` | 否，仅组件级配置 |
-| Upload | 通过 `density` 控制 | 使用 `density` |
+| Upload | `sm` / `md` | 是（同时兼容旧的 `density`） |
 
 Tag、Dialog、Drawer 不使用全局 `size`，避免“全局把表单调小”时，弹窗、抽屉和标签也意外变形。需要单独调整时使用 `components`：
 
@@ -114,12 +114,12 @@ Tag、Dialog、Drawer 不使用全局 `size`，避免“全局把表单调小”
 
 ## 密度
 
-`density` 用于控制组件的紧凑程度，当前只有 Upload 读取这个配置：
+`density` 用于控制组件的紧凑程度，当前只有 Upload 读取这个配置。Upload 现在也支持统一的 `size`（`sm` / `md`），显式 `size` 优先；未设置 `size` 时仍按 `density` 决定行高：
 
-| 值 | 对应旧的 Upload `size` |
+| 值 | 对应 Upload 的 `size` |
 | --- | --- |
-| `default` | `normal` |
-| `compact` | `small` |
+| `default` | `md`（旧值 `normal`） |
+| `compact` | `sm`（旧值 `small`） |
 
 ```vue
 <ConfigProvider density="compact">
