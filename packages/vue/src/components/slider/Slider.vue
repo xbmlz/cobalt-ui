@@ -86,24 +86,30 @@ function valueAt(clientX: number, clientY: number) {
   return clampNumber(min + Math.min(1, Math.max(0, ratio)) * span.value, { min, max, step })
 }
 
-function apply(index: number, value: number) {
+/** Writes the value and returns it, so callers can emit without re-reading model. */
+function apply(index: number, value: number): number | [number, number] {
   if (!isRange.value) {
     model.value = value
-    return
+    return value
   }
   // slider.md: either thumb can be dragged past the other; the pair stays a
   // two-value array and is sorted back into [start, end] on release.
   const next: [number, number] = [pair.value[0], pair.value[1]]
   next[index] = value
   model.value = next
+  return next
 }
 
 function normalizeRange() {
   if (!isRange.value)
-    return
+    return model.value
   const [start, end] = pair.value
-  if (start > end)
-    model.value = [end, start]
+  if (start > end) {
+    const sorted: [number, number] = [end, start]
+    model.value = sorted
+    return sorted
+  }
+  return model.value
 }
 
 function nearest(value: number) {
@@ -139,9 +145,9 @@ function onMove(event: PointerEvent) {
 }
 
 function stop() {
-  normalizeRange()
+  const value = normalizeRange()
   dragging.value = null
-  emit('change', model.value)
+  emit('change', value)
 }
 
 function onThumbKeydown(index: number, event: KeyboardEvent) {
@@ -165,8 +171,7 @@ function onThumbKeydown(index: number, event: KeyboardEvent) {
     apply(index, event.key === 'Home'
       ? min
       : max)
-    normalizeRange()
-    emit('change', model.value)
+    emit('change', normalizeRange())
     return
   }
   else {
@@ -178,8 +183,7 @@ function onThumbKeydown(index: number, event: KeyboardEvent) {
     pair.value[isRange.value ? index : 0]! + direction * step,
     { min, max, step },
   ))
-  normalizeRange()
-  emit('change', model.value)
+  emit('change', normalizeRange())
 }
 
 useEventListener(windowTarget, 'pointermove', onMove)

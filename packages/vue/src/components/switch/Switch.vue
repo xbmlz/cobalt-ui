@@ -54,8 +54,9 @@ const classes = computed(() => [
 function onClick() {
   if (blocked.value)
     return
-  model.value = !model.value
-  emit('change', model.value)
+  const next = !model.value
+  model.value = next
+  emit('change', next)
 }
 </script>
 

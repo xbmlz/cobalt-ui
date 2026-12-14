@@ -90,6 +90,9 @@ Select 用于从一组选项中取值。单选返回 `string`，多选返回 `st
 :::demo select/variants 下划线与无边界选择框
 :::
 
+:::demo select/events 事件：change / clear / visibleChange
+:::
+
 ## API
 
 ### Select Attributes

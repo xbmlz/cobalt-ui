@@ -60,13 +60,16 @@ function onChange(event: Event) {
   const next = mixed.value ? true : input.checked
   if (group && value !== undefined) {
     const current = group.model.value
-    group.model.value = next
+    const selection = next
       ? current.includes(value)
         ? current
         : [...current, value]
       : current.filter(item => item !== value)
+    group.model.value = selection
     input.checked = next
-    emit('change', group.model.value)
+    // group.model is the group's own ref, so it is current here, but pass the
+    // array we just built so the emitted value can never lag behind the write.
+    emit('change', selection)
     return
   }
   model.value = next

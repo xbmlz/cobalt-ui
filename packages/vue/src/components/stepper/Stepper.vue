@@ -150,10 +150,11 @@ function onInput(event: Event) {
   if (digits !== field.value)
     field.value = digits
   text.value = digits
-  model.value = digits === ''
+  const next = digits === ''
     ? null
     : Number(digits)
-  emit('change', model.value)
+  model.value = next
+  emit('change', next)
 }
 
 function onBlur() {

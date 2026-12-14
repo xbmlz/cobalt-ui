@@ -229,14 +229,16 @@ useEventListener(windowTarget, 'resize', place)
 
 function toggleValue(option: CascaderOption) {
   if (multiple) {
-    model.value = selectedValues.value.includes(option.value)
+    const next = selectedValues.value.includes(option.value)
       ? selectedValues.value.filter(value => value !== option.value)
       : [...selectedValues.value, option.value]
-    emit('change', model.value)
+    model.value = next
+    emit('change', next)
     return
   }
   model.value = option.value
-  emit('change', model.value)
+  // defineModel reflects the new value only after the parent re-renders.
+  emit('change', option.value)
 }
 
 /** Checking an any-level parent unions or removes its whole subtree. */
@@ -307,10 +309,11 @@ function removeValue(value: string) {
 
 function clear(event: MouseEvent) {
   event.stopPropagation()
-  model.value = multiple
+  const next = multiple
     ? []
     : null
-  emit('change', model.value)
+  model.value = next
+  emit('change', next)
   emit('clear')
 }
 </script>

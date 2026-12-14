@@ -82,17 +82,18 @@ function isSelected(key: string) {
 function toggle(item: TransferItem) {
   if (disabled || item.disabled)
     return
-  model.value = isSelected(item.key)
+  const next = isSelected(item.key)
     ? selected.value.filter(key => key !== item.key)
     : [...selected.value, item.key]
-  emit('change', model.value)
+  model.value = next
+  emit('change', next)
 }
 
 function toggleAll(checked: boolean) {
   if (disabled)
     return
   const keys = leftItems.value.filter(item => !item.disabled).map(item => item.key)
-  model.value = checked
+  const next = checked
     ? [
         ...new Set([
           ...selected.value,
@@ -100,21 +101,23 @@ function toggleAll(checked: boolean) {
         ]),
       ]
     : selected.value.filter(key => !keys.includes(key))
-  emit('change', model.value)
+  model.value = next
+  emit('change', next)
 }
 
 function removeKey(key: string) {
   if (disabled)
     return
-  model.value = selected.value.filter(item => item !== key)
-  emit('change', model.value)
+  const next = selected.value.filter(item => item !== key)
+  model.value = next
+  emit('change', next)
 }
 
 function clear() {
   if (disabled)
     return
   model.value = []
-  emit('change', model.value)
+  emit('change', [])
 }
 </script>
 

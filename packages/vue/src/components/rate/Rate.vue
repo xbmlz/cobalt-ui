@@ -94,20 +94,22 @@ function pick(event: MouseEvent, index: number) {
   if (!interactive.value)
     return
   const value = valueAt(index, event)
-  model.value = clearable && value === model.value
+  const next = clearable && value === model.value
     ? 0
     : value
-  emit('change', model.value)
+  model.value = next
+  emit('change', next)
 }
 
 /* A key press has no pointer position, so it always takes the whole star. */
 function pickKeyboard(index: number) {
   if (!interactive.value)
     return
-  model.value = clearable && model.value === index + 1
+  const next = clearable && model.value === index + 1
     ? 0
     : index + 1
-  emit('change', model.value)
+  model.value = next
+  emit('change', next)
 }
 
 function fillPercent(index: number) {

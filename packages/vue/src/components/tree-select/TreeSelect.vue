@@ -243,14 +243,16 @@ function toggleCheck(option: TreeOption, event: MouseEvent) {
     return
   if (checkable) {
     const checked = checkState(option) !== 'checked'
-    model.value = toggleSubtree(selectedValues.value, option, checked)
-    emit('change', model.value)
+    const next = toggleSubtree(selectedValues.value, option, checked)
+    model.value = next
+    emit('change', next)
     return
   }
-  model.value = selectedValues.value.includes(option.value)
+  const next = selectedValues.value.includes(option.value)
     ? selectedValues.value.filter(value => value !== option.value)
     : [...selectedValues.value, option.value]
-  emit('change', model.value)
+  model.value = next
+  emit('change', next)
 }
 
 function onRow(row: TreeRow) {
@@ -261,15 +263,17 @@ function onRow(row: TreeRow) {
     if (hasChildren(option))
       toggleExpand(option)
     if (!checkable) {
-      model.value = selectedValues.value.includes(option.value)
+      const next = selectedValues.value.includes(option.value)
         ? selectedValues.value.filter(value => value !== option.value)
         : [...selectedValues.value, option.value]
-      emit('change', model.value)
+      model.value = next
+      emit('change', next)
     }
     return
   }
   model.value = option.value
-  emit('change', model.value)
+  // defineModel reflects the new value only after the parent re-renders.
+  emit('change', option.value)
   if (hasChildren(option)) {
     const next = new Set(expanded.value)
     next.add(option.value)
@@ -283,16 +287,18 @@ function remove(event: MouseEvent, value: string) {
   event.stopPropagation()
   if (resolvedDisabled.value || resolvedReadonly.value)
     return
-  model.value = selectedValues.value.filter(item => item !== value)
-  emit('change', model.value)
+  const next = selectedValues.value.filter(item => item !== value)
+  model.value = next
+  emit('change', next)
 }
 
 function clear(event: MouseEvent) {
   event.stopPropagation()
-  model.value = multiple
+  const next = multiple
     ? []
     : null
-  emit('change', model.value)
+  model.value = next
+  emit('change', next)
   emit('clear')
 }
 

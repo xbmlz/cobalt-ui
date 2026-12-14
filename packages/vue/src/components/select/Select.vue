@@ -216,14 +216,17 @@ function choose(option: SelectOption) {
     const current = Array.isArray(model.value)
       ? model.value
       : []
-    model.value = current.includes(option.value)
+    const next = current.includes(option.value)
       ? current.filter(value => value !== option.value)
       : [...current, option.value]
-    emit('change', model.value)
+    model.value = next
+    emit('change', next)
     return
   }
   model.value = option.value
-  emit('change', model.value)
+  // defineModel only reflects the new value after the parent re-renders, so the
+  // event must carry the value computed here rather than reading model.value.
+  emit('change', option.value)
   closeMenu()
 }
 
@@ -234,18 +237,20 @@ function remove(value: string, event: MouseEvent) {
   const current = Array.isArray(model.value)
     ? model.value
     : []
-  model.value = current.filter(item => item !== value)
-  emit('change', model.value)
+  const next = current.filter(item => item !== value)
+  model.value = next
+  emit('change', next)
 }
 
 function clear(event: MouseEvent) {
   event.stopPropagation()
   query.value = ''
-  model.value = multiple
+  const next = multiple
     ? []
     : null
+  model.value = next
   activeIndex.value = firstEnabled()
-  emit('change', model.value)
+  emit('change', next)
   emit('clear')
 }
 

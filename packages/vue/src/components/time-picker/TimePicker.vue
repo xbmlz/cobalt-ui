@@ -174,11 +174,12 @@ function closePanel() {
 
 function commit() {
   const next = draft.value
-  model.value = next
+  const value = next
     ? formatTimeParts(next, resolvedValueFormat.value, use12Hours)
     : null
-  emit('change', model.value)
-  inputText.value = model.value ?? ''
+  model.value = value
+  emit('change', value)
+  inputText.value = value ?? ''
   closePanel()
 }
 
