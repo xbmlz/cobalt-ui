@@ -215,6 +215,35 @@
   gap: var(--ud-date-picker-body-gap);
 }
 
+/* Narrow viewports: a range folds to one calendar with a start / end switch. */
+.ud-date-picker__sides {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 96px;
+}
+
+.ud-date-picker__side {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--ud-radius-xs);
+  background: transparent;
+  color: var(--ud-color-text-secondary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ud-date-picker__side:hover {
+  background: var(--ud-color-bg-1);
+}
+
+.ud-date-picker__side.is-active {
+  background: var(--ud-color-brand-subtle);
+  color: var(--ud-color-brand-text);
+}
+
 .ud-date-picker__panels {
   display: flex;
   align-items: flex-start;

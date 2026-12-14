@@ -53,7 +53,7 @@ description: 选择符合要求的格式化时间点。
 
 已实现：时分合并、独立时分秒、12 小时制、步进、秒、禁用时间、`min` / `max` 时间边界（用于两个选择器的跨度联动）、隐藏禁用项、清除、此刻、确认与取消、尺寸和错误状态。
 
-日期 + 时间合并面板请使用 DatePicker 的 `type="datetime"`；移动端特殊布局尚未实现。
+日期 + 时间合并面板请使用 DatePicker 的 `type="datetime"`。移动端（视口小于 600px）默认让面板贴合视口宽度，可用 `responsive="false"` 关闭。
 
 ## API
 
@@ -80,6 +80,7 @@ description: 选择符合要求的格式化时间点。
 | `hideDisabledOptions` | 是否隐藏禁用项 | `boolean` | `false` |
 | `showNow` | 是否显示「此刻」 | `boolean` | `false` |
 | `showFooter` | 是否显示取消 / 确定底栏 | `boolean` | `false` |
+| `responsive` | 低于 600px 时面板贴合视口宽度 | `boolean` | `true` |
 | `clearable` | 是否显示清除按钮 | `boolean` | `true` |
 | `size` | 尺寸 | `'sm' \| 'md' \| 'lg'` | `'md'` |
 | `disabled` | 是否禁用 | `boolean` | `false` |

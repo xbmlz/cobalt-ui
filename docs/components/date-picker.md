@@ -73,7 +73,7 @@ description: 输入或选择日期、月份、年份和日期范围的控件。
 
 已实现：单日期、月份、年份、日期范围、双面板、正向/反向选择、范围悬停预览、禁用日期、`min` / `max` 范围约束（用于两个单面板的组合联动）、键盘输入、清除、底栏与快捷选项、尺寸和错误状态，以及日期 + 时间合并面板。
 
-尚未实现：日期输入区在面板内的独立焦点、移动端布局自动折叠。
+移动端（视口小于 600px）默认启用折叠：面板贴合视口宽度，日期范围只显示当前一侧，可切换开始 / 结束；设置 `responsive="false"` 可关闭。尚未实现：日期输入区在面板内的独立焦点。
 
 ## API
 
@@ -96,6 +96,7 @@ description: 输入或选择日期、月份、年份和日期范围的控件。
 | `disabledDate` | 禁用日期；参数为 dayjs 对象 | `(date: Dayjs) => boolean` | - |
 | `shortcuts` | 底栏快捷选项 | `DatePickerShortcut[]` | `[]` |
 | `showFooter` | 是否显示取消 / 确定底栏 | `boolean` | `false` |
+| `responsive` | 低于 600px 时面板全宽，日期范围折叠为单面板并提供开始 / 结束切换 | `boolean` | `true` |
 | `clearable` | 是否显示清除按钮 | `boolean` | `true` |
 | `size` | 尺寸 | `'sm' \| 'md' \| 'lg'` | `'md'` |
 | `disabled` | 是否禁用 | `boolean` | `false` |

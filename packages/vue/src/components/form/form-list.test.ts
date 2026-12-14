@@ -17,12 +17,17 @@ function mountList(initial: Record<string, unknown>[]) {
       </FormList>
     `,
   })
-  return { rows, wrapper: mount(Host) }
+  return {
+    rows,
+    wrapper: mount(Host),
+  }
 }
 
-describe('FormList', () => {
+describe('formList', () => {
   it('adds an empty row when the add button is clicked', async () => {
-    const { rows, wrapper } = mountList([{ name: 'first' }])
+    const { rows, wrapper } = mountList([
+      { name: 'first' },
+    ])
     expect(wrapper.findAll('.ud-form-list__row')).toHaveLength(1)
     await wrapper.find('.ud-form-list__add').trigger('click')
     expect(rows.value).toHaveLength(2)
@@ -30,14 +35,21 @@ describe('FormList', () => {
   })
 
   it('removes the clicked row', async () => {
-    const { rows, wrapper } = mountList([{ name: 'a' }, { name: 'b' }])
+    const { rows, wrapper } = mountList([
+      { name: 'a' },
+      { name: 'b' },
+    ])
     await wrapper.findAll('.ud-form-list__remove')[0]!.trigger('click')
     await nextTick()
-    expect(rows.value).toEqual([{ name: 'b' }])
+    expect(rows.value).toEqual([
+      { name: 'b' },
+    ])
   })
 
   it('hides the add button once max is reached', async () => {
-    const rows = ref([{ name: 'a' }])
+    const rows = ref([
+      { name: 'a' },
+    ])
     const Host = defineComponent({
       components: { FormList },
       setup: () => ({ rows }),

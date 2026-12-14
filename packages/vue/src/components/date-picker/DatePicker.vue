@@ -6,7 +6,7 @@ import type { DatePickerShortcut, DatePickerType, DatePickerValue } from './type
 import { Calendar, Check, CloseOne, DoubleLeft, DoubleRight, Down, Left, Right } from '@icon-park/vue-next'
 import { useEventListener } from '@vueuse/core'
 import dayjs from 'dayjs'
-import { computed, nextTick, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { useComponentSize, useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import { nextLayerZ } from '../dialog/scroll-lock'
@@ -41,6 +41,7 @@ const {
   readonly = false,
   clearable = true,
   showFooter = false,
+  responsive = true,
   min,
   max,
   disabledDate,
@@ -62,6 +63,8 @@ const {
   readonly?: boolean
   clearable?: boolean
   showFooter?: boolean
+  /** Below 600px the panel goes full width and a range folds to the active side. */
+  responsive?: boolean
   /** Earliest selectable date; dates before it are disabled. */
   min?: string
   /** Latest selectable date; dates after it are disabled. */
@@ -133,10 +136,21 @@ const hoverDate = shallowRef<Dayjs | null>(null)
 const inputText = shallowRef('')
 const panelStyle = shallowRef<Record<string, string>>({})
 const windowTarget = shallowRef<Window | null>(null)
+// responsive-design: the phone breakpoint is 0-599px with a 16px page margin.
+const narrow = shallowRef(false)
 let layer = 0
 
 onMounted(() => {
   windowTarget.value = window
+  const query = window.matchMedia?.('(max-width: 599px)')
+  if (!query)
+    return
+  narrow.value = query.matches
+  const onMediaChange = (event: MediaQueryListEvent) => {
+    narrow.value = event.matches
+  }
+  query.addEventListener('change', onMediaChange)
+  onBeforeUnmount(() => query.removeEventListener('change', onMediaChange))
 })
 
 function parsedStart() {
@@ -167,9 +181,19 @@ watch(displayValue, (value) => {
 
 const footerVisible = computed(() => showFooter || isDateTime.value || shortcuts.length > 0)
 const canConfirm = computed(() => !isRange.value || (!!draftStart.value && !!draftEnd.value))
-const panelOffsets = computed(() => (isRange.value
-  ? [0, 1]
-  : [0]))
+const collapsedRange = computed(() => isRange.value && responsive && narrow.value)
+const panelOffsets = computed(() => {
+  if (collapsedRange.value) {
+    return [
+      activeSide.value === 'start'
+        ? 0
+        : 1,
+    ]
+  }
+  return isRange.value
+    ? [0, 1]
+    : [0]
+})
 
 function panelView(offset: number): DatePanelView {
   if (isRange.value && view.value === 'year') {
@@ -212,19 +236,28 @@ function place() {
     return
   const rect = trigger.getBoundingClientRect()
   const gap = 4
-  const width = Math.max(rect.width, panel.offsetWidth)
+  // Below 600px the panel takes the viewport width inside a 16px page margin.
+  const fullWidth = responsive && narrow.value && window.innerWidth < 600
+    ? window.innerWidth - 32
+    : 0
+  const width = fullWidth || Math.max(rect.width, panel.offsetWidth)
   const height = panel.offsetHeight
   const below = window.innerHeight - rect.bottom
   const above = rect.top
   const openUp = below < height + gap && above > below
-  let left = rect.left
-  if (left + width > window.innerWidth - 8)
+  let left = fullWidth
+    ? 16
+    : rect.left
+  if (!fullWidth && left + width > window.innerWidth - 8)
     left = Math.max(8, rect.right - width)
   panelStyle.value = {
     top: `${Math.round(openUp
       ? rect.top - gap - height
       : rect.bottom + gap)}px`,
     left: `${Math.round(left)}px`,
+    ...(fullWidth
+      ? { width: `${fullWidth}px` }
+      : {}),
     zIndex: String(layer),
   }
 }
@@ -704,6 +737,28 @@ defineExpose({
         @mousedown.prevent
       >
         <div class="ud-date-picker__body">
+          <!-- Below 600px a range collapses to one panel with a side switch. -->
+          <div
+            v-if="collapsedRange"
+            class="ud-date-picker__sides"
+          >
+            <button
+              type="button"
+              class="ud-date-picker__side"
+              :class="{ 'is-active': activeSide === 'start' }"
+              @click="activeSide = 'start'"
+            >
+              {{ startPlaceholder ?? locale.datePicker.startPlaceholder }}
+            </button>
+            <button
+              type="button"
+              class="ud-date-picker__side"
+              :class="{ 'is-active': activeSide === 'end' }"
+              @click="activeSide = 'end'"
+            >
+              {{ endPlaceholder ?? locale.datePicker.endPlaceholder }}
+            </button>
+          </div>
           <div class="ud-date-picker__panels">
             <div
               v-for="offset in panelOffsets"

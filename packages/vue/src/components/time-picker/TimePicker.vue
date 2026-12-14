@@ -26,6 +26,7 @@ const {
   hideDisabledOptions = false,
   showNow = false,
   showFooter = false,
+  responsive = true,
   min,
   max,
   disabledTime,
@@ -49,6 +50,8 @@ const {
   hideDisabledOptions?: boolean
   showNow?: boolean
   showFooter?: boolean
+  /** Below 600px the panel takes the viewport width inside a 16px margin. */
+  responsive?: boolean
   /** Earliest selectable time (for example '09:30'); earlier options are disabled. */
   min?: string
   /** Latest selectable time (for example '18:00'); later options are disabled. */
@@ -138,13 +141,19 @@ function place() {
   const field = rootRef.value?.querySelector('.ud-time-picker__control')
   const rect = (field ?? trigger).getBoundingClientRect()
   const gap = 4
-  const width = Math.max(rect.width, 200)
+  // Below 600px the panel takes the viewport width inside a 16px page margin.
+  const fullWidth = responsive && window.innerWidth < 600
+    ? window.innerWidth - 32
+    : 0
+  const width = fullWidth || Math.max(rect.width, 200)
   const height = panel.offsetHeight
   const below = window.innerHeight - rect.bottom
   const above = rect.top
   const openUp = below < height + gap && above > below
-  let left = rect.left
-  if (left + width > window.innerWidth - 8)
+  let left = fullWidth
+    ? 16
+    : rect.left
+  if (!fullWidth && left + width > window.innerWidth - 8)
     left = Math.max(8, rect.right - width)
   panelStyle.value = {
     top: `${Math.round(openUp
