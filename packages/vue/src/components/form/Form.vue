@@ -34,7 +34,11 @@ const model = defineModel<Record<string, unknown>>({
   default: () => ({}),
 })
 const errors = reactive<FormErrors>({})
+const touched = reactive(new Set<string>())
 const fields = new Map<string, FormField>()
+// Reset restores the values present when the form mounted.
+const initial = JSON.parse(JSON.stringify(model.value ?? {})) as Record<string, unknown>
+const dirty = computed(() => JSON.stringify(model.value ?? {}) !== JSON.stringify(initial))
 const labelWidthValue = computed(() => typeof labelWidth === 'number'
   ? `${labelWidth}px`
   : labelWidth)
@@ -110,6 +114,24 @@ function clearValidate(prop?: string) {
   clearFieldErrors(errors, prop)
 }
 
+/** Restores the values captured on mount and drops errors and touched marks. */
+function resetFields() {
+  const restored = JSON.parse(JSON.stringify(initial)) as Record<string, unknown>
+  const next = model.value ?? {}
+  for (const key of Object.keys(next)) {
+    if (!(key in restored))
+      delete next[key]
+  }
+  Object.assign(next, restored)
+  model.value = next
+  clearValidate()
+  touched.clear()
+}
+
+function markTouched(prop: string) {
+  touched.add(prop)
+}
+
 async function onSubmit(event: Event) {
   event.preventDefault()
   const valid = await validate()
@@ -131,12 +153,17 @@ provide(FORM_CONTEXT, {
   unregisterField,
   validateField,
   clearValidate,
+  touched,
+  markTouched,
 })
 
 defineExpose({
   validate,
   validateField,
   clearValidate,
+  resetFields,
+  dirty,
+  touched,
   errors,
 })
 </script>

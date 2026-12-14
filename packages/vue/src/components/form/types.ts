@@ -54,4 +54,6 @@ export interface FormContext {
   unregisterField: (field: FormField) => void
   validateField: (prop: string, trigger?: FormValidateTrigger) => Promise<boolean>
   clearValidate: (prop?: string) => void
+  touched: Set<string>
+  markTouched: (prop: string) => void
 }

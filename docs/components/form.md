@@ -58,6 +58,13 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 :::demo form/disabled 整表禁用
 :::
 
+## 重置与脏状态
+
+通过 ref 调用 `resetFields()` 可恢复到表单挂载时的值，并清除错误与 touched 标记；`dirty` 表示当前值是否已被改动，`touched` 记录失焦过的字段，可用于「离开前确认」等提示。
+
+:::demo form/reset 重置、脏状态与 touched
+:::
+
 ## 校验
 
 `Form` 的 `rules` 是 `Record<string, FormRule | FormRule[]>`；`FormItem` 也接受 `rules`，同一字段的局部规则会先于表单规则执行，可用于局部覆盖。
@@ -149,6 +156,9 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 | `validate` | 校验整张表单，返回 `Promise<boolean>` |
 | `validateField` | 校验单个字段，参数为 `prop` 路径，可传校验时机 |
 | `clearValidate` | 清除全部或指定字段的错误 |
+| `resetFields` | 恢复到挂载时的值，并清除错误与 touched 标记 |
+| `dirty` | 当前值是否与挂载时不同 |
+| `touched` | 失焦过的字段路径集合 |
 | `errors` | 当前错误映射 |
 
 ### FormItem Attributes

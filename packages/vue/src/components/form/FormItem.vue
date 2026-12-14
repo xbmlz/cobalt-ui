@@ -143,6 +143,8 @@ function onFocusout(event: FocusEvent) {
   const control = event.currentTarget
   if (control instanceof Node && event.relatedTarget instanceof Node && control.contains(event.relatedTarget))
     return
+  // Leaving the field marks it touched even when no blur rule runs.
+  form.markTouched(prop)
   if (!hasTriggeredRules(resolvedRules.value, 'blur', fallbackTrigger.value))
     return
   if (timer) {
