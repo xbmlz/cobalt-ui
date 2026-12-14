@@ -41,6 +41,8 @@ const {
   readonly = false,
   clearable = true,
   showFooter = false,
+  min,
+  max,
   disabledDate,
   shortcuts = [],
   label,
@@ -60,6 +62,10 @@ const {
   readonly?: boolean
   clearable?: boolean
   showFooter?: boolean
+  /** Earliest selectable date; dates before it are disabled. */
+  min?: string
+  /** Latest selectable date; dates after it are disabled. */
+  max?: string
   disabledDate?: (date: Dayjs) => boolean
   shortcuts?: DatePickerShortcut[]
   label?: string
@@ -356,7 +362,7 @@ function withDraftTime(date: Dayjs, source: Dayjs | null | undefined) {
 }
 
 function selectDay(cell: { date: Dayjs, key: string }) {
-  if (disabledDate?.(cell.date) || disabled)
+  if (isDisabled(cell) || disabled)
     return
   if (!isRange.value) {
     draftStart.value = withDraftTime(cell.date, draftStart.value)
@@ -405,8 +411,22 @@ function selectYear(cell: { date: Dayjs }) {
   view.value = 'month'
 }
 
+const minDate = computed(() => (min
+  ? dayjs(min)
+  : null))
+const maxDate = computed(() => (max
+  ? dayjs(max)
+  : null))
+
+/** Bounds and disabledDate both block a cell; the caller can compose linked panels with them. */
 function isDisabled(cell: { date: Dayjs }) {
-  return disabledDate?.(cell.date) ?? false
+  if (disabledDate?.(cell.date))
+    return true
+  if (minDate.value && cell.date.isBefore(minDate.value, 'day'))
+    return true
+  if (maxDate.value && cell.date.isAfter(maxDate.value, 'day'))
+    return true
+  return false
 }
 
 function isStart(cell: { date: Dayjs }) {
