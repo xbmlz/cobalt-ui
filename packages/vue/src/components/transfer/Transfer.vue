@@ -155,19 +155,28 @@ function clear() {
           </label>
         </div>
         <div class="ud-transfer__header">
-          <button
-            type="button"
-            class="ud-transfer__all"
-            :disabled="disabled"
-            @click="toggleAll(!leftAll)"
+          <!-- transfer.md lets the option area restructure itself; the slot exposes its data. -->
+          <slot
+            name="left-header"
+            :title="resolvedTitles[0]"
+            :checked="leftCheckedCount"
+            :total="leftItems.length"
+            :items="leftItems"
           >
-            <CheckBox
-              :checked="leftAll"
-              :indeterminate="leftSome"
+            <button
+              type="button"
+              class="ud-transfer__all"
               :disabled="disabled"
-            />
-            <span class="ud-transfer__count-label">{{ resolvedTitles[0] }}（{{ leftCheckedCount }}/{{ leftItems.length }}）</span>
-          </button>
+              @click="toggleAll(!leftAll)"
+            >
+              <CheckBox
+                :checked="leftAll"
+                :indeterminate="leftSome"
+                :disabled="disabled"
+              />
+              <span class="ud-transfer__count-label">{{ resolvedTitles[0] }}（{{ leftCheckedCount }}/{{ leftItems.length }}）</span>
+            </button>
+          </slot>
         </div>
         <div class="ud-transfer__list">
           <button
@@ -179,17 +188,23 @@ function clear() {
             :disabled="disabled || item.disabled"
             @click="toggle(item)"
           >
-            <CheckBox
-              :checked="isSelected(item.key)"
-              :disabled="disabled || item.disabled"
-            />
-            <span class="ud-transfer__text">
-              <span class="ud-transfer__title">{{ item.label }}</span>
-              <span
-                v-if="item.description"
-                class="ud-transfer__description"
-              >{{ item.description }}</span>
-            </span>
+            <slot
+              name="left-item"
+              :item="item"
+              :selected="isSelected(item.key)"
+            >
+              <CheckBox
+                :checked="isSelected(item.key)"
+                :disabled="disabled || item.disabled"
+              />
+              <span class="ud-transfer__text">
+                <span class="ud-transfer__title">{{ item.label }}</span>
+                <span
+                  v-if="item.description"
+                  class="ud-transfer__description"
+                >{{ item.description }}</span>
+              </span>
+            </slot>
           </button>
           <p
             v-if="!leftItems.length"
@@ -202,16 +217,25 @@ function clear() {
 
       <div class="ud-transfer__panel">
         <div class="ud-transfer__header ud-transfer__header--selected">
-          <span class="ud-transfer__count-label">{{ resolvedTitles[1] }}（{{ rightItems.length }}）</span>
-          <button
-            type="button"
-            class="ud-transfer__clear"
-            :aria-label="resolvedClearText"
-            :disabled="disabled || !selected.length"
-            @click="clear"
+          <slot
+            name="right-header"
+            :title="resolvedTitles[1]"
+            :count="rightItems.length"
+            :items="rightItems"
+            :clear="clear"
+            :clear-text="resolvedClearText"
           >
-            {{ resolvedClearText }}
-          </button>
+            <span class="ud-transfer__count-label">{{ resolvedTitles[1] }}（{{ rightItems.length }}）</span>
+            <button
+              type="button"
+              class="ud-transfer__clear"
+              :aria-label="resolvedClearText"
+              :disabled="disabled || !selected.length"
+              @click="clear"
+            >
+              {{ resolvedClearText }}
+            </button>
+          </slot>
         </div>
         <div class="ud-transfer__list ud-transfer__list--selected">
           <div
@@ -220,22 +244,28 @@ function clear() {
             class="ud-transfer__row"
             :class="{ 'is-disabled': item.disabled || disabled }"
           >
-            <span class="ud-transfer__text">
-              <span class="ud-transfer__title">{{ item.label }}</span>
-              <span
-                v-if="item.description"
-                class="ud-transfer__description"
-              >{{ item.description }}</span>
-            </span>
-            <button
-              type="button"
-              class="ud-transfer__remove"
-              :aria-label="locale.transfer.remove(item.label)"
-              :disabled="disabled || item.disabled"
-              @click="removeKey(item.key)"
+            <slot
+              name="right-item"
+              :item="item"
+              :remove="() => removeKey(item.key)"
             >
-              <ParkIcon :icon="Close" />
-            </button>
+              <span class="ud-transfer__text">
+                <span class="ud-transfer__title">{{ item.label }}</span>
+                <span
+                  v-if="item.description"
+                  class="ud-transfer__description"
+                >{{ item.description }}</span>
+              </span>
+              <button
+                type="button"
+                class="ud-transfer__remove"
+                :aria-label="locale.transfer.remove(item.label)"
+                :disabled="disabled || item.disabled"
+                @click="removeKey(item.key)"
+              >
+                <ParkIcon :icon="Close" />
+              </button>
+            </slot>
           </div>
           <p
             v-if="!rightItems.length"
