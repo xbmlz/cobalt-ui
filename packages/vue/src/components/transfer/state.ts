@@ -26,28 +26,36 @@ export function chosenItems(data: TransferItem[], selected: string[]): TransferI
  */
 export function flattenItems(data: TransferItem[], expanded: Set<string>, query: string): TransferRow[] {
   const text = query.trim().toLowerCase()
-  const walk = (nodes: TransferItem[], depth: number): TransferRow[] => nodes.flatMap((item) => {
-    const children = item.children ?? []
-    if (text) {
-      const selfMatch = item.label.toLowerCase().includes(text)
-      const childRows = children.length
-        ? walk(children, depth + 1)
-        : []
-      if (!selfMatch && !childRows.length)
-        return []
-      return selfMatch
-        ? [
-            { item, depth },
-            ...childRows,
-          ]
-        : childRows
-    }
+  const walkAll = (nodes: TransferItem[], depth: number): TransferRow[] => nodes.flatMap((item) => {
     const rows: TransferRow[] = [
       { item, depth },
     ]
-    if (children.length && expanded.has(item.key))
-      rows.push(...walk(children, depth + 1))
+    if (item.children?.length)
+      rows.push(...walkAll(item.children, depth + 1))
     return rows
+  })
+  const walk = (nodes: TransferItem[], depth: number): TransferRow[] => nodes.flatMap((item) => {
+    const children = item.children ?? []
+    if (!text) {
+      const rows: TransferRow[] = [
+        { item, depth },
+      ]
+      if (children.length && expanded.has(item.key))
+        rows.push(...walk(children, depth + 1))
+      return rows
+    }
+    if (item.label.toLowerCase().includes(text))
+      return walkAll([item], depth)
+    const childRows = children.length
+      ? walk(children, depth + 1)
+      : []
+    // The ancestor stays visible so the matched path can be followed.
+    return childRows.length
+      ? [
+          { item, depth },
+          ...childRows,
+        ]
+      : []
   })
   return walk(data, 0)
 }
