@@ -10,7 +10,7 @@ const value = ref<string | null>('16:30:00')
     <TimePicker
       v-model="value"
       mode="split"
-      show-seconds
+      format="HH:mm:ss"
       :minute-step="5"
       label="独立选择时分秒"
       style="width: 280px"

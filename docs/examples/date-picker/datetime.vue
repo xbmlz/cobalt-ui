@@ -33,9 +33,7 @@ const shortcuts = [
   <div class="ud-doc-field">
     <DatePicker
       v-model="value"
-      range
-      show-time
-      show-seconds
+      type="datetimerange"
       show-footer
       format="DD/MM/YYYY HH:mm:ss"
       value-format="YYYY/MM/DD HH:mm:ss"

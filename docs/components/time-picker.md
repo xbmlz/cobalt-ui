@@ -30,14 +30,14 @@ description: 选择符合要求的格式化时间点。
 
 ## 12 小时制
 
-`use12-hours` 将时间显示为 12 小时制；独立模式会额外显示 AM / PM 列。`show-seconds` 控制输入和选择面板是否精确到秒。
+`use12-hours` 将时间显示为 12 小时制；独立模式会额外显示 AM / PM 列。`format` 包含 `s`（如 `HH:mm:ss`）时精确到秒，`value-format` 控制绑定值的格式。
 
 :::demo time-picker/twelve 12 小时制与此刻
 :::
 
 ## 状态与确认
 
-`disabled-time` 接收格式化后的时间字符串，可禁用连续时间段；`hide-disabled-options` 控制是否隐藏禁用项。`confirmable` 显示取消 / 确定底栏；`show-now` 显示「此刻」入口。
+`disabled-time` 接收 dayjs 对象，可禁用连续时间段；`hide-disabled-options` 控制是否隐藏禁用项。`show-footer` 显示取消 / 确定底栏；`show-now` 显示「此刻」入口。
 
 :::demo time-picker/states 禁用、确认与错误状态
 :::
@@ -46,7 +46,7 @@ description: 选择符合要求的格式化时间点。
 
 已实现：时分合并、独立时分秒、12 小时制、步进、秒、禁用时间、隐藏禁用项、清除、此刻、确认与取消、尺寸和错误状态。
 
-日期 + 时间合并面板请使用 DatePicker 的 `show-time`；尚未实现时间段选择器的联动和移动端特殊布局。
+日期 + 时间合并面板请使用 DatePicker 的 `type="datetime"`；尚未实现时间段选择器的联动和移动端特殊布局。
 
 ## API
 
@@ -61,16 +61,16 @@ description: 选择符合要求的格式化时间点。
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `mode` | 合并或独立选择 | `'combined' \| 'split'` | 根据 `minuteStep` 推断 |
-| `format` | 输入 / 输出格式 | `string` | `HH:mm` |
+| `format` | 展示格式 | `string` | `HH:mm` |
+| `valueFormat` | 绑定值格式 | `string` | 与 `format` 一致 |
 | `minuteStep` | 分钟步进 | `number` | `15` |
 | `hourStep` | 小时步进 | `number` | `1` |
 | `secondStep` | 秒步进 | `number` | `1` |
 | `use12Hours` | 是否使用 12 小时制 | `boolean` | `false` |
-| `showSeconds` | 是否精确到秒 | `boolean` | `false` |
-| `disabledTime` | 禁用时间；参数为格式化后的时间 | `(value: string) => boolean` | - |
+| `disabledTime` | 禁用时间；参数为 dayjs 对象 | `(time: Dayjs) => boolean` | - |
 | `hideDisabledOptions` | 是否隐藏禁用项 | `boolean` | `false` |
 | `showNow` | 是否显示「此刻」 | `boolean` | `false` |
-| `confirmable` | 是否显示取消 / 确定底栏 | `boolean` | `false` |
+| `showFooter` | 是否显示取消 / 确定底栏 | `boolean` | `false` |
 | `clearable` | 是否显示清除按钮 | `boolean` | `true` |
 | `size` | 尺寸 | `'sm' \| 'md' \| 'lg'` | `'md'` |
 | `disabled` | 是否禁用 | `boolean` | `false` |
@@ -86,3 +86,6 @@ description: 选择符合要求的格式化时间点。
 | 名称 | 说明 |
 | --- | --- |
 | `focus` | 让输入框获得焦点 |
+| `blur` | 让输入框失去焦点 |
+| `open` | 展开选择面板 |
+| `close` | 收起选择面板 |

@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import type { Dayjs } from 'dayjs'
 import { DatePicker } from '@universe-ui/vue'
 import { ref } from 'vue'
 
 const value = ref<string | null>('2022/09/16')
 const disabledValue = ref<string | null>('2022/09/16')
 const sizes = ref<Array<'sm' | 'md' | 'lg'>>(['sm', 'md', 'lg'])
-const disabledDate = (date: string) => date < '2022-09-10'
+const disabledDate = (date: Dayjs) => date.isBefore(new Date(2022, 8, 10))
 </script>
 
 <template>

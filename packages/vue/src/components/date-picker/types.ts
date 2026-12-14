@@ -1,4 +1,4 @@
-export type DatePickerType = 'date' | 'month' | 'year'
+export type DatePickerType = 'date' | 'datetime' | 'month' | 'year' | 'daterange' | 'datetimerange'
 
 export type DatePickerValue = string | [string, string] | null
 

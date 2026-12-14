@@ -15,7 +15,6 @@ import { timePartOptions } from '../time-picker/time'
 import {
   calendarCells,
   DATE_FORMAT,
-  dateKey,
   decadeTitle,
   displayRange,
   formatDateValue,
@@ -35,7 +34,6 @@ import {
 const {
   size,
   type = 'date',
-  range = false,
   format,
   valueFormat,
   weekStartsOn = 0,
@@ -43,8 +41,6 @@ const {
   readonly = false,
   clearable = true,
   showFooter = false,
-  showTime = false,
-  showSeconds = false,
   disabledDate,
   shortcuts = [],
   label,
@@ -57,7 +53,6 @@ const {
 } = defineProps<{
   size?: InputSize
   type?: DatePickerType
-  range?: boolean
   format?: string
   valueFormat?: string
   weekStartsOn?: 0 | 1
@@ -65,9 +60,7 @@ const {
   readonly?: boolean
   clearable?: boolean
   showFooter?: boolean
-  showTime?: boolean
-  showSeconds?: boolean
-  disabledDate?: (date: string) => boolean
+  disabledDate?: (date: Dayjs) => boolean
   shortcuts?: DatePickerShortcut[]
   label?: string
   placeholder?: string
@@ -80,6 +73,16 @@ const {
 
 const model = defineModel<DatePickerValue>({ default: null })
 
+const isRange = computed(() => type.endsWith('range'))
+const isDateTime = computed(() => type === 'datetime' || type === 'datetimerange')
+const panelKind = computed<DatePanelView>(() => {
+  if (type === 'month')
+    return 'month'
+  if (type === 'year')
+    return 'year'
+  return 'date'
+})
+
 const locale = useLocale()
 const resolvedSize = useComponentSize('DatePicker', {
   local: () => size,
@@ -88,16 +91,16 @@ const resolvedSize = useComponentSize('DatePicker', {
 const resolvedFormat = computed(() => {
   if (format)
     return format
-  if (showTime && type === 'date')
-    return `${DATE_FORMAT} ${showSeconds ? 'HH:mm:ss' : 'HH:mm'}`
-  return {
-    date: DATE_FORMAT,
-    month: MONTH_FORMAT,
-    year: YEAR_FORMAT,
-  }[type]
+  if (isDateTime.value)
+    return `${DATE_FORMAT} HH:mm`
+  if (panelKind.value === 'month')
+    return MONTH_FORMAT
+  if (panelKind.value === 'year')
+    return YEAR_FORMAT
+  return DATE_FORMAT
 })
 const resolvedValueFormat = computed(() => valueFormat ?? resolvedFormat.value)
-const resolvedPlaceholder = computed(() => placeholder ?? (range
+const resolvedPlaceholder = computed(() => placeholder ?? (isRange.value
   ? `${startPlaceholder ?? locale.value.datePicker.startPlaceholder} – ${endPlaceholder ?? locale.value.datePicker.endPlaceholder}`
   : locale.value.datePicker.placeholder))
 const weekdays = computed(() => weekdayLabels(locale.value.name, weekStartsOn))
@@ -106,11 +109,7 @@ const rootRef = useTemplateRef<HTMLElement>('root')
 const triggerRef = useTemplateRef<HTMLInputElement>('trigger')
 const panelRef = useTemplateRef<HTMLElement>('panel')
 const open = shallowRef(false)
-const view = shallowRef<DatePanelView>(type === 'month'
-  ? 'month'
-  : type === 'year'
-    ? 'year'
-    : 'date')
+const view = shallowRef<DatePanelView>(panelKind.value)
 const viewDate = shallowRef(dayjs())
 const draftStart = shallowRef<Dayjs | null>(null)
 const draftEnd = shallowRef<Dayjs | null>(null)
@@ -140,7 +139,7 @@ function parsedEnd() {
 const displayValue = computed(() => {
   const start = parsedStart()
   const end = parsedEnd()
-  if (range)
+  if (isRange.value)
     return displayRange(start, end, resolvedFormat.value)
   return start
     ? formatDateValue(start, resolvedFormat.value)
@@ -151,18 +150,18 @@ watch(displayValue, (value) => {
   inputText.value = value
 }, { immediate: true })
 
-const footerVisible = computed(() => showFooter || showTime || shortcuts.length > 0)
-const canConfirm = computed(() => !range || (!!draftStart.value && !!draftEnd.value))
+const footerVisible = computed(() => showFooter || isDateTime.value || shortcuts.length > 0)
+const canConfirm = computed(() => !isRange.value || (!!draftStart.value && !!draftEnd.value))
 const panelOffsets = computed(() => {
-  if (showTime)
+  if (isDateTime.value)
     return [0]
-  if (range)
+  if (isRange.value)
     return [0, 1]
   return [0]
 })
 
 function panelView(offset: number): DatePanelView {
-  if (range && view.value === 'year') {
+  if (isRange.value && view.value === 'year') {
     return offset === 0
       ? 'year'
       : 'month'
@@ -173,7 +172,7 @@ function panelView(offset: number): DatePanelView {
 function panelDate(offset: number) {
   if (panelView(offset) !== 'date')
     return viewDate.value
-  return range && !showTime
+  return isRange.value && !isDateTime.value
     ? viewDate.value.add(offset, 'month')
     : viewDate.value
 }
@@ -223,11 +222,7 @@ function syncDraft() {
   draftStart.value = parsedStart()
   draftEnd.value = parsedEnd()
   activeSide.value = 'start'
-  view.value = type === 'month'
-    ? 'month'
-    : type === 'year'
-      ? 'year'
-      : 'date'
+  view.value = panelKind.value
   viewDate.value = draftStart.value ?? dayjs()
 }
 
@@ -249,7 +244,7 @@ function closePanel() {
 }
 
 function formattedValue() {
-  if (range) {
+  if (isRange.value) {
     const [start, end] = sortedRange(draftStart.value, draftEnd.value)
     if (!start || !end)
       return null
@@ -265,7 +260,7 @@ function formattedValue() {
 
 function commit() {
   const value = formattedValue()
-  if (value == null && range)
+  if (value == null && isRange.value)
     return
   model.value = value
   inputText.value = displayValue.value
@@ -342,7 +337,7 @@ function cycleView() {
 }
 
 function withDraftTime(date: Dayjs, source: Dayjs | null | undefined) {
-  if (!showTime)
+  if (!isDateTime.value)
     return date
   return date
     .hour(source?.hour() ?? 0)
@@ -351,9 +346,9 @@ function withDraftTime(date: Dayjs, source: Dayjs | null | undefined) {
 }
 
 function selectDay(cell: { date: Dayjs, key: string }) {
-  if (disabledDate?.(dateKey(cell.date)) || disabled)
+  if (disabledDate?.(cell.date) || disabled)
     return
-  if (!range) {
+  if (!isRange.value) {
     draftStart.value = withDraftTime(cell.date, draftStart.value)
     activeSide.value = 'start'
     if (!footerVisible.value)
@@ -401,7 +396,7 @@ function selectYear(cell: { date: Dayjs }) {
 }
 
 function isDisabled(cell: { date: Dayjs }) {
-  return disabledDate?.(dateKey(cell.date)) ?? false
+  return disabledDate?.(cell.date) ?? false
 }
 
 function isStart(cell: { date: Dayjs }) {
@@ -412,7 +407,7 @@ function isEnd(cell: { date: Dayjs }) {
   return sameDay(cell.date, draftEnd.value)
 }
 
-function isRange(cell: { date: Dayjs }) {
+function isInRange(cell: { date: Dayjs }) {
   return !!draftStart.value && !!draftEnd.value && inRange(cell.date, draftStart.value, draftEnd.value)
 }
 
@@ -443,7 +438,7 @@ function isRangeRowEnd(cell: { date: Dayjs, inMonth: boolean }) {
 }
 
 function isPreview(cell: { date: Dayjs }) {
-  if (!range || !draftStart.value || draftEnd.value || !hoverDate.value)
+  if (!isRange.value || !draftStart.value || draftEnd.value || !hoverDate.value)
     return false
   const [, end] = sortedRange(draftStart.value, hoverDate.value)
   return !!end && inRange(cell.date, draftStart.value, end)
@@ -462,7 +457,7 @@ function cellClass(cell: { date: Dayjs, inMonth: boolean, isToday: boolean }) {
     'is-outside': !cell.inMonth,
     'is-today': cell.isToday,
     'is-selected': isStart(cell) || isEnd(cell),
-    'is-range': cell.inMonth && isRange(cell),
+    'is-range': cell.inMonth && isInRange(cell),
     'is-preview': cell.inMonth && isPreview(cell),
     'is-range-row-start': isRangeRowStart(cell),
     'is-range-row-end': isRangeRowEnd(cell),
@@ -487,8 +482,8 @@ function yearClass(cell: { date: Dayjs }) {
 function today() {
   const now = dayjs()
   viewDate.value = now
-  if (!range && type === 'date') {
-    draftStart.value = showTime
+  if (!isRange.value && type === 'date') {
+    draftStart.value = isDateTime.value
       ? now.second(0)
       : now.startOf('day')
     if (!footerVisible.value)
@@ -524,7 +519,7 @@ function onInput(event: Event) {
 }
 
 function parseInput() {
-  if (range)
+  if (isRange.value)
     return
   const parsed = parseDateInput(inputText.value, resolvedFormat.value)
   if (!parsed) {
@@ -588,7 +583,16 @@ function focus() {
   triggerRef.value?.focus()
 }
 
-defineExpose({ focus })
+function blur() {
+  triggerRef.value?.blur()
+}
+
+defineExpose({
+  focus,
+  blur,
+  open: openPanel,
+  close: closePanel,
+})
 </script>
 
 <template>
@@ -599,8 +603,8 @@ defineExpose({ focus })
       `ud-date-picker--${resolvedSize}`,
       {
         'ud-date-picker--open': open,
-        'ud-date-picker--range': range,
-        'ud-date-picker--datetime': showTime,
+        'ud-date-picker--range': isRange,
+        'ud-date-picker--datetime': isDateTime,
         'ud-date-picker--disabled': disabled,
         'ud-date-picker--readonly': readonly,
         'ud-date-picker--error': error,
@@ -627,7 +631,7 @@ defineExpose({ focus })
         :value="inputText"
         :placeholder="resolvedPlaceholder"
         :disabled="disabled"
-        :readonly="readonly || range"
+        :readonly="readonly || isRange"
         :aria-label="label"
         :aria-expanded="open"
         @input="onInput"
@@ -660,7 +664,7 @@ defineExpose({ focus })
         class="ud-date-picker__panel"
         :class="{
           'ud-date-picker__panel--dual': panelOffsets.length > 1,
-          'ud-date-picker__panel--datetime': showTime,
+          'ud-date-picker__panel--datetime': isDateTime,
         }"
         :style="panelStyle"
         role="dialog"
@@ -789,7 +793,7 @@ defineExpose({ focus })
             </div>
           </div>
           <div
-            v-if="showTime"
+            v-if="isDateTime"
             class="ud-date-picker__time"
           >
             <div class="ud-date-picker__time-column">
@@ -837,7 +841,7 @@ defineExpose({ focus })
               </ScrollBar>
             </div>
             <div
-              v-if="showSeconds || resolvedFormat.includes('s')"
+              v-if="resolvedFormat.includes('s')"
               class="ud-date-picker__time-column"
             >
               <span class="ud-date-picker__time-label">{{ locale.timePicker.secondShort }}</span>

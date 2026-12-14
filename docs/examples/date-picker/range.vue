@@ -30,7 +30,7 @@ const shortcuts = [
   <div class="ud-doc-field">
     <DatePicker
       v-model="value"
-      range
+      type="daterange"
       show-footer
       format="DD/MM/YYYY"
       value-format="YYYY/MM/DD"

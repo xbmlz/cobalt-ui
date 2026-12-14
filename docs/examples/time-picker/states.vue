@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import type { Dayjs } from 'dayjs'
 import { TimePicker } from '@universe-ui/vue'
 import { ref } from 'vue'
 
 const value = ref<string | null>('16:30')
 const disabledValue = ref<string | null>('16:30')
-const disabledTime = (time: string) => time < '09:00'
+const disabledTime = (time: Dayjs) => time.hour() < 9
 </script>
 
 <template>
@@ -18,7 +19,7 @@ const disabledTime = (time: string) => time < '09:00'
     <TimePicker
       v-model="value"
       label="确认模式"
-      confirmable
+      show-footer
       show-now
       style="width: 240px"
     />

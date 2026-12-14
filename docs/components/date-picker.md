@@ -19,9 +19,10 @@ description: 输入或选择日期、月份、年份和日期范围的控件。
 默认输入和输出格式为 `YYYY/MM/DD`，同时接受 `YYYY-M-D` 这类短格式输入，并自动补齐为 `YYYY/MM/DD`。月份、年份通过 `type` 和 `format` 控制。
 
 - `type="date"`：选择具体日期。
+- `type="datetime"`：选择日期与时间，展示 `YYYY/MM/DD HH:mm`；`format` 包含 `s` 时精确到秒。
 - `type="month"`：选择月份，展示 `YYYY/MM`。
 - `type="year"`：选择年份，展示 `YYYY`。
-- `range`：选择开始和结束日期；双面板允许正反选择，组件会按日期早晚自动排序。
+- `type="daterange"` / `type="datetimerange"`：选择开始和结束日期（时间）；双面板允许正反选择，组件会按日期早晚自动排序。
 
 :::demo date-picker/types 月份与年份
 :::
@@ -35,21 +36,21 @@ description: 输入或选择日期、月份、年份和日期范围的控件。
 
 ## 日期范围
 
-范围模式使用双面板，始终显示相邻月份。选择开始日期后，悬停日期显示浅蓝色区间预览；选择结束日期后更新区间。开启 `show-footer` 时，底部提供「取消 / 确定」，点击面板外取消本次草稿。
+`type="daterange"` 使用双面板，始终显示相邻月份。选择开始日期后，悬停日期显示浅蓝色区间预览；选择结束日期后更新区间。开启 `show-footer` 时，底部提供「取消 / 确定」，点击面板外取消本次草稿。
 
 :::demo date-picker/range 日期范围
 :::
 
 ## 日期与时间
 
-`show-time` 在日历右侧加入时、分、秒列，日期与时间共用同一个确认底栏。时间列会跟随当前编辑的开始或结束日期；范围模式在此模式下使用单日历，便于同时查看时间列。
+`type="datetime"` / `type="datetimerange"` 在日历右侧加入时、分列，日期与时间共用同一个确认底栏；`format` 包含 `s` 时同时显示秒列。时间列会跟随当前编辑的开始或结束日期；`type="datetimerange"` 在此模式下使用单日历，便于同时查看时间列。
 
 :::demo date-picker/datetime 日期与时间
 :::
 
 ## 状态与尺寸
 
-`disabled-date` 用于禁用指定日期；`sm`、`md`、`lg` 与 Input / Select 对齐。
+`disabled-date` 接收 dayjs 对象，用于禁用指定日期；`sm`、`md`、`lg` 与 Input / Select 对齐。
 
 :::demo date-picker/states 禁用、错误与尺寸
 :::
@@ -79,16 +80,13 @@ description: 输入或选择日期、月份、年份和日期范围的控件。
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `type` | 选择类型 | `'date' \| 'month' \| 'year'` | `'date'` |
-| `range` | 是否选择日期范围 | `boolean` | `false` |
-| `format` | 展示格式 | `string` | `YYYY/MM/DD` |
+| `type` | 选择类型 | `'date' \| 'datetime' \| 'month' \| 'year' \| 'daterange' \| 'datetimerange'` | `'date'` |
+| `format` | 展示格式 | `string` | 按 `type` 推断：日期 `YYYY/MM/DD`，`datetime` / `datetimerange` 附带 `HH:mm`，月份 `YYYY/MM`，年份 `YYYY` |
 | `valueFormat` | 绑定值格式 | `string` | 与 `format` 一致 |
 | `weekStartsOn` | 一周起始日，0 为周日、1 为周一 | `0 \| 1` | `0` |
-| `disabledDate` | 禁用日期；参数为 `YYYY-MM-DD` | `(date: string) => boolean` | - |
+| `disabledDate` | 禁用日期；参数为 dayjs 对象 | `(date: Dayjs) => boolean` | - |
 | `shortcuts` | 底栏快捷选项 | `DatePickerShortcut[]` | `[]` |
 | `showFooter` | 是否显示取消 / 确定底栏 | `boolean` | `false` |
-| `showTime` | 是否显示时、分、秒列 | `boolean` | `false` |
-| `showSeconds` | 时间列是否显示秒 | `boolean` | `false` |
 | `clearable` | 是否显示清除按钮 | `boolean` | `true` |
 | `size` | 尺寸 | `'sm' \| 'md' \| 'lg'` | `'md'` |
 | `disabled` | 是否禁用 | `boolean` | `false` |
@@ -115,3 +113,6 @@ interface DatePickerShortcut {
 | 名称 | 说明 |
 | --- | --- |
 | `focus` | 让输入框获得焦点 |
+| `blur` | 让输入框失去焦点 |
+| `open` | 展开选择面板 |
+| `close` | 收起选择面板 |

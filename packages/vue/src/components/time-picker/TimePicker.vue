@@ -1,29 +1,31 @@
 <script setup lang="ts">
+import type { Dayjs } from 'dayjs'
 import type { InputSize } from '../input/types'
 import type { TimeParts } from './time'
 import { Check, CloseOne, Down, Time as TimeIcon, Up } from '@icon-park/vue-next'
 import { useEventListener } from '@vueuse/core'
+import dayjs from 'dayjs'
 import { computed, nextTick, onMounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { useComponentSize, useLocale } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
 import { nextLayerZ } from '../dialog/scroll-lock'
-import { formatTimeParts, minutesToParts, parseTimeInput, TIME_FORMAT, TIME_SECONDS_FORMAT, timePartOptions, timePartsKey } from './time'
+import { formatTimeParts, minutesToParts, parseTimeInput, TIME_FORMAT, timePartOptions, timePartsKey } from './time'
 
 const {
   size,
   mode,
   format,
+  valueFormat,
   minuteStep = 15,
   hourStep = 1,
   secondStep = 1,
   use12Hours = false,
-  showSeconds = false,
   disabled = false,
   readonly = false,
   clearable = true,
   hideDisabledOptions = false,
   showNow = false,
-  confirmable = false,
+  showFooter = false,
   disabledTime,
   label,
   placeholder,
@@ -34,18 +36,18 @@ const {
   size?: InputSize
   mode?: 'combined' | 'split'
   format?: string
+  valueFormat?: string
   minuteStep?: number
   hourStep?: number
   secondStep?: number
   use12Hours?: boolean
-  showSeconds?: boolean
   disabled?: boolean
   readonly?: boolean
   clearable?: boolean
   hideDisabledOptions?: boolean
   showNow?: boolean
-  confirmable?: boolean
-  disabledTime?: (value: string) => boolean
+  showFooter?: boolean
+  disabledTime?: (time: Dayjs) => boolean
   label?: string
   placeholder?: string
   message?: string
@@ -60,7 +62,9 @@ const resolvedSize = useComponentSize('TimePicker', {
   local: () => size,
   fallback: 'md',
 })
-const resolvedFormat = computed(() => format ?? (showSeconds ? TIME_SECONDS_FORMAT : TIME_FORMAT))
+const resolvedFormat = computed(() => format ?? TIME_FORMAT)
+const resolvedValueFormat = computed(() => valueFormat ?? resolvedFormat.value)
+const hasSeconds = computed(() => resolvedFormat.value.includes('s'))
 const resolvedMode = computed(() => mode ?? (minuteStep < 15
   ? 'split'
   : 'combined'))
@@ -93,7 +97,7 @@ watch(model, () => {
 }, { immediate: true })
 
 function disabledFor(parts: TimeParts) {
-  return disabledTime?.(formatTimeParts(parts, resolvedFormat.value, use12Hours)) ?? false
+  return disabledTime?.(dayjs().hour(parts.hours).minute(parts.minutes).second(parts.seconds)) ?? false
 }
 
 function place() {
@@ -158,7 +162,7 @@ function closePanel() {
 function commit() {
   const next = draft.value
   model.value = next
-    ? formatTimeParts(next, resolvedFormat.value, use12Hours)
+    ? formatTimeParts(next, resolvedValueFormat.value, use12Hours)
     : null
   inputText.value = model.value ?? ''
   closePanel()
@@ -286,7 +290,7 @@ function chooseCombined(option: { parts: TimeParts, disabled: boolean }) {
   if (option.disabled)
     return
   draft.value = { ...option.parts }
-  if (!confirmable)
+  if (!showFooter)
     commit()
 }
 
@@ -294,7 +298,7 @@ function setPart(part: 'hours' | 'minutes' | 'seconds', value: number) {
   if (!draft.value)
     draft.value = { hours: 0, minutes: 0, seconds: 0 }
   draft.value = { ...draft.value, [part]: value }
-  if (!confirmable && part === 'minutes' && !showSeconds)
+  if (!showFooter && part === 'minutes' && !hasSeconds.value)
     commit()
 }
 
@@ -305,7 +309,7 @@ function showCurrent() {
     minutes: now.getMinutes(),
     seconds: now.getSeconds(),
   }
-  if (!confirmable)
+  if (!showFooter)
     commit()
 }
 
@@ -321,7 +325,7 @@ function parseInput() {
     inputText.value = displayValue.value
     return
   }
-  model.value = formatTimeParts(parsed, resolvedFormat.value, use12Hours)
+  model.value = formatTimeParts(parsed, resolvedValueFormat.value, use12Hours)
   inputText.value = model.value ?? ''
 }
 
@@ -346,7 +350,16 @@ function focus() {
   triggerRef.value?.focus()
 }
 
-defineExpose({ focus })
+function blur() {
+  triggerRef.value?.blur()
+}
+
+defineExpose({
+  focus,
+  blur,
+  open: openPanel,
+  close: closePanel,
+})
 </script>
 
 <template>
@@ -518,7 +531,7 @@ defineExpose({ focus })
           </div>
         </div>
         <div
-          v-if="showNow || confirmable"
+          v-if="showNow || showFooter"
           class="ud-time-picker__footer"
         >
           <button
@@ -531,7 +544,7 @@ defineExpose({ focus })
           </button>
           <span class="ud-time-picker__footer-gap" />
           <button
-            v-if="confirmable"
+            v-if="showFooter"
             type="button"
             class="ud-time-picker__action"
             @click="cancel"
@@ -539,7 +552,7 @@ defineExpose({ focus })
             {{ locale.common.cancel }}
           </button>
           <button
-            v-if="confirmable"
+            v-if="showFooter"
             type="button"
             class="ud-time-picker__action ud-time-picker__action--primary"
             @click="commit"
