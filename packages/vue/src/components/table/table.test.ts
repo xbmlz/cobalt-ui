@@ -120,6 +120,37 @@ describe('table', () => {
     ])
   })
 
+  it('expands tree rows and indents children', async () => {
+    const wrapper = mount(Table, {
+      props: {
+        columns: [
+          { key: 'name', label: 'Name' },
+          { key: 'role', label: 'Role' },
+        ],
+        data: [
+          {
+            id: 'rd',
+            name: '研发部',
+            children: [
+              { id: 'fe', name: '前端组' },
+            ],
+          },
+          { id: 'mkt', name: '市场部' },
+        ],
+        tree: true,
+      },
+    })
+    expect(wrapper.findAll('.ud-table__row')).toHaveLength(2)
+    const toggle = wrapper.find('.ud-table__tree-toggle')
+    expect(toggle.exists()).toBe(true)
+    await toggle.trigger('click')
+    expect(wrapper.findAll('.ud-table__row')).toHaveLength(3)
+    const rows = wrapper.findAll('.ud-table__row')
+    expect(rows[0]!.classes()).toContain('is-expanded')
+    const childTree = rows[1]!.find('.ud-table__tree')
+    expect(childTree.attributes('style')).toContain('padding-left: 16px')
+  })
+
   it('stacks fixed columns against their table edge', () => {
     const wrapper = mount(Table, {
       props: {

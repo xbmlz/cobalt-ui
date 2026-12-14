@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ColumnDef, SortingState, Updater } from '@tanstack/vue-table'
 import type { TableColumn, TableRow, TableSize } from './types'
-import { Down, Up } from '@icon-park/vue-next'
+import { Down, Right, Up } from '@icon-park/vue-next'
 import { coreFeatures, createSortedRowModel, rowSortingFeature, sortFn_alphanumeric, sortFn_datetime, sortFn_text, useTable } from '@tanstack/vue-table'
 import { computed, shallowRef } from 'vue'
 import CheckBox from '../../internal/check-box.vue'
@@ -22,6 +22,7 @@ const {
   striped = false,
   selectable = false,
   rowKey = 'id',
+  tree = false,
   height,
   emptyText = 'No data',
 } = defineProps<{
@@ -34,6 +35,8 @@ const {
   selectable?: boolean
   /** Field that identifies a row for selection. */
   rowKey?: string
+  /** Rows carry `children`; the first column grows an expand toggle and indentation. */
+  tree?: boolean
   /** Caps the table height; the body scrolls inside and the header stays pinned. */
   height?: number | string
   emptyText?: string
@@ -48,6 +51,55 @@ const sorting = shallowRef<SortingState>([])
 const selected = defineModel<string[]>('selected', {
   default: () => [],
 })
+const expandedKeys = shallowRef<Set<string>>(new Set())
+
+interface FlatRow {
+  row: TableRow
+  depth: number
+}
+
+function childrenOf(row: TableRow): TableRow[] {
+  return Array.isArray(row.children)
+    ? row.children as TableRow[]
+    : []
+}
+
+function flattenRows(nodes: TableRow[], expanded: Set<string>, depth = 0): FlatRow[] {
+  return nodes.flatMap((row) => {
+    const children = childrenOf(row)
+    const rows: FlatRow[] = [
+      { row, depth },
+    ]
+    if (children.length && expanded.has(keyOf(row)))
+      rows.push(...flattenRows(children, expanded, depth + 1))
+    return rows
+  })
+}
+
+const flatRows = computed(() => (tree
+  ? flattenRows(data, expandedKeys.value)
+  : data.map(row => ({
+      row,
+      depth: 0,
+    }))))
+const depthOf = computed(() => new Map(flatRows.value.map(item => [
+  keyOf(item.row),
+  item.depth,
+])))
+const firstColumnKey = computed(() => flattenColumns(columns)[0]?.key)
+
+function isExpanded(key: string) {
+  return expandedKeys.value.has(key)
+}
+
+function toggleExpand(key: string) {
+  const next = new Set(expandedKeys.value)
+  if (next.has(key))
+    next.delete(key)
+  else
+    next.add(key)
+  expandedKeys.value = next
+}
 
 const selectionWidth = computed(() => (selectable ? 40 : 0))
 
@@ -77,7 +129,7 @@ function toColumnDef(column: TableColumn): ColumnDef<any, TableRow> {
     id: column.key,
     accessorFn: (row: TableRow) => row[column.key],
     header: column.label,
-    enableSorting: column.sortable ?? false,
+    enableSorting: (column.sortable ?? false) && !tree,
     // table.md: the first click sorts ascending.
     sortDescFirst: false,
     meta: column,
@@ -110,7 +162,7 @@ const table = useTable({
       text: sortFn_text,
     },
   },
-  data: computed(() => data),
+  data: computed(() => flatRows.value.map(item => item.row)),
   columns: columnDefs,
   state: computed(() => ({ sorting: sorting.value })),
   onSortingChange,
@@ -308,6 +360,7 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
           v-for="row in table.getRowModel().rows"
           :key="row.id"
           class="ud-table__row"
+          :class="{ 'is-expanded': tree && isExpanded(keyOf(row.original)) }"
         >
           <td
             v-if="selectable"
@@ -329,6 +382,25 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
             }"
             :style="cellStyle(cell)"
           >
+            <!-- table.md: the tree toggle lives in the first column and indents by depth. -->
+            <span
+              v-if="tree && metaOf(cell)?.key === firstColumnKey"
+              class="ud-table__tree"
+              :style="{ paddingLeft: `${(depthOf.get(keyOf(row.original)) ?? 0) * 16}px` }"
+            >
+              <button
+                v-if="childrenOf(row.original).length"
+                type="button"
+                class="ud-table__tree-toggle"
+                @click.stop="toggleExpand(keyOf(row.original))"
+              >
+                <ParkIcon :icon="isExpanded(keyOf(row.original)) ? Down : Right" />
+              </button>
+              <span
+                v-else
+                class="ud-table__tree-spacer"
+              />
+            </span>
             <slot
               name="cell"
               :row="row.original"

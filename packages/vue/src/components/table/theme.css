@@ -129,6 +129,42 @@
   text-align: center;
 }
 
+/* table.md: the tree toggle lives in the first column; an expanded row is highlighted. */
+.ud-table__tree {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.ud-table__tree-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  border: 0;
+  border-radius: var(--ud-radius-xs);
+  background: transparent;
+  color: var(--ud-color-text-secondary);
+  cursor: pointer;
+}
+
+.ud-table__tree-toggle:hover {
+  background: var(--ud-color-bg-1);
+  color: var(--ud-color-text);
+}
+
+.ud-table__tree-spacer {
+  display: inline-block;
+  width: 16px;
+  margin-right: 4px;
+}
+
+.ud-table__row.is-expanded {
+  background: var(--ud-color-bg-1);
+}
+
 /* table.md: the selection column is fixed at 40px. */
 .ud-table__selection {
   box-sizing: border-box;
