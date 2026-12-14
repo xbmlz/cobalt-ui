@@ -67,7 +67,6 @@ Table needs TanStack Table. That dependency still needs a yes before install.
 - **Cascader** — lazy-loaded levels are not built; no search field is required by the doc. Base single-select already expands a parent and keeps the panel open, and parent-not-selectable is now expressed with `selectable: false` (`cascader.md` state rules). Any-level multi-select is built.
 - **TreeSelect** — the chosen tags scroll inside a 188px field, as the doc allows, but the "fixed height keeps only the overflow count" variant is not offered.
 - **TreeSelect** — rows are a flat list with indentation; there is no custom node slot for icons or avatars.
-- **TreeSelect** — `tree-select.md:62` 的「父级不可选、点击展开、Hover 展开」模式没有实现；需要先在数据或 prop 上给定表达方式。
 - **Timeline** — 规范的「次要节点」状态没有实现；`TimelineStatus` 目前只覆盖 finish / process / wait / loading / success / warning / error / failed。
 - **Transfer** — the left panel lists every option with a checkbox (checked = chosen) and the right panel mirrors the chosen keys, so a check shows on the right at once and the right close button sends it back; the floating move button was removed because the composition figure draws only a divider. That no-move reading is inferred from the figure + interaction text and should be confirmed against a figure that shows a selection.
 - **Transfer** — only the flat list option area is built: the optional tree structure, custom group layout, drag-reorder of chosen rows, and the breadcrumb/custom header slot are not implemented.

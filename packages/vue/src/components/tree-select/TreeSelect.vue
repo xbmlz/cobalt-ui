@@ -143,6 +143,11 @@ function hasChildren(option: TreeOption) {
   return Boolean(option.children?.length)
 }
 
+/** Defaults to true; a parent marked false only expands (tree-select.md state rules). */
+function isSelectable(option: TreeOption) {
+  return option.selectable !== false
+}
+
 function isExpanded(option: TreeOption) {
   return expandedValues.value.has(option.value)
 }
@@ -239,7 +244,7 @@ function toggleExpand(option: TreeOption) {
 
 function toggleCheck(option: TreeOption, event: MouseEvent) {
   event.stopPropagation()
-  if (option.disabled || resolvedDisabled.value || resolvedReadonly.value)
+  if (option.disabled || resolvedDisabled.value || resolvedReadonly.value || !isSelectable(option))
     return
   if (checkable) {
     const checked = checkState(option) !== 'checked'
@@ -262,13 +267,20 @@ function onRow(row: TreeRow) {
   if (multiple) {
     if (hasChildren(option))
       toggleExpand(option)
-    if (!checkable) {
+    if (!checkable && isSelectable(option)) {
       const next = selectedValues.value.includes(option.value)
         ? selectedValues.value.filter(value => value !== option.value)
         : [...selectedValues.value, option.value]
       model.value = next
       emit('change', next)
     }
+    return
+  }
+  // tree-select.md: a non-selectable parent only expands; it is never the result.
+  if (hasChildren(option) && !isSelectable(option)) {
+    const next = new Set(expanded.value)
+    next.add(option.value)
+    expanded.value = next
     return
   }
   model.value = option.value
@@ -450,7 +462,7 @@ watch(() => options, () => {
               />
             </span>
             <span
-              v-if="multiple"
+              v-if="multiple && isSelectable(row.option)"
               class="ud-tree-select__check"
               @click="toggleCheck(row.option, $event)"
             >
