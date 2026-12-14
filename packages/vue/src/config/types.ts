@@ -15,6 +15,7 @@ export type ComponentName
     | 'ButtonGroup'
     | 'Cascader'
     | 'ColorPicker'
+    | 'DatePicker'
     | 'Dialog'
     | 'Drawer'
     | 'Empty'
@@ -34,6 +35,7 @@ export type ComponentName
     | 'Switch'
     | 'Tabs'
     | 'Tag'
+    | 'TimePicker'
     | 'TreeSelect'
     | 'Upload'
 
@@ -193,5 +195,30 @@ export interface LocaleMessages {
   }
   avatar: {
     more: (count: number) => string
+  }
+  datePicker: {
+    placeholder: string
+    startPlaceholder: string
+    endPlaceholder: string
+    today: string
+    done: string
+    month: string
+    year: string
+    previousMonth: string
+    nextMonth: string
+    previousYear: string
+    nextYear: string
+  }
+  timePicker: {
+    placeholder: string
+    now: string
+    hour: string
+    minute: string
+    second: string
+    hourShort: string
+    minuteShort: string
+    secondShort: string
+    am: string
+    pm: string
   }
 }

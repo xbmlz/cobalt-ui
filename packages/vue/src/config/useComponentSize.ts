@@ -1,12 +1,12 @@
-import type { ComputedRef, MaybeRef } from 'vue'
+import type { ComputedRef, MaybeRefOrGetter } from 'vue'
 import type { ComponentName, ComponentSize, Density, DensityInput, SizeInput } from './types'
-import { computed, inject, unref } from 'vue'
+import { computed, inject, toValue } from 'vue'
 import { APP_CONFIG } from './context'
 import { resolveComponentDensity, resolveComponentSize } from './size'
 
 export interface UseComponentSizeOptions {
-  local?: MaybeRef<SizeInput | undefined>
-  context?: MaybeRef<SizeInput | undefined>
+  local?: MaybeRefOrGetter<SizeInput | undefined>
+  context?: MaybeRefOrGetter<SizeInput | undefined>
   fallback?: ComponentSize
   supported?: readonly ComponentSize[]
   allowGlobal?: boolean
@@ -20,8 +20,8 @@ export function useComponentSize(
 
   return computed(() => resolveComponentSize({
     component,
-    local: unref(options.local),
-    context: unref(options.context),
+    local: toValue(options.local),
+    context: toValue(options.context),
     config: config?.value,
     fallback: options.fallback,
     supported: options.supported,
@@ -30,8 +30,8 @@ export function useComponentSize(
 }
 
 export interface UseComponentDensityOptions {
-  local?: MaybeRef<DensityInput | undefined>
-  context?: MaybeRef<DensityInput | undefined>
+  local?: MaybeRefOrGetter<DensityInput | undefined>
+  context?: MaybeRefOrGetter<DensityInput | undefined>
   fallback?: Density
   allowGlobal?: boolean
 }
@@ -44,8 +44,8 @@ export function useComponentDensity(
 
   return computed(() => resolveComponentDensity({
     component,
-    local: unref(options.local),
-    context: unref(options.context),
+    local: toValue(options.local),
+    context: toValue(options.context),
     config: config?.value,
     fallback: options.fallback,
     allowGlobal: options.allowGlobal,

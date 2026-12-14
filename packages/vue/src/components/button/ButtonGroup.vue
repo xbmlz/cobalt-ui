@@ -13,7 +13,7 @@ const resolvedSize = useComponentSize('ButtonGroup', {
   fallback: 'md',
 })
 
-provide(BUTTON_GROUP_SIZE, computed(() => size))
+provide(BUTTON_GROUP_SIZE, computed(() => resolvedSize.value))
 </script>
 
 <template>

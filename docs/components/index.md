@@ -20,6 +20,8 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [Button 按钮](/components/button) | 基础按钮、按钮组、分裂按钮、图标和尺寸 |
 | [Input 输入框](/components/input) | 文本、数字、多行、验证码输入与输入组 |
 | [Form 表单](/components/form) | 规则校验、字段布局、校验时机与错误展示 |
+| [DatePicker 日期选择器](/components/date-picker) | 单日期、月份、年份与日期范围 |
+| [TimePicker 时间选择器](/components/time-picker) | 时分合并、独立时分秒、12 小时制 |
 | [Select 选择器](/components/select) | 单选、多选、搜索与状态 |
 | [Cascader 级联选择](/components/cascader) | 基础 / 任意级、单选 / 多选与全路径回显 |
 | [TreeSelect 树选择](/components/tree-select) | 基础 / 勾选型、单选 / 多选、搜索与已选层级回显 |

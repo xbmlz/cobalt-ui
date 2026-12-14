@@ -32,6 +32,7 @@ export const SIZE_SUPPORT = {
   ButtonGroup: SIZE_ORDER,
   Cascader: CONTROL_SIZES,
   ColorPicker: CONTROL_SIZES,
+  DatePicker: CONTROL_SIZES,
   Dialog: ['sm', 'md', 'lg', 'xl'] as const,
   Drawer: CONTROL_SIZES,
   Empty: CONTROL_SIZES,
@@ -51,6 +52,7 @@ export const SIZE_SUPPORT = {
   Switch: ['sm', 'md'] as const,
   Tabs: CONTROL_SIZES,
   Tag: ['xs', 'sm', 'md', 'lg'] as const,
+  TimePicker: CONTROL_SIZES,
   TreeSelect: CONTROL_SIZES,
   Upload: CONTROL_SIZES,
 } satisfies Record<ComponentName, readonly ComponentSize[]>

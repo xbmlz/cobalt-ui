@@ -44,6 +44,9 @@ const {
   floatOffset?: number | string
 }>()
 
+const emit = defineEmits<{
+  click: [event: MouseEvent]
+}>()
 const groupSize = inject(BUTTON_GROUP_SIZE, undefined)
 const slots = useSlots()
 const buttonRef = useTemplateRef<HTMLButtonElement>('button')
@@ -81,10 +84,12 @@ const style = computed(() => (float
   : undefined))
 
 function onClick(event: MouseEvent) {
-  if (!loading)
+  if (loading) {
+    event.preventDefault()
+    event.stopPropagation()
     return
-  event.preventDefault()
-  event.stopPropagation()
+  }
+  emit('click', event)
 }
 
 function focus() {

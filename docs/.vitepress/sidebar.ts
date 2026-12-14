@@ -30,6 +30,8 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: 'Button 按钮', link: '/components/button' },
         { text: 'Input 输入框', link: '/components/input' },
         { text: 'Form 表单', link: '/components/form' },
+        { text: 'DatePicker 日期选择器', link: '/components/date-picker' },
+        { text: 'TimePicker 时间选择器', link: '/components/time-picker' },
         { text: 'Select 选择器', link: '/components/select' },
         { text: 'Cascader 级联选择', link: '/components/cascader' },
         { text: 'TreeSelect 树选择', link: '/components/tree-select' },
