@@ -113,6 +113,12 @@ Rate 用于展示评分，或为用户提供评分功能。已打分与未打分
 | `message` | 辅助或错误文案 | `string` | - |
 | `label` | 评分组的 `aria-label` | `string` | 跟随 `locale.rate.label`（zh-CN：评分） |
 
+### Rate Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `change` | 用户点击或按键评分后触发；清除时值为 `0` | `(value: number)` |
+
 ### 键盘操作
 
 | 按键 | 说明 |

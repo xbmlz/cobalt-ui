@@ -115,6 +115,12 @@ description: 双栏穿梭选择，支持搜索、全选、清空和已选项移�
 | `searchPlaceholder` | 搜索框占位文案 | `string` | `'Search'` |
 | `clearText` | 右侧清空按钮文案 | `string` | `'Clear'` |
 
+### Transfer Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `change` | 用户移动、移除或清空键值后触发 | `(value: string[])` |
+
 ### TransferItem
 
 | 字段 | 说明 | 类型 |

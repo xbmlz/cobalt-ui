@@ -81,6 +81,14 @@ description: 选择符合要求的格式化时间点。
 | `placeholder` | 占位文本 | `string` | `'Select time'` |
 | `message` | 辅助或错误文案 | `string` | - |
 
+### TimePicker Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `change` | 用户确认选择后触发（程序写入 `v-model` 不触发） | `(value: string \| null)` |
+| `clear` | 点击清除按钮后触发 | - |
+| `visibleChange` | 面板展开或收起时触发 | `(open: boolean)` |
+
 ### TimePicker Exposes
 
 | 名称 | 说明 |

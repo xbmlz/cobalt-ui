@@ -35,6 +35,13 @@ const {
   message?: string
 }>()
 
+const emit = defineEmits<{
+  /** The value was committed by the browser: focus left or Enter was pressed. */
+  change: [value: string]
+  /** The value was emptied through the clear button. */
+  clear: []
+}>()
+
 const model = defineModel<string>({ default: '' })
 
 const group = inject(INPUT_GROUP, undefined)
@@ -95,6 +102,12 @@ function focus() {
 function clear() {
   model.value = ''
   fieldRef.value?.focus()
+  emit('change', '')
+  emit('clear')
+}
+
+function onChange() {
+  emit('change', model.value)
 }
 
 defineExpose({ focus, clear })
@@ -152,6 +165,7 @@ defineExpose({ focus, clear })
           :required="required"
           :aria-invalid="resolvedError || undefined"
           :aria-describedby="message ? `${inputId}-message` : undefined"
+          @change="onChange"
         >
         <span
           v-if="(clearable && !resolvedDisabled && !resolvedReadonly && model) || $slots.suffix"

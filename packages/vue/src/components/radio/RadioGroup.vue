@@ -16,6 +16,11 @@ const {
   size?: RadioSize
 }>()
 
+const emit = defineEmits<{
+  /** A user picked one of the radios in the group. */
+  change: [value: string | number]
+}>()
+
 const model = defineModel<string | number | null>({ default: null })
 const componentSize = useComponentSize('RadioGroup', {
   local: () => size,
@@ -31,6 +36,7 @@ provide(RADIO_GROUP, {
   disabled: computed(() => disabled),
   button,
   size: resolvedSize,
+  notifyChange: value => emit('change', value),
 })
 </script>
 

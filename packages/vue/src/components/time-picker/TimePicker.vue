@@ -55,6 +55,15 @@ const {
   required?: boolean
 }>()
 
+const emit = defineEmits<{
+  /** A user interaction committed a new value (not a programmatic model write). */
+  change: [value: string | null]
+  /** The field was emptied through the clear button. */
+  clear: []
+  /** The panel opened or closed. */
+  visibleChange: [open: boolean]
+}>()
+
 const model = defineModel<string | null>({ default: null })
 
 const locale = useLocale()
@@ -149,6 +158,7 @@ function openPanel() {
   draft.value = parsed ?? { hours: 0, minutes: 0, seconds: 0 }
   layer = nextLayerZ()
   open.value = true
+  emit('visibleChange', true)
   nextTick(() => {
     place()
     nextTick(scrollSelected)
@@ -156,7 +166,10 @@ function openPanel() {
 }
 
 function closePanel() {
+  if (!open.value)
+    return
   open.value = false
+  emit('visibleChange', false)
 }
 
 function commit() {
@@ -164,6 +177,7 @@ function commit() {
   model.value = next
     ? formatTimeParts(next, resolvedValueFormat.value, use12Hours)
     : null
+  emit('change', model.value)
   inputText.value = model.value ?? ''
   closePanel()
 }
@@ -350,6 +364,8 @@ function onKeydown(event: KeyboardEvent) {
 function clear() {
   model.value = null
   inputText.value = ''
+  emit('change', null)
+  emit('clear')
 }
 
 function focus() {

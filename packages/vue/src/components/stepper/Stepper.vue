@@ -38,7 +38,13 @@ const {
   width?: number | string
 }>()
 
+const emit = defineEmits<{
+  /** A user stepped or typed a new number. */
+  change: [value: number | null]
+}>()
+
 const model = defineModel<number | null>({ default: null })
+
 const locale = useLocale()
 const resolvedSize = useComponentSize('Stepper', {
   local: () => size,
@@ -82,6 +88,7 @@ function setValue(value: number) {
   const next = clamp(value)
   model.value = next
   text.value = String(next)
+  emit('change', next)
 }
 
 function stepBy(direction: 1 | -1) {
@@ -146,6 +153,7 @@ function onInput(event: Event) {
   model.value = digits === ''
     ? null
     : Number(digits)
+  emit('change', model.value)
 }
 
 function onBlur() {

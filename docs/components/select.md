@@ -116,6 +116,14 @@ Select 用于从一组选项中取值。单选返回 `string`，多选返回 `st
 | `optionLines` | 选项行数 | `1 \| 2` | `1` |
 | `variant` | 选择框样式 | `default \| underline \| borderless` | `default` |
 
+### Select Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `change` | 用户改选或删除标签时触发（程序写入 `v-model` 不触发） | `(value: string \| string[] \| null)` |
+| `clear` | 点击清除按钮后触发 | - |
+| `visibleChange` | 下拉面板展开或收起时触发 | `(open: boolean)` |
+
 ### Select Slots
 
 | 名称 | 说明 |

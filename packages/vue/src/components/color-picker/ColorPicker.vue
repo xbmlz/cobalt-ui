@@ -48,7 +48,17 @@ const {
   storageKey?: string
 }>()
 
+const emit = defineEmits<{
+  /** A user interaction picked or typed a new colour (not a programmatic model write). */
+  change: [value: string]
+  /** The colour was emptied through the clear entry. */
+  clear: []
+  /** The panel opened or closed. */
+  visibleChange: [open: boolean]
+}>()
+
 const model = defineModel<string>({ default: '' })
+
 const locale = useLocale()
 const fieldId = useId()
 const messageId = computed(() => `${fieldId}-message`)
@@ -152,6 +162,7 @@ function show() {
   layer = nextLayerZ()
   custom.value = palette.value.length === 0
   open.value = true
+  emit('visibleChange', true)
   nextTick(place)
 }
 
@@ -160,6 +171,7 @@ function close() {
     rememberColor(current.value)
   open.value = false
   dragging.value = false
+  emit('visibleChange', false)
 }
 
 function toggle() {
@@ -205,11 +217,14 @@ function pick(swatch: string) {
     return
   rememberColor(parsed)
   model.value = parsed
+  emit('change', parsed)
   close()
 }
 
 function clear() {
   model.value = ''
+  emit('change', '')
+  emit('clear')
   close()
 }
 

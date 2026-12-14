@@ -116,6 +116,14 @@ description: 层级数据逐级选择，支持基础 / 任意级、单选 / 多�
 | `placeholder` | 未选择时的文案 | `string` | `'Select'` |
 | `message` | 底部提示或错误信息 | `string` | - |
 
+### Cascader Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `change` | 用户改选时触发（程序写入 `v-model` 不触发） | `(value: string \| string[] \| null)` |
+| `clear` | 点击清除按钮后触发 | - |
+| `visibleChange` | 面板展开或收起时触发 | `(open: boolean)` |
+
 ### CascaderOption
 
 | 字段 | 说明 | 类型 |

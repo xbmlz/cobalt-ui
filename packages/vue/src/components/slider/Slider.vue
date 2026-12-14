@@ -41,6 +41,11 @@ const {
   labelFormatter?: (value: number) => string
 }>()
 
+const emit = defineEmits<{
+  /** The value settled after a drag, a rail click or a keyboard nudge. */
+  change: [value: number | [number, number]]
+}>()
+
 const model = defineModel<number | [number, number]>({ default: 0 })
 const locale = useLocale()
 const sliderId = useId()
@@ -136,6 +141,7 @@ function onMove(event: PointerEvent) {
 function stop() {
   normalizeRange()
   dragging.value = null
+  emit('change', model.value)
 }
 
 function onThumbKeydown(index: number, event: KeyboardEvent) {
@@ -160,6 +166,7 @@ function onThumbKeydown(index: number, event: KeyboardEvent) {
       ? min
       : max)
     normalizeRange()
+    emit('change', model.value)
     return
   }
   else {
@@ -172,6 +179,7 @@ function onThumbKeydown(index: number, event: KeyboardEvent) {
     { min, max, step },
   ))
   normalizeRange()
+  emit('change', model.value)
 }
 
 useEventListener(windowTarget, 'pointermove', onMove)

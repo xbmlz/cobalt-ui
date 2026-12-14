@@ -139,6 +139,13 @@ Input 家族包含基础文本输入、多行输入、数字输入、验证码�
 | `addon-after` | 输入框右侧的附加区域 |
 | `tag` | 输入框内叠加的标签内容 |
 
+### Input Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `change` | 浏览器提交值时触发：失焦或回车；点击清除按钮也会触发 | `(value: string)` |
+| `clear` | 点击清除按钮后触发 | - |
+
 ### Input Exposes
 
 | 名称 | 说明 |
@@ -162,6 +169,12 @@ Input 家族包含基础文本输入、多行输入、数字输入、验证码�
 | `label` | 字段标签 | `string` | - |
 | `placeholder` | 占位文本 | `string` | - |
 | `message` | 辅助或错误文案 | `string` | - |
+
+### InputArea Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `change` | 浏览器提交值时触发：失焦或回车 | `(value: string)` |
 
 ### InputNumber Attributes
 
@@ -194,6 +207,19 @@ Input 家族包含基础文本输入、多行输入、数字输入、验证码�
 | `fill` | 是否使用填充样式 | `boolean` | `false` |
 | `label` | 字段标签 | `string` | - |
 | `message` | 辅助或错误文案 | `string` | - |
+
+### InputNumber Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `change` | 点击加减、输入或失焦提交后触发 | `(value: number \| null)` |
+
+### InputChars Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `change` | 用户按键、粘贴或清空后触发 | `(value: string)` |
+| `clear` | 调用 `clear()` 或点击清除按钮后触发 | - |
 
 ### InputChars Exposes
 

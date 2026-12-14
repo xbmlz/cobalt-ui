@@ -17,6 +17,11 @@ const {
   align?: CheckboxAlign
 }>()
 
+const emit = defineEmits<{
+  /** A user toggle changed the value: a boolean alone, or the whole group array. */
+  change: [value: boolean | (string | number)[]]
+}>()
+
 const model = defineModel<boolean>({ default: false })
 
 const group = inject(CHECKBOX_GROUP, null)
@@ -61,9 +66,11 @@ function onChange(event: Event) {
         : [...current, value]
       : current.filter(item => item !== value)
     input.checked = next
+    emit('change', group.model.value)
     return
   }
   model.value = next
+  emit('change', next)
   input.checked = next
 }
 </script>

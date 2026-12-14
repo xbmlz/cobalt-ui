@@ -97,6 +97,12 @@ Slider 用于在固定的数值范围内通过滑动滑块来设置数值。滑�
 | `label` | 轨道上方的标签，同时作为单滑块的 `aria-label` | `string` | - |
 | `labelFormatter` | 数值气泡的文案格式化函数 | `(value: number) => string` | - |
 
+### Slider Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `change` | 拖动结束、点击轨道或键盘调整后触发 | `(value: number \| [number, number])` |
+
 ### 类型
 
 ```ts

@@ -52,6 +52,15 @@ const {
   variant?: 'default' | 'underline' | 'borderless'
 }>()
 
+const emit = defineEmits<{
+  /** A user interaction changed the value (not a programmatic model write). */
+  change: [value: string | string[] | null]
+  /** The value was emptied through the clear button. */
+  clear: []
+  /** The dropdown opened or closed. */
+  visibleChange: [open: boolean]
+}>()
+
 const model = defineModel<string | string[] | null>({ default: null })
 
 const group = inject(INPUT_GROUP, undefined)
@@ -168,6 +177,7 @@ function openMenu() {
     return
   layer = nextLayerZ()
   open.value = true
+  emit('visibleChange', true)
   activeIndex.value = firstEnabled()
   nextTick(() => {
     place()
@@ -177,7 +187,10 @@ function openMenu() {
 }
 
 function closeMenu() {
+  if (!open.value)
+    return
   open.value = false
+  emit('visibleChange', false)
   query.value = ''
 }
 
@@ -206,9 +219,11 @@ function choose(option: SelectOption) {
     model.value = current.includes(option.value)
       ? current.filter(value => value !== option.value)
       : [...current, option.value]
+    emit('change', model.value)
     return
   }
   model.value = option.value
+  emit('change', model.value)
   closeMenu()
 }
 
@@ -220,6 +235,7 @@ function remove(value: string, event: MouseEvent) {
     ? model.value
     : []
   model.value = current.filter(item => item !== value)
+  emit('change', model.value)
 }
 
 function clear(event: MouseEvent) {
@@ -229,6 +245,8 @@ function clear(event: MouseEvent) {
     ? []
     : null
   activeIndex.value = firstEnabled()
+  emit('change', model.value)
+  emit('clear')
 }
 
 function onSearch(event: Event) {

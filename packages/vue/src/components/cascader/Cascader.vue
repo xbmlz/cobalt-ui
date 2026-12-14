@@ -52,6 +52,15 @@ const {
   message?: string
 }>()
 
+const emit = defineEmits<{
+  /** A user interaction changed the value (not a programmatic model write). */
+  change: [value: string | string[] | null]
+  /** The value was emptied through the clear button. */
+  clear: []
+  /** The panel opened or closed. */
+  visibleChange: [open: boolean]
+}>()
+
 const model = defineModel<string | string[] | null>({ default: null })
 
 const group = inject(INPUT_GROUP, undefined)
@@ -187,11 +196,15 @@ function openPanel() {
     activePath.value = indices
   }
   open.value = true
+  emit('visibleChange', true)
   nextTick(place)
 }
 
 function closePanel() {
+  if (!open.value)
+    return
   open.value = false
+  emit('visibleChange', false)
 }
 
 function toggle() {
@@ -219,9 +232,11 @@ function toggleValue(option: CascaderOption) {
     model.value = selectedValues.value.includes(option.value)
       ? selectedValues.value.filter(value => value !== option.value)
       : [...selectedValues.value, option.value]
+    emit('change', model.value)
     return
   }
   model.value = option.value
+  emit('change', model.value)
 }
 
 /** Checking an any-level parent unions or removes its whole subtree. */
@@ -295,6 +310,8 @@ function clear(event: MouseEvent) {
   model.value = multiple
     ? []
     : null
+  emit('change', model.value)
+  emit('clear')
 }
 </script>
 

@@ -43,7 +43,13 @@ const {
   label?: string
 }>()
 
+const emit = defineEmits<{
+  /** A user interaction picked a score (0 means cleared). */
+  change: [value: number]
+}>()
+
 const model = defineModel<number>({ default: 0 })
+
 const locale = useLocale()
 const resolvedEmptyText = computed(() => emptyText ?? locale.value.rate.empty)
 const resolvedLabel = computed(() => label ?? locale.value.rate.label)
@@ -91,6 +97,7 @@ function pick(event: MouseEvent, index: number) {
   model.value = clearable && value === model.value
     ? 0
     : value
+  emit('change', model.value)
 }
 
 /* A key press has no pointer position, so it always takes the whole star. */
@@ -100,6 +107,7 @@ function pickKeyboard(index: number) {
   model.value = clearable && model.value === index + 1
     ? 0
     : index + 1
+  emit('change', model.value)
 }
 
 function fillPercent(index: number) {

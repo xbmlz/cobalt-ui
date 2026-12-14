@@ -24,6 +24,11 @@ const {
   message?: string
 }>()
 
+const emit = defineEmits<{
+  /** A user toggle changed the value. */
+  change: [value: boolean]
+}>()
+
 const model = defineModel<boolean>({ default: false })
 const resolvedSize = useComponentSize('Switch', {
   local: () => size,
@@ -50,6 +55,7 @@ function onClick() {
   if (blocked.value)
     return
   model.value = !model.value
+  emit('change', model.value)
 }
 </script>
 

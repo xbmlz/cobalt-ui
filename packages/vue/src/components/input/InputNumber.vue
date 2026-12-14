@@ -32,6 +32,11 @@ const {
   message?: string
 }>()
 
+const emit = defineEmits<{
+  /** The value changed through the stepper buttons, typing, or blurring the field. */
+  change: [value: number | null]
+}>()
+
 const model = defineModel<number | null>({ default: null })
 
 const group = inject(INPUT_GROUP, undefined)
@@ -82,6 +87,7 @@ function commit(value: number) {
   const next = clampNumber(value, { min, max, step })
   text.value = String(next)
   model.value = next
+  emit('change', next)
 }
 
 function stepBy(direction: 1 | -1) {

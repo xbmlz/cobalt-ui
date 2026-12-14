@@ -40,6 +40,11 @@ const {
   clearText?: string
 }>()
 
+const emit = defineEmits<{
+  /** A user moved, removed or cleared a key. */
+  change: [value: string[]]
+}>()
+
 const model = defineModel<string[]>({
   default: () => [],
 })
@@ -80,6 +85,7 @@ function toggle(item: TransferItem) {
   model.value = isSelected(item.key)
     ? selected.value.filter(key => key !== item.key)
     : [...selected.value, item.key]
+  emit('change', model.value)
 }
 
 function toggleAll(checked: boolean) {
@@ -94,18 +100,21 @@ function toggleAll(checked: boolean) {
         ]),
       ]
     : selected.value.filter(key => !keys.includes(key))
+  emit('change', model.value)
 }
 
 function removeKey(key: string) {
   if (disabled)
     return
   model.value = selected.value.filter(item => item !== key)
+  emit('change', model.value)
 }
 
 function clear() {
   if (disabled)
     return
   model.value = []
+  emit('change', model.value)
 }
 </script>
 

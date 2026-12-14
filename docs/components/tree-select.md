@@ -109,6 +109,14 @@ description: 树形结构单选、多选与勾选型选择，支持搜索和已�
 | `message` | 底部提示或错误信息 | `string` | - |
 | `emptyText` | 无匹配结果文案 | `string` | `'No options'` |
 
+### TreeSelect Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `change` | 用户勾选或改选时触发（程序写入 `v-model` 不触发） | `(value: string \| string[] \| null)` |
+| `clear` | 点击清除按钮后触发 | - |
+| `visibleChange` | 面板展开或收起时触发 | `(open: boolean)` |
+
 ### TreeOption
 
 | 字段 | 说明 | 类型 |

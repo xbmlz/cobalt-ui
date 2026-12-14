@@ -31,7 +31,13 @@ const {
   message?: string
 }>()
 
+const emit = defineEmits<{
+  /** The value was committed by the browser: focus left or Enter was pressed. */
+  change: [value: string]
+}>()
+
 const model = defineModel<string>({ default: '' })
+
 const resolvedSize = useComponentSize('InputArea', {
   local: () => size,
   fallback: 'md',
@@ -158,6 +164,7 @@ defineExpose({ focus })
         :aria-invalid="invalid || undefined"
         :aria-describedby="message ? `${fieldId}-message` : undefined"
         @input="onInput"
+        @change="emit('change', model.value)"
       />
       <span
         v-if="maxlength != null"

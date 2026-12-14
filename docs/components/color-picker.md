@@ -92,3 +92,11 @@ description: 全量与限量颜色选择，支持自定义色相、色值输入�
 | `message` | 辅助或错误文案 | `string` | - |
 | `remember` | 在本面板记录最近使用的颜色 | `boolean` | `true` |
 | `storageKey` | 最近颜色持久化到 localStorage 的键名 | `string` | - |
+
+### ColorPicker Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `change` | 用户选中或输入颜色后触发（程序写入 `v-model` 不触发） | `(value: string)` |
+| `clear` | 点击清除入口后触发 | - |
+| `visibleChange` | 面板展开或收起时触发 | `(open: boolean)` |

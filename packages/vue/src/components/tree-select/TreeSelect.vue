@@ -51,6 +51,15 @@ const {
   emptyText?: string
 }>()
 
+const emit = defineEmits<{
+  /** A user interaction changed the value (not a programmatic model write). */
+  change: [value: string | string[] | null]
+  /** The value was emptied through the clear button. */
+  clear: []
+  /** The panel opened or closed. */
+  visibleChange: [open: boolean]
+}>()
+
 const model = defineModel<string | string[] | null>({ default: null })
 
 const group = inject(INPUT_GROUP, undefined)
@@ -181,6 +190,7 @@ function openPanel() {
   layer = nextLayerZ()
   expandToSelected()
   open.value = true
+  emit('visibleChange', true)
   nextTick(() => {
     place()
     if (searchable)
@@ -189,7 +199,10 @@ function openPanel() {
 }
 
 function closePanel() {
+  if (!open.value)
+    return
   open.value = false
+  emit('visibleChange', false)
   query.value = ''
 }
 
@@ -231,11 +244,13 @@ function toggleCheck(option: TreeOption, event: MouseEvent) {
   if (checkable) {
     const checked = checkState(option) !== 'checked'
     model.value = toggleSubtree(selectedValues.value, option, checked)
+    emit('change', model.value)
     return
   }
   model.value = selectedValues.value.includes(option.value)
     ? selectedValues.value.filter(value => value !== option.value)
     : [...selectedValues.value, option.value]
+  emit('change', model.value)
 }
 
 function onRow(row: TreeRow) {
@@ -249,10 +264,12 @@ function onRow(row: TreeRow) {
       model.value = selectedValues.value.includes(option.value)
         ? selectedValues.value.filter(value => value !== option.value)
         : [...selectedValues.value, option.value]
+      emit('change', model.value)
     }
     return
   }
   model.value = option.value
+  emit('change', model.value)
   if (hasChildren(option)) {
     const next = new Set(expanded.value)
     next.add(option.value)
@@ -267,6 +284,7 @@ function remove(event: MouseEvent, value: string) {
   if (resolvedDisabled.value || resolvedReadonly.value)
     return
   model.value = selectedValues.value.filter(item => item !== value)
+  emit('change', model.value)
 }
 
 function clear(event: MouseEvent) {
@@ -274,6 +292,8 @@ function clear(event: MouseEvent) {
   model.value = multiple
     ? []
     : null
+  emit('change', model.value)
+  emit('clear')
 }
 
 function onSearch(event: Event) {

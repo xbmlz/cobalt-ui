@@ -71,6 +71,15 @@ const {
   required?: boolean
 }>()
 
+const emit = defineEmits<{
+  /** A user interaction committed a new value (not a programmatic model write). */
+  change: [value: DatePickerValue]
+  /** The field was emptied through the clear button. */
+  clear: []
+  /** The panel opened or closed. */
+  visibleChange: [open: boolean]
+}>()
+
 const model = defineModel<DatePickerValue>({ default: null })
 
 const isRange = computed(() => type.endsWith('range'))
@@ -228,6 +237,7 @@ function openPanel() {
   syncDraft()
   layer = nextLayerZ()
   open.value = true
+  emit('visibleChange', true)
   nextTick(() => {
     place()
     nextTick(scrollSelectedTime)
@@ -235,7 +245,10 @@ function openPanel() {
 }
 
 function closePanel() {
+  if (!open.value)
+    return
   open.value = false
+  emit('visibleChange', false)
   hoverDate.value = null
 }
 
@@ -259,6 +272,7 @@ function commit() {
   if (value == null && isRange.value)
     return
   model.value = value
+  emit('change', value)
   inputText.value = displayValue.value
   closePanel()
 }
@@ -506,6 +520,8 @@ function clear() {
   inputText.value = ''
   draftStart.value = null
   draftEnd.value = null
+  emit('change', null)
+  emit('clear')
 }
 
 function onInput(event: Event) {

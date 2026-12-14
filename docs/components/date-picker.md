@@ -99,6 +99,14 @@ description: 输入或选择日期、月份、年份和日期范围的控件。
 | `endPlaceholder` | 范围结束占位文本 | `string` | `'End date'` |
 | `message` | 辅助或错误文案 | `string` | - |
 
+### DatePicker Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `change` | 用户确认选择后触发（程序写入 `v-model` 不触发） | `(value: DatePickerValue)` |
+| `clear` | 点击清除按钮后触发 | - |
+| `visibleChange` | 面板展开或收起时触发 | `(open: boolean)` |
+
 ### DatePicker Shortcut
 
 ```ts
