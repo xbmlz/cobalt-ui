@@ -101,6 +101,52 @@ function metaOf(source: MetaSource): TableColumn | undefined {
   return def?.meta as TableColumn | undefined
 }
 
+function flattenColumns(items: TableColumn[]): TableColumn[] {
+  return items.flatMap(column => (column.children?.length
+    ? flattenColumns(column.children)
+    : [column]))
+}
+
+function pxOf(width?: number | string): number {
+  if (typeof width === 'number')
+    return width
+  if (typeof width === 'string')
+    return Number.parseFloat(width) || 0
+  return 0
+}
+
+/** Sticky offsets for fixed columns, measured from the nearest table edge. */
+const fixedOffsets = computed(() => {
+  const leaves = flattenColumns(columns)
+  const left: Record<string, number> = {}
+  let total = 0
+  for (const column of leaves) {
+    if (column.fixed === 'left') {
+      left[column.key] = total
+      total += pxOf(column.width)
+    }
+  }
+  const right: Record<string, number> = {}
+  total = 0
+  for (const column of [...leaves].reverse()) {
+    if (column.fixed === 'right') {
+      right[column.key] = total
+      total += pxOf(column.width)
+    }
+  }
+  return { left, right }
+})
+
+function fixedStyle(meta: TableColumn | undefined) {
+  if (!meta)
+    return {}
+  if (meta.fixed === 'left')
+    return { left: `${fixedOffsets.value.left[meta.key] ?? 0}px` }
+  if (meta.fixed === 'right')
+    return { right: `${fixedOffsets.value.right[meta.key] ?? 0}px` }
+  return {}
+}
+
 function headerStyle(header: MetaSource) {
   const meta = metaOf(header)
   return {
@@ -111,6 +157,7 @@ function headerStyle(header: MetaSource) {
       ? `${meta.minWidth}px`
       : meta?.minWidth,
     textAlign: meta?.align,
+    ...fixedStyle(meta),
   }
 }
 
@@ -118,6 +165,7 @@ function cellStyle(cell: MetaSource) {
   const meta = metaOf(cell)
   return {
     textAlign: meta?.align,
+    ...fixedStyle(meta),
   }
 }
 
@@ -171,6 +219,8 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
             :class="{
               'is-sortable': header.column.getCanSort(),
               'is-sorted': header.column.getIsSorted(),
+              'is-fixed-left': metaOf(header)?.fixed === 'left',
+              'is-fixed-right': metaOf(header)?.fixed === 'right',
             }"
             :colspan="header.colSpan"
             :style="headerStyle(header)"
@@ -208,6 +258,10 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
             v-for="cell in row.getAllCells()"
             :key="cell.id"
             class="ud-table__td"
+            :class="{
+              'is-fixed-left': metaOf(cell)?.fixed === 'left',
+              'is-fixed-right': metaOf(cell)?.fixed === 'right',
+            }"
             :style="cellStyle(cell)"
           >
             <slot

@@ -63,6 +63,26 @@
   z-index: 1;
 }
 
+/* Fixed columns stay at the edge while the rest scrolls horizontally. */
+.ud-table__td.is-fixed-left,
+.ud-table__td.is-fixed-right {
+  position: sticky;
+  z-index: 2;
+  background: inherit;
+}
+
+.ud-table__th.is-fixed-left,
+.ud-table__th.is-fixed-right {
+  position: sticky;
+  z-index: 3;
+  background: var(--ud-color-bg-white);
+}
+
+.ud-table__th.is-fixed-left.is-sorted,
+.ud-table__th.is-fixed-right.is-sorted {
+  background: var(--ud-color-bg-white);
+}
+
 .ud-table__th.is-sortable {
   cursor: pointer;
 }

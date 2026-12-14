@@ -84,4 +84,50 @@ describe('table', () => {
     expect(empty.text()).toBe('Nothing here')
     expect(empty.attributes('colspan')).toBe('2')
   })
+
+  it('stacks fixed columns against their table edge', () => {
+    const wrapper = mount(Table, {
+      props: {
+        columns: [
+          {
+            key: 'name',
+            label: 'Name',
+            width: 100,
+            fixed: 'left' as const,
+          },
+          {
+            key: 'role',
+            label: 'Role',
+            width: 120,
+            fixed: 'left' as const,
+          },
+          { key: 'note', label: 'Note' },
+          {
+            key: 'actions',
+            label: 'Actions',
+            width: 80,
+            fixed: 'right' as const,
+          },
+        ],
+        data: [
+          {
+            id: 1,
+            name: 'A',
+            role: 'Dev',
+            note: '-',
+            actions: '-',
+          },
+        ],
+      },
+    })
+    const headers = wrapper.findAll('.ud-table__th')
+    expect(headers[0]!.classes()).toContain('is-fixed-left')
+    expect(headers[0]!.attributes('style')).toContain('left: 0px')
+    expect(headers[1]!.attributes('style')).toContain('left: 100px')
+    expect(headers[3]!.classes()).toContain('is-fixed-right')
+    expect(headers[3]!.attributes('style')).toContain('right: 0px')
+    const cells = wrapper.findAll('.ud-table__row')[0]!.findAll('.ud-table__td')
+    expect(cells[1]!.attributes('style')).toContain('left: 100px')
+    expect(cells[3]!.attributes('style')).toContain('right: 0px')
+  })
 })
