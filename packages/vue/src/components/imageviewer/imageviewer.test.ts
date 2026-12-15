@@ -4,17 +4,23 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 import ImageViewer from './ImageViewer.vue'
 
+const mounted: Array<{ unmount: () => void }> = []
+
 afterEach(() => {
+  for (const wrapper of mounted.splice(0))
+    wrapper.unmount()
   document.body.innerHTML = ''
 })
 
 function mountViewer(props: Record<string, unknown> = {}) {
-  return mount(ImageViewer, {
+  const wrapper = mount(ImageViewer, {
     props: {
       images: ['/a.png', '/b.png'],
       ...props,
     },
   })
+  mounted.push(wrapper)
+  return wrapper
 }
 
 describe('image viewer', () => {
@@ -46,5 +52,32 @@ describe('image viewer', () => {
     await nextTick()
     await nextTick()
     expect(document.body.querySelector('.ud-imageviewer__header-close')).toBeNull()
+  })
+
+  it('closes on Escape', async () => {
+    const wrapper = mountViewer({ modelValue: true })
+    await nextTick()
+    await nextTick()
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await nextTick()
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([false])
+  })
+
+  it('moves to the next image with the right arrow', async () => {
+    const wrapper = mountViewer({ modelValue: true })
+    await nextTick()
+    await nextTick()
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }))
+    await nextTick()
+    expect(wrapper.emitted('update:index')?.at(-1)).toEqual([1])
+  })
+
+  it('stays on the first image with the left arrow', async () => {
+    const wrapper = mountViewer({ modelValue: true })
+    await nextTick()
+    await nextTick()
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }))
+    await nextTick()
+    expect(wrapper.emitted('update:index')).toBeUndefined()
   })
 })
