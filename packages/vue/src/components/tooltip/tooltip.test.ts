@@ -44,4 +44,17 @@ describe('tooltip', () => {
     await nextTick()
     expect(document.body.querySelector('.ud-tooltip__bubble')).toBeNull()
   })
+
+  it('hides the bubble after leaving the trigger', async () => {
+    const wrapper = mountTooltip()
+    const trigger = wrapper.find('.ud-tooltip')
+    await trigger.trigger('pointerenter')
+    await vi.advanceTimersByTimeAsync(150)
+    await nextTick()
+    expect(document.body.querySelector('.ud-tooltip__bubble')).toBeTruthy()
+    await trigger.trigger('pointerleave')
+    await vi.advanceTimersByTimeAsync(150)
+    await nextTick()
+    expect(document.body.querySelector('.ud-tooltip__bubble')).toBeNull()
+  })
 })
