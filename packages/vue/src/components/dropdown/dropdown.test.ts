@@ -1,0 +1,66 @@
+// @vitest-environment jsdom
+import { mount } from '@vue/test-utils'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { h } from 'vue'
+import Dropdown from './Dropdown.vue'
+import DropdownItem from './DropdownItem.vue'
+
+beforeEach(() => {
+  vi.useFakeTimers()
+})
+
+afterEach(() => {
+  vi.useRealTimers()
+  document.body.innerHTML = ''
+})
+
+function mountDropdown(items: { command: string, label: string, disabled?: boolean }[]) {
+  return mount(Dropdown, {
+    slots: {
+      default: '<button class="trigger">更多</button>',
+      menu: () => items.map(item => h(DropdownItem, {
+        command: item.command,
+        disabled: item.disabled,
+      }, () => item.label)),
+    },
+  })
+}
+
+async function openMenu(wrapper: ReturnType<typeof mountDropdown>) {
+  await wrapper.find('.ud-dropdown-ref').trigger('pointerenter')
+  await vi.advanceTimersByTimeAsync(350)
+}
+
+describe('dropdown', () => {
+  it('opens the menu after the hover delay', async () => {
+    const wrapper = mountDropdown([
+      { command: 'a', label: '编辑' },
+    ])
+    expect(document.body.querySelector('.ud-dropdown__menu')).toBeNull()
+    await openMenu(wrapper)
+    const menu = document.body.querySelector('.ud-dropdown__menu')
+    expect(menu).toBeTruthy()
+    expect(menu?.textContent).toContain('编辑')
+  })
+
+  it('emits select when an item is clicked', async () => {
+    const wrapper = mountDropdown([
+      { command: 'a', label: '编辑' },
+      { command: 'b', label: '删除' },
+    ])
+    await openMenu(wrapper)
+    const items = document.body.querySelectorAll<HTMLElement>('.ud-dropdown__item')
+    expect(items).toHaveLength(2)
+    items[1]!.click()
+    expect(wrapper.emitted('select')?.at(-1)).toEqual(['b'])
+  })
+
+  it('ignores a disabled item', async () => {
+    const wrapper = mountDropdown([
+      { command: 'a', label: '编辑', disabled: true },
+    ])
+    await openMenu(wrapper)
+    document.body.querySelector<HTMLElement>('.ud-dropdown__item')!.click()
+    expect(wrapper.emitted('select')).toBeUndefined()
+  })
+})
