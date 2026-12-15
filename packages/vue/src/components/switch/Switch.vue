@@ -41,7 +41,7 @@ const blocked = computed(() => disabled || loading || readonly)
 
 const classes = computed(() => [
   'ud-switch',
-  `ud-switch--${resolvedSize}`,
+  `ud-switch--${resolvedSize.value}`,
   {
     'ud-switch--checked': model.value,
     'ud-switch--disabled': disabled,

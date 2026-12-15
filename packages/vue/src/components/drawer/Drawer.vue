@@ -98,7 +98,7 @@ const panelStyle = computed(() =>
       },
 )
 const panelClass = computed(() => [
-  `ud-drawer--${resolvedSize}`,
+  `ud-drawer--${resolvedSize.value}`,
   `ud-drawer--${resolvedMode.value}`,
   headerSize && `ud-drawer--header-${headerSize}`,
   {
