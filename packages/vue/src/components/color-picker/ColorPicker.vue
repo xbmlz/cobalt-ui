@@ -167,7 +167,7 @@ function show() {
 }
 
 function close() {
-  if (custom.value && remember.value && current.value)
+  if (custom.value && remember && current.value)
     rememberColor(current.value)
   open.value = false
   dragging.value = false
@@ -195,7 +195,7 @@ useEventListener(windowTarget, 'scroll', place, { capture: true, passive: true }
 useEventListener(windowTarget, 'resize', place)
 
 function rememberColor(color: string) {
-  if (!remember.value)
+  if (!remember)
     return
   recent.value = [
     color,
