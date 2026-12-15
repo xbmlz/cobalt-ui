@@ -50,4 +50,25 @@ describe('drawer', () => {
     await nextTick()
     expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
   })
+
+  it('closes on Escape when not modal', async () => {
+    const wrapper = mountDrawer({ open: true })
+    await nextTick()
+    await nextTick()
+    const root = document.body.querySelector<HTMLElement>('.ud-drawer-root')
+    expect(root).toBeTruthy()
+    root!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await nextTick()
+    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
+  })
+
+  it('ignores Escape when modal', async () => {
+    const wrapper = mountDrawer({ open: true, modal: true })
+    await nextTick()
+    await nextTick()
+    const root = document.body.querySelector<HTMLElement>('.ud-drawer-root')
+    root!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    await nextTick()
+    expect(wrapper.emitted('update:open')).toBeUndefined()
+  })
 })
