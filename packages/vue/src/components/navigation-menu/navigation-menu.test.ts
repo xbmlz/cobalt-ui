@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { mount } from '@vue/test-utils'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { nextTick } from 'vue'
 import NavigationMenu from './NavigationMenu.vue'
 
 // jsdom has no ResizeObserver; NavigationMenu only uses it for auto overflow.
@@ -15,6 +16,10 @@ const items = [
   { key: 'docs', label: '文档', badge: '12' },
   { key: 'settings', label: '设置' },
 ]
+
+afterEach(() => {
+  document.body.innerHTML = ''
+})
 
 function mountMenu(props: Record<string, unknown> = {}) {
   return mount(NavigationMenu, {
@@ -48,5 +53,29 @@ describe('navigation menu', () => {
     const wrapper = mountMenu()
     await links(wrapper)[2]!.trigger('click')
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['settings'])
+  })
+
+  it('opens a child panel and selects a child item', async () => {
+    const wrapper = mountMenu({
+      items: [
+        { key: 'home', label: '首页' },
+        {
+          key: 'docs',
+          label: '文档',
+          children: [
+            { key: 'guide', label: '指南' },
+            { key: 'api', label: 'API' },
+          ],
+        },
+      ],
+    })
+    await links(wrapper)[1]!.trigger('click')
+    await nextTick()
+    await nextTick()
+    const options = Array.from(document.body.querySelectorAll<HTMLElement>('.ud-navigation-menu__option'))
+    expect(options).toHaveLength(2)
+    options[1]!.click()
+    await nextTick()
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['api'])
   })
 })
