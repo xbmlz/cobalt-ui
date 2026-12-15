@@ -40,6 +40,8 @@ const Host = defineComponent({
 
 interface FormExposed {
   validate: () => Promise<boolean>
+  validateField: (prop: string) => Promise<boolean>
+  clearValidate: (prop?: string) => void
 }
 
 describe('form validation', () => {
@@ -65,5 +67,22 @@ describe('form validation', () => {
     await nextTick()
     const valid = await (form.vm as unknown as FormExposed).validate()
     expect(valid).toBe(true)
+  })
+
+  it('validates a single field and clears the error again', async () => {
+    const formState = reactive<{ name: string }>({ name: '' })
+    const wrapper = mount(Host, {
+      props: { modelValue: formState },
+    })
+    const form = wrapper.findComponent(Form)
+    await nextTick()
+    const valid = await (form.vm as unknown as FormExposed).validateField('name')
+    expect(valid).toBe(false)
+    await nextTick()
+    expect(wrapper.find('.ud-form-item__message').text()).toContain('请输入姓名')
+
+    ;(form.vm as unknown as FormExposed).clearValidate()
+    await nextTick()
+    expect(wrapper.find('.ud-form-item__message').exists()).toBe(false)
   })
 })
