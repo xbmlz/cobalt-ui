@@ -35,4 +35,29 @@ describe('spin', () => {
     await nextTick()
     expect(wrapper.find('.ud-spin__ring').exists()).toBe(true)
   })
+
+  it('renders nothing while not spinning', () => {
+    const wrapper = mount(Spin, {
+      props: { spinning: false },
+    })
+    expect(wrapper.find('.ud-spin__ring').exists()).toBe(false)
+    expect(wrapper.find('[role="status"]').exists()).toBe(false)
+  })
+
+  it('uses the custom label for the aria label', () => {
+    const wrapper = mount(Spin, {
+      props: { spinning: true, label: '正在保存' },
+    })
+    expect(wrapper.find('[role="status"]').attributes('aria-label')).toBe('正在保存')
+  })
+
+  it('wraps default slot content with a mask while spinning', () => {
+    const wrapper = mount(Spin, {
+      props: { spinning: true },
+      slots: { default: '<p class="content">内容</p>' },
+    })
+    expect(wrapper.find('.ud-spin-container').attributes('aria-busy')).toBe('true')
+    expect(wrapper.find('.ud-spin-container__mask .ud-spin__ring').exists()).toBe(true)
+    expect(wrapper.find('.content').exists()).toBe(true)
+  })
 })
