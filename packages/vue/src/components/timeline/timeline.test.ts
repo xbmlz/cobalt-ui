@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import { h } from 'vue'
+import { h, nextTick } from 'vue'
 import Timeline from './Timeline.vue'
 import TimelineItem from './TimelineItem.vue'
 
@@ -35,5 +35,25 @@ describe('timeline', () => {
     const items = wrapper.findAll('.ud-timeline__item')
     expect(items[0]!.text()).toContain('已提交')
     expect(items[1]!.text()).toContain('审核中')
+  })
+
+  it('renders a collapse control and requests expanding it', async () => {
+    const wrapper = mount(Timeline, {
+      props: { collapseTail: 2 },
+      slots: {
+        default: () => [
+          h(TimelineItem, { status: 'finish' }, () => '已提交'),
+          h(TimelineItem, { status: 'process' }, () => '审核中'),
+          h(TimelineItem, { status: 'wait' }, () => '已归档'),
+        ],
+      },
+    })
+    // The control appears once the child items have registered their ids.
+    await nextTick()
+    const control = wrapper.find('.ud-timeline__collapse-button')
+    expect(control.exists()).toBe(true)
+    expect(control.text()).toContain('2')
+    await control.trigger('click')
+    expect(wrapper.emitted('expand')).toHaveLength(1)
   })
 })
