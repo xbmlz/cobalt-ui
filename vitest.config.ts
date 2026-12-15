@@ -8,5 +8,10 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['packages/vue/src/**/*.test.ts'],
+    coverage: {
+      provider: 'v8',
+      include: ['packages/vue/src/**/*.{ts,vue}'],
+      exclude: ['packages/vue/src/**/*.test.ts', 'packages/vue/src/**/*.d.ts'],
+    },
   },
 })
