@@ -30,4 +30,39 @@ describe('card', () => {
     expect(wrapper.find('.ud-card__cover .cover').exists()).toBe(true)
     expect(wrapper.find('.extra').exists()).toBe(true)
   })
+
+  it('emits click when clickable', async () => {
+    const wrapper = mount(Card, {
+      props: { clickable: true },
+    })
+    const root = wrapper.find('.ud-card')
+    expect(root.attributes('role')).toBe('button')
+    await root.trigger('click')
+    expect(wrapper.emitted('click')).toHaveLength(1)
+  })
+
+  it('marks the selected card and drops the border when disabled', () => {
+    const wrapper = mount(Card, {
+      props: {
+        selected: true,
+        border: false,
+      },
+    })
+    const root = wrapper.find('.ud-card')
+    expect(root.classes()).toContain('ud-card--selected')
+    expect(root.classes()).not.toContain('ud-card--border')
+    expect(root.attributes('aria-pressed')).toBe('true')
+  })
+
+  it('emits drag events when draggable', async () => {
+    const wrapper = mount(Card, {
+      props: { draggable: true },
+    })
+    const root = wrapper.find('.ud-card')
+    expect(root.attributes('draggable')).toBe('true')
+    await root.trigger('dragstart')
+    await root.trigger('dragend')
+    expect(wrapper.emitted('dragstart')).toHaveLength(1)
+    expect(wrapper.emitted('dragend')).toHaveLength(1)
+  })
 })
