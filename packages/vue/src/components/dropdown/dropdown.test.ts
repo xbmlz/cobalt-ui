@@ -91,4 +91,25 @@ describe('dropdown', () => {
     await nextTick()
     expect(document.body.querySelector('.ud-dropdown__menu')).toBeNull()
   })
+
+  it('renders item state classes, hint and divider', () => {
+    const wrapper = mount(DropdownItem, {
+      props: {
+        command: 'delete',
+        hint: 'Del',
+        danger: true,
+        selected: true,
+        divided: true,
+      },
+      slots: {
+        default: '删除',
+      },
+    })
+    expect(wrapper.find('.ud-dropdown__divider').exists()).toBe(true)
+    const item = wrapper.find('.ud-dropdown__item')
+    expect(item.classes()).toContain('is-danger')
+    expect(item.classes()).toContain('is-selected')
+    expect(wrapper.find('.ud-dropdown__hint').text()).toBe('Del')
+    expect(item.attributes('aria-disabled')).toBeUndefined()
+  })
 })
