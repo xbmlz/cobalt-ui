@@ -44,4 +44,13 @@ describe('date picker bounds', () => {
     expect(dayButton('1')?.disabled).toBe(false)
     expect(dayButton('31')?.disabled).toBe(false)
   })
+
+  it('writes the picked day and closes the panel', async () => {
+    const wrapper = await openPicker({ modelValue: '2026/12/15' })
+    dayButton('20')!.click()
+    await nextTick()
+    await nextTick()
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['2026/12/20'])
+    expect(document.body.querySelector('.ud-date-picker__panel')).toBeNull()
+  })
 })
