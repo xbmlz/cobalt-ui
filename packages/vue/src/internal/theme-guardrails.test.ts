@@ -325,3 +325,76 @@ describe('component CSS', () => {
     expect(violations).toEqual([])
   })
 })
+
+describe('tag palette', () => {
+  const colors = [
+    'neutral',
+    'blue',
+    'turquoise',
+    'green',
+    'lime',
+    'yellow',
+    'orange',
+    'red',
+    'carmine',
+    'indigo',
+    'purple',
+    'cyan',
+  ]
+
+  it('keeps tag option text at 4.5 contrast in both themes', () => {
+    const failures: string[] = []
+    const themes = [
+      { name: 'light', vars: root },
+      {
+        name: 'dark',
+        vars: new Map([
+          ...root,
+          ...dark,
+        ]),
+      },
+    ]
+    for (const { name, vars } of themes) {
+      for (const color of colors) {
+        const bg = resolveVar(`--ud-tag-${color}-bg`, vars)
+        const option = resolveVar(`--ud-tag-${color}-option-ink`, vars)
+        const ratio = contrast(parseColor(option), parseColor(bg))
+        if (ratio < 4.5)
+          failures.push(`${name} ${color} option: ${ratio.toFixed(2)} < 4.5`)
+      }
+    }
+    expect(failures).toEqual([])
+  })
+
+  it('keeps dark tag ink above 4.5 and light tag ink at least 3', () => {
+    const failures: string[] = []
+    const darkVars = new Map([
+      ...root,
+      ...dark,
+    ])
+    for (const color of colors) {
+      const lightRatio = contrast(
+        parseColor(resolveVar(`--ud-tag-${color}-ink`, root)),
+        parseColor(resolveVar(`--ud-tag-${color}-bg`, root)),
+      )
+      if (lightRatio < 3)
+        failures.push(`light ${color} ink: ${lightRatio.toFixed(2)} < 3`)
+
+      const darkRatio = contrast(
+        parseColor(resolveVar(`--ud-tag-${color}-ink`, darkVars)),
+        parseColor(resolveVar(`--ud-tag-${color}-bg`, darkVars)),
+      )
+      if (darkRatio < 4.5)
+        failures.push(`dark ${color} ink: ${darkRatio.toFixed(2)} < 4.5`)
+    }
+    expect(failures).toEqual([])
+  })
+})
+
+describe('token parity extras', () => {
+  it('does not declare dark-only semantic tokens', () => {
+    expect([
+      ...dark.keys(),
+    ].filter(name => !root.has(name))).toEqual([])
+  })
+})
