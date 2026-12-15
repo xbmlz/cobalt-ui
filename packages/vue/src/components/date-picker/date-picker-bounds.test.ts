@@ -53,4 +53,14 @@ describe('date picker bounds', () => {
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['2026/12/20'])
     expect(document.body.querySelector('.ud-date-picker__panel')).toBeNull()
   })
+
+  it('clears the value from the clear button', async () => {
+    const wrapper = await openPicker({ modelValue: '2026/12/15' })
+    const clear = wrapper.find('.ud-date-picker__clear')
+    expect(clear.exists()).toBe(true)
+    await clear.trigger('click')
+    await nextTick()
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([null])
+    expect(wrapper.emitted('clear')).toHaveLength(1)
+  })
 })
