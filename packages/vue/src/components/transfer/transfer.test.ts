@@ -104,4 +104,21 @@ describe('transfer', () => {
     expect(rows).toHaveLength(1)
     expect(rows[0]!.text()).toContain('短信')
   })
+
+  it('checks every enabled item and clears them again', async () => {
+    const wrapper = mountTransfer()
+    const all = wrapper.find('.ud-transfer__all')
+    expect(all.exists()).toBe(true)
+    await all.trigger('click')
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([
+      ['a', 'b'],
+    ])
+    await wrapper.setProps({
+      modelValue: ['a', 'b'],
+    })
+    await wrapper.find('.ud-transfer__all').trigger('click')
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([
+      [],
+    ])
+  })
 })
