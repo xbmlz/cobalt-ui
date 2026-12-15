@@ -73,4 +73,22 @@ describe('tabs', () => {
     await tabs[0]!.trigger('keydown', { key: 'End' })
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['b'])
   })
+
+  it('wraps to the last enabled tab with the left arrow', async () => {
+    const wrapper = mountTabs()
+    document.body.appendChild(wrapper.element)
+    const tabs = wrapper.findAll('[role="tab"]')
+    ;(tabs[0]!.element as HTMLElement).focus()
+    await tabs[0]!.trigger('keydown', { key: 'ArrowLeft' })
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['b'])
+  })
+
+  it('jumps to the first enabled tab with Home', async () => {
+    const wrapper = mountTabs({ modelValue: 'b' })
+    document.body.appendChild(wrapper.element)
+    const tabs = wrapper.findAll('[role="tab"]')
+    ;(tabs[1]!.element as HTMLElement).focus()
+    await tabs[1]!.trigger('keydown', { key: 'Home' })
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['a'])
+  })
 })
