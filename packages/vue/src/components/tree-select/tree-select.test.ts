@@ -88,4 +88,19 @@ describe('tree select', () => {
     const firstRow = rows()[0]!
     expect(firstRow.querySelector('.ud-tree-select__check')).toBeNull()
   })
+
+  it('filters the tree by the search query', async () => {
+    const wrapper = mountTree({ searchable: true })
+    await openPanel(wrapper)
+    const input = document.body.querySelector<HTMLInputElement>('.ud-tree-select__search-input')
+    expect(input).toBeTruthy()
+    input!.value = '陈'
+    input!.dispatchEvent(new Event('input', { bubbles: true }))
+    await nextTick()
+    await nextTick()
+    const text = rows().map(row => row.textContent ?? '').join('|')
+    expect(text).toContain('陈曦')
+    expect(text).not.toContain('赵云')
+    expect(text).not.toContain('林安')
+  })
 })
