@@ -63,4 +63,15 @@ describe('dropdown', () => {
     document.body.querySelector<HTMLElement>('.ud-dropdown__item')!.click()
     expect(wrapper.emitted('select')).toBeUndefined()
   })
+
+  it('closes the menu on Escape', async () => {
+    const wrapper = mountDropdown([
+      { command: 'a', label: '编辑' },
+    ])
+    await openMenu(wrapper)
+    expect(document.body.querySelector('.ud-dropdown__menu')).toBeTruthy()
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(document.body.querySelector('.ud-dropdown__menu')).toBeNull()
+  })
 })
