@@ -12,6 +12,9 @@ Token 源码在 `packages/tokens/src/`，通过 `@universe-ui/tokens` 导入：
 | `font.css` | 字族、字重、桌面/移动端字号与行高 |
 | `radius.css` | `xs` / `s` / `m` / `l` / `full` 圆角 |
 | `shadow.css` | 五档阴影与品牌阴影，dark 下调整阴影底色 |
+| `spacing.css` | 2px 网格间距（`--ud-space-0…10`）与控件高度（`--ud-control-height-xs…xl`） |
+| `motion.css` | 过渡时长（fast/base/slow）与缓动曲线 |
+| `z-index.css` | 层叠基准（dropdown / popover / overlay / modal / toast / tooltip） |
 | `tailwind.css` | Tailwind v4 的少量别名映射 |
 
 在颜色上分为三层，组件样式按层引用：
@@ -27,6 +30,7 @@ Token 源码在 `packages/tokens/src/`，通过 `@universe-ui/tokens` 导入：
 - 组件 `theme.css` 只引用语义 token 和组件自己声明的变量；需要新颜色时优先复用语义层，而不是直接引用基础色。
 - 只有颜色选择器色相区、图片查看器遮罩等“本身就是光谱/物理覆盖层”的地方允许写字面色，由测试白名单约束。
 - 语义 token 在 light 和 dark 必须成对声明；组件主题里引用的每个语义 token 在两种主题下都必须可解析。
+- `spacing` / `motion` / `z-index` 是新增的基础 token：新建组件或重构旧组件时优先使用，旧组件的字面量会渐进迁移；覆盖层目前仍由 JS 的 `nextLayerZ()` 分配层级。
 
 ## 切换主题
 
@@ -37,21 +41,52 @@ document.documentElement.classList.add('dark')
 document.documentElement.classList.remove('dark')
 ```
 
-`useTheme` 是可选的便利封装。它会在 `onMounted` 后读取存储和系统偏好，只负责增删 `dark` class：
+`useTheme` 是可选的便利封装。它负责读取存储和系统偏好并增删 `dark` class：
 
 ```vue
 <script setup lang="ts">
 import { useTheme } from '@universe-ui/vue'
 
-const { mode, setMode } = useTheme()
+const { mode, setMode } = useTheme({
+  storageKey: 'app-theme', // 默认 vitepress-theme-appearance
+  initialMode: 'auto', // 没有存储值时使用
+})
 </script>
 ```
 
+选项：
+
+| 选项 | 默认值 | 说明 |
+| --- | --- | --- |
+| `storageKey` | `vitepress-theme-appearance` | `localStorage` 中保存模式的 key；组件库默认值只是文档站约定，业务应用建议传入自己的 key |
+| `initialMode` | `'auto'` | 没有存储值时的初始模式 |
+| `target` | `document.documentElement` | 接收 `dark` class 的元素 getter，可把主题限定在某个容器，不触碰 `<html>` |
+
 注意：
 
-- `useTheme` 的存储键目前是 `vitepress-theme-appearance`，这是文档站约定，不是组件运行时依赖。
-- `useTheme` 在 `onMounted` 后才应用主题，SSR 场景可能先闪一次浅色；对首屏要求严格的应用应在 HTML 中内联脚本提前设置 `html.dark`，或自己管理 class，不使用 `useTheme`。
+- `useTheme` 在客户端 setup 阶段就会读取存储并应用 class，CSR 首屏不会先渲染浅色再切换；SSR 仍然需要在 HTML 中内联脚本提前设置 `html.dark`，否则首屏 HTML 是浅色。
+- 每次调用 `useTheme` 返回独立的状态实例；同一标签页里多个实例可通过 `storage` 事件同步，服务端和隐私模式下存储不可用时自动降级为内存状态。
 - 需要只影响局部区域时，可以在某个容器上写 `.dark`，变量会从该容器向下继承；注意组件通过 `Teleport` 渲染的弹层位于 `body` 下，仍然读取 `html.dark`。
+
+## ConfigProvider 主题作用域
+
+`ConfigProvider` 在原有尺寸、密度、locale 之外，支持通过 `tokens` 和 `dark` 做局部主题：
+
+```vue
+<ConfigProvider
+  :tokens="{ 'color-brand': '#1456f0', 'border-radius': '10px' }"
+  dark
+>
+  <Button>深色作用域按钮</Button>
+</ConfigProvider>
+```
+
+- `tokens` 的 key 可以是完整的 `--ud-*` 变量名，也可以省略 `--ud-` 前缀（如 `color-brand` → `--ud-color-brand`）；值以内联 CSS 变量应用到作用域包裹元素。
+- `dark` 为 `true` 时给包裹元素添加 `.dark` class，后代组件读取深色变量；嵌套 `ConfigProvider` 的 `tokens` 按层合并，`dark` 会向子级继承。
+- 只有传入 `tokens` 或 `dark` 时才会渲染 `<div class="ud-config-provider">` 包裹插槽；不传时仍不产生额外 DOM。
+- 限制：受作用域包裹的 CSS 变量不会影响 `Teleport` 到 `body` 的弹层（Dialog、Dropdown 等）；`dark` 作用域内的 `tokens` 不会提供“强制浅色”重置，嵌套时请只在需要深色的子树使用 `dark`。
+
+`tokens` 适合做小范围覆盖；全局品牌换色仍建议直接覆盖 `:root` / `.dark` 的语义 token。
 
 ## 覆盖 token
 
@@ -94,7 +129,7 @@ const { mode, setMode } = useTheme()
 
 ## 约束与测试
 
-- 语义 token 在 light/dark 都必须有值；`pnpm test` 会检查 parity。
-- 正文、次要文字、占位符、图标和 focus ring 有对比度下限。
+- 语义 token 在 light/dark 都必须有值；`pnpm test` 会检查 parity 与 `.dark` 不能出现孤立新增 token。
+- 正文、次要文字、占位符、图标、focus ring、状态文字与 tag 色板有对比度下限检查。
 - `--ud-color-white-a*`、头像/评分等装饰色是跨主题常量，已列入测试白名单。
-- 运行时换肤目前只支持 `.dark` 全局切换与 CSS 变量覆盖；`ConfigProvider` 负责尺寸、密度和 locale，不负责主题，也不支持局部 token 注入。
+- 运行时换肤支持 `.dark` 全局切换、CSS 变量覆盖和 `ConfigProvider` 的 `tokens` / `dark` 局部作用域；`ConfigProvider` 不处理 `Teleport` 到 `body` 的弹层主题。

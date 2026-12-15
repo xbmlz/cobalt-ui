@@ -23,7 +23,7 @@ import { ConfigProvider } from '@universe-ui/vue'
 </template>
 ```
 
-`ConfigProvider` 本身不渲染额外 DOM，只把配置提供给插槽里的组件。
+`ConfigProvider` 默认不渲染额外 DOM，只把配置提供给插槽里的组件；传入 `tokens` 或 `dark` 做局部主题时，会渲染一个 `.ud-config-provider` 包裹元素（见 [主题与 Token](/guide/theming)）。
 
 ## 全局尺寸
 
@@ -293,3 +293,20 @@ interface ComponentDefaults {
 
 type ComponentConfig = Partial<Record<ComponentName, ComponentDefaults>>
 ```
+
+## 主题 Token 与局部深色
+
+`ConfigProvider` 支持通过 `tokens` 和 `dark` 做局部主题，详见 [主题与 Token](/guide/theming)：
+
+```vue
+<ConfigProvider
+  :tokens="{ 'color-brand': '#1456f0' }"
+  dark
+>
+  <Button>保存</Button>
+</ConfigProvider>
+```
+
+- `tokens` 的 key 可写 `--ud-color-brand` 或简写 `color-brand`，会以内联 CSS 变量应用在包裹元素上。
+- `dark` 为 `true` 时给包裹元素添加 `.dark` class，后代组件使用深色变量；嵌套时 `tokens` 合并、`dark` 继承。
+- 数据弹层通过 `Teleport` 渲染到 `body`，不继承局部作用域的变量；全局换肤请覆盖 `:root` / `.dark`。

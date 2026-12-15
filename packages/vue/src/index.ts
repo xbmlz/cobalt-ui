@@ -139,4 +139,4 @@ export type {
   SizeInput,
 } from './config'
 export { resolveTheme, THEME_STORAGE_KEY, useTheme } from './internal/theme'
-export type { ThemeMode } from './internal/theme'
+export type { ThemeMode, UseThemeOptions } from './internal/theme'

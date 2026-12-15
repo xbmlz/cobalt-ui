@@ -65,3 +65,67 @@ describe('useTheme', () => {
     wrapper.unmount()
   })
 })
+
+describe('useTheme options', () => {
+  function mountWithTheme(options: Parameters<typeof useTheme>[0]) {
+    const HostWithTheme = defineComponent({
+      setup() {
+        const theme = useTheme(options)
+        return () => h('div', {
+          'class': 'probe',
+          'data-mode': theme.mode.value,
+          'onClick': () => theme.toggle(),
+        })
+      },
+    })
+    return mount(HostWithTheme)
+  }
+
+  it('uses a custom storage key', async () => {
+    localStorage.setItem('app-theme', 'dark')
+    const wrapper = mountWithTheme({ storageKey: 'app-theme' })
+    await nextTick()
+    expect(wrapper.find('.probe').attributes('data-mode')).toBe('dark')
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+    await wrapper.find('.probe').trigger('click')
+    expect(localStorage.getItem('app-theme')).toBe('light')
+    wrapper.unmount()
+  })
+
+  it('falls back to initialMode when nothing is stored', async () => {
+    const wrapper = mountWithTheme({ initialMode: 'dark' })
+    await nextTick()
+    expect(wrapper.find('.probe').attributes('data-mode')).toBe('dark')
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('applies the class to a custom target and leaves html untouched', async () => {
+    const target = document.createElement('div')
+    document.body.appendChild(target)
+    const wrapper = mountWithTheme({
+      initialMode: 'dark',
+      target: () => target,
+    })
+    await nextTick()
+    expect(target.classList.contains('dark')).toBe(true)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
+    await wrapper.find('.probe').trigger('click')
+    expect(target.classList.contains('dark')).toBe(false)
+    wrapper.unmount()
+    target.remove()
+  })
+
+  it('syncs the mode from a storage event', async () => {
+    const wrapper = mountWithTheme({})
+    await nextTick()
+    window.dispatchEvent(new StorageEvent('storage', {
+      key: THEME_STORAGE_KEY,
+      newValue: 'dark',
+    }))
+    await nextTick()
+    expect(wrapper.find('.probe').attributes('data-mode')).toBe('dark')
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+    wrapper.unmount()
+  })
+})
