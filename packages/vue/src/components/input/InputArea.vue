@@ -164,7 +164,7 @@ defineExpose({ focus })
         :aria-invalid="invalid || undefined"
         :aria-describedby="message ? `${fieldId}-message` : undefined"
         @input="onInput"
-        @change="emit('change', model.value)"
+        @change="emit('change', model)"
       />
       <span
         v-if="maxlength != null"
