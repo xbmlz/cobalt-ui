@@ -1,7 +1,12 @@
 // @vitest-environment jsdom
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import Anchor from './Anchor.vue'
+
+afterEach(() => {
+  document.body.innerHTML = ''
+  vi.restoreAllMocks()
+})
 
 const items = [
   { key: 'intro', label: '介绍' },
@@ -31,5 +36,21 @@ describe('anchor', () => {
     const sub = wrapper.findAll('.ud-anchor__link')[2]!
     expect(sub.classes()).toContain('ud-anchor__link--sub')
     expect(sub.attributes('style')).toContain('--ud-anchor-depth: 1')
+  })
+
+  it('scrolls to the section and marks the clicked link as current', async () => {
+    for (const key of ['intro', 'usage', 'basic']) {
+      const section = document.createElement('section')
+      section.id = key
+      document.body.appendChild(section)
+    }
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    const wrapper = mount(Anchor, {
+      props: { items },
+    })
+    const links = wrapper.findAll('.ud-anchor__link')
+    await links[1]!.trigger('click')
+    expect(scrollTo).toHaveBeenCalled()
+    expect(wrapper.findAll('.ud-anchor__link')[1]!.attributes('aria-current')).toBe('true')
   })
 })
