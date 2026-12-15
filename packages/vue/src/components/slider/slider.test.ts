@@ -23,6 +23,27 @@ describe('slider', () => {
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([20])
   })
 
+  it('picks a value from a click on the track', async () => {
+    const wrapper = mountSlider()
+    const track = wrapper.find('.ud-slider__track')
+    Object.defineProperty(track.element, 'getBoundingClientRect', {
+      value: () => ({
+        left: 0,
+        top: 0,
+        right: 100,
+        bottom: 10,
+        width: 100,
+        height: 10,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      }),
+      configurable: true,
+    })
+    await track.trigger('pointerdown', { button: 0, clientX: 50, clientY: 5 })
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([50])
+  })
+
   it('clamps at the bounds without emitting a duplicate value', async () => {
     const wrapper = mountSlider({ modelValue: 100 })
     await wrapper.find('[role="slider"]').trigger('keydown', { key: 'ArrowRight' })
