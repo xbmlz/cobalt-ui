@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { h } from 'vue'
+import { h, nextTick } from 'vue'
 import Dropdown from './Dropdown.vue'
 import DropdownItem from './DropdownItem.vue'
 
@@ -72,6 +72,23 @@ describe('dropdown', () => {
     expect(document.body.querySelector('.ud-dropdown__menu')).toBeTruthy()
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     await vi.advanceTimersByTimeAsync(0)
+    expect(document.body.querySelector('.ud-dropdown__menu')).toBeNull()
+  })
+
+  it('toggles the menu on click when the trigger is click', async () => {
+    const wrapper = mount(Dropdown, {
+      props: { trigger: 'click' },
+      slots: {
+        default: '<button class="trigger">更多</button>',
+        menu: () => h(DropdownItem, { command: 'a' }, () => '编辑'),
+      },
+    })
+    const root = wrapper.find('.ud-dropdown-ref')
+    await root.trigger('click')
+    await nextTick()
+    expect(document.body.querySelector('.ud-dropdown__menu')).toBeTruthy()
+    await root.trigger('click')
+    await nextTick()
     expect(document.body.querySelector('.ud-dropdown__menu')).toBeNull()
   })
 })
