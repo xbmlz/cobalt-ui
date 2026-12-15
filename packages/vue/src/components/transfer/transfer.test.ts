@@ -94,4 +94,14 @@ describe('transfer', () => {
       ['rd'],
     ])
   })
+
+  it('filters the left list by the search query', async () => {
+    const wrapper = mountTransfer({ searchable: true })
+    const search = wrapper.find('.ud-transfer__search-input')
+    expect(search.exists()).toBe(true)
+    await search.setValue('短')
+    const rows = wrapper.findAll('.ud-transfer__list .ud-transfer__row')
+    expect(rows).toHaveLength(1)
+    expect(rows[0]!.text()).toContain('短信')
+  })
 })
