@@ -81,4 +81,41 @@ describe('cascader', () => {
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['xihu'])
     expect(document.body.querySelector('.ud-cascader__panel')).toBeNull()
   })
+
+  it('checks a whole subtree in multiple mode', async () => {
+    const selectable = [
+      {
+        value: 'zhejiang',
+        label: '浙江省',
+        children: [
+          {
+            value: 'hangzhou',
+            label: '杭州市',
+            children: [
+              { value: 'xihu', label: '西湖区' },
+              { value: 'binjiang', label: '滨江区' },
+            ],
+          },
+        ],
+      },
+    ]
+    const wrapper = mount(Cascader, {
+      props: {
+        options: selectable,
+        modelValue: [],
+        multiple: true,
+        changeOnSelect: true,
+      },
+    })
+    await openPanel(wrapper)
+    const parent = optionsInPanel().find(option => option.textContent?.includes('浙江省'))!
+    const check = parent.querySelector<HTMLElement>('.ud-cascader__check')
+    expect(check).toBeTruthy()
+    check!.click()
+    await nextTick()
+    const latest = wrapper.emitted('update:modelValue')?.at(-1)?.[0] as string[]
+    expect(latest).toContain('xihu')
+    expect(latest).toContain('binjiang')
+    expect(latest).toContain('zhejiang')
+  })
 })
