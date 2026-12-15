@@ -64,4 +64,33 @@ describe('upload', () => {
     expect(latest[0]!.status).toBe('error')
     expect(latest[0]!.error).toContain('File exceeds')
   })
+
+  it('removes a file from the list', async () => {
+    const wrapper = mountUpload({
+      modelValue: [
+        {
+          uid: 'upload-1',
+          name: 'a.txt',
+          size: 8,
+          status: 'ready',
+          percent: 0,
+        },
+      ],
+    })
+    const remove = wrapper.find('.ud-upload__remove')
+    expect(remove.exists()).toBe(true)
+    await remove.trigger('click')
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([
+      [],
+    ])
+  })
+
+  it('ignores chosen files while disabled', async () => {
+    const wrapper = mountUpload({ disabled: true })
+    expect((wrapper.find('.ud-upload__input').element as HTMLInputElement).disabled).toBe(true)
+    await choose(wrapper, [
+      makeFile('a.txt'),
+    ])
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  })
 })
