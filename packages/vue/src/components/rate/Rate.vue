@@ -131,10 +131,10 @@ function fillPercent(index: number) {
       class="ud-rate__stars"
       role="radiogroup"
       :aria-label="resolvedLabel"
-      :aria-required="required || undefined"
-      :aria-invalid="error || undefined"
+      :aria-required="required ? 'true' : undefined"
+      :aria-invalid="error ? 'true' : undefined"
       :aria-describedby="message ? messageId : undefined"
-      :aria-disabled="disabled || undefined"
+      :aria-disabled="disabled ? 'true' : undefined"
     >
       <span
         v-for="index in items"
