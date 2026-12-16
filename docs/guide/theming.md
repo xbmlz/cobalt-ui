@@ -123,9 +123,10 @@ const { mode, setMode } = useTheme({
 ## Dark theme 状态
 
 - `.dark` 的值目前是**推导值**，官方公开设计稿只有浅色模式；定稿前不应把它当作最终设计规范。
-- 深色中性色（背景、描边、填充、遮罩）参考了同为字节系的 Arco Design dark palette；品牌蓝仍沿用 Feishu 的 `#1456F0`，品牌浅底改为基于 `rgb(20 86 240 / n%)` 的 alpha 值。
+- 深色中性色（背景、描边、填充、遮罩）参考了同为字节系的 Arco Design dark palette；描边对比度按 Element Plus / Ant Design 的深色值提高到 `#424242`，tooltip 反色气泡改为 `#373739`，品牌蓝仍沿用 Feishu 的 `#1456F0`，品牌浅底改为基于 `rgb(20 86 240 / n%)` 的 alpha 值。
+- 阴影改为“alpha 步进变量”：light 定义 `--ud-shadow-a2…a24`，dark 统一乘以 3，避免在深色上重复铺一遍阴影定义。
 - 已经保障的部分：语义 token 明暗 parity、组件引用的 token 在明暗都能解析、正文/次要文字/占位符/图标/品牌文字/focus ring/状态文字等关键前景与 `bg-surface`（或 `bg-1`）的对比度下限、标签色板 option 文字对比度、dark 下 tag 主文字对比度、基础色与反馈色不在 `.dark` 中孤立新增。
-- 已知缺口：浅色主题下部分 tag 主文字（如 yellow / orange / red）对比度低于 4.5；浅色功能文字（success / warning / danger）在 `bg-surface` 上低于 4.5；dark 阴影透明度未针对深色表面重新校准；brand 的 hover / pressed 仍沿用浅色蓝阶；Arco 对齐只覆盖基础 token，组件级深色特化尚未逐个复核。这些需要在设计评审后调整 token 值。
+- 已知缺口：浅色主题下部分 tag 主文字（如 yellow / orange / red）对比度低于 4.5；浅色功能文字（success / warning / danger）在 `bg-surface` 上低于 4.5；brand 的 hover / pressed 仍沿用浅色蓝阶；Arco 对齐只覆盖基础 token，组件级深色特化尚未逐个复核。这些需要在设计评审后调整 token 值。
 - 阴影 token 的颜色在 `shadow.css` 的 `.dark` 中改为深色底，但各档 alpha 仍是浅色推导值。
 
 ## 约束与测试

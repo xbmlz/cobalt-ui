@@ -284,16 +284,16 @@
   --ud-color-bg-elevated: #313132;
   --ud-color-bg-white: var(--ud-color-bg-surface);
   --ud-color-white: #ffffff;
-  --ud-color-bg-inverse: #f5f6f7;
-  --ud-color-text-on-inverse: #1f2329;
+  --ud-color-bg-inverse: #373739;
+  --ud-color-text-on-inverse: #f0f2f5;
 
   /* Borders and fills */
-  --ud-color-border: #333335;
+  --ud-color-border: #424242;
   --ud-color-border-card: #3a3a3c;
-  --ud-color-border-strong: #4e5969;
+  --ud-color-border-strong: #5f5f60;
   /* Dark has no figure to sample; this stays above the surface so an idle rate
    * star is still visible instead of following the light ramp literally. */
-  --ud-color-border-muted: #2c2c2e;
+  --ud-color-border-muted: #2e2e30;
   --ud-color-fill-disabled: rgb(255 255 255 / 4%);
   --ud-color-fill-hover: rgb(255 255 255 / 8%);
   --ud-color-fill-secondary: rgb(255 255 255 / 8%);

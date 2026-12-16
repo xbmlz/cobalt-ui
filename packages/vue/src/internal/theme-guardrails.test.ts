@@ -398,3 +398,54 @@ describe('token parity extras', () => {
     ].filter(name => !root.has(name))).toEqual([])
   })
 })
+
+describe('dark surface details', () => {
+  const shadowRoot = readBlock(shadowCss, ':root')
+  const shadowDark = readBlock(shadowCss, '.dark')
+  const darkVars = new Map([
+    ...root,
+    ...dark,
+  ])
+
+  function ratio(fg: string, bg: string, vars: Map<string, string>) {
+    return contrast(
+      parseColor(resolveVar(fg, vars)),
+      parseColor(resolveVar(bg, vars)),
+    )
+  }
+
+  it('keeps tooltip text readable in both themes', () => {
+    expect(ratio('--ud-color-text-on-inverse', '--ud-color-bg-inverse', root)).toBeGreaterThanOrEqual(4.5)
+    expect(ratio('--ud-color-text-on-inverse', '--ud-color-bg-inverse', darkVars)).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('keeps borders distinguishable from their surface', () => {
+    expect(ratio('--ud-color-border', '--ud-color-bg-surface', root)).toBeGreaterThanOrEqual(1.4)
+    expect(ratio('--ud-color-border', '--ud-color-bg-surface', darkVars)).toBeGreaterThanOrEqual(1.4)
+    expect(ratio('--ud-color-border-strong', '--ud-color-bg-surface', darkVars)).toBeGreaterThanOrEqual(2)
+  })
+
+  it('strengthens every shadow alpha step in dark', () => {
+    const alphas = [
+      ...shadowRoot.keys(),
+    ].filter(name => name.startsWith('--ud-shadow-a'))
+    expect(alphas.length).toBeGreaterThan(0)
+    const failures: string[] = []
+    for (const name of alphas) {
+      const light = Number.parseFloat(shadowRoot.get(name) ?? '0')
+      const darkValue = shadowDark.get(name)
+      if (!darkValue) {
+        failures.push(`${name} missing in .dark`)
+        continue
+      }
+      const darkAlpha = Number.parseFloat(darkValue)
+      if (darkAlpha <= light)
+        failures.push(`${name}: ${darkAlpha} <= ${light}`)
+    }
+    expect(failures).toEqual([])
+  })
+
+  it('composes shadows through alpha tokens instead of literal percentages', () => {
+    expect(shadowCss).not.toMatch(/rgb\(var\(--ud-shadow-(?:brand-)?rgb\) \/ \d+%\)/)
+  })
+})
