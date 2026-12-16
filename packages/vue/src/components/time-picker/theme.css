@@ -11,7 +11,7 @@
   --ud-time-picker-color: var(--ud-color-text);
   --ud-time-picker-placeholder: var(--ud-color-text-placeholder);
   --ud-time-picker-icon-color: var(--ud-color-text-secondary);
-  --ud-time-picker-icon-size: 16px;
+  --ud-time-picker-icon-size: var(--ud-icon-size-xs);
   --ud-time-picker-clear-size: 12px;
   --ud-time-picker-font-size: var(--ud-font-size-body);
   --ud-time-picker-line-height: var(--ud-line-body);
@@ -54,7 +54,7 @@
 
 .ud-time-picker--lg {
   --ud-time-picker-height: var(--ud-control-height-lg);
-  --ud-time-picker-icon-size: 20px;
+  --ud-time-picker-icon-size: var(--ud-icon-size-sm);
   --ud-time-picker-clear-size: 15px;
   --ud-time-picker-font-size: var(--ud-font-size-h4);
   --ud-time-picker-line-height: var(--ud-line-h4);

@@ -11,7 +11,7 @@
   --ud-date-picker-color: var(--ud-color-text);
   --ud-date-picker-placeholder: var(--ud-color-text-placeholder);
   --ud-date-picker-icon-color: var(--ud-color-text-secondary);
-  --ud-date-picker-icon-size: 16px;
+  --ud-date-picker-icon-size: var(--ud-icon-size-xs);
   --ud-date-picker-clear-size: 12px;
   --ud-date-picker-font-size: var(--ud-font-size-body);
   --ud-date-picker-line-height: var(--ud-line-body);
@@ -44,7 +44,7 @@
 
 .ud-date-picker--lg {
   --ud-date-picker-height: var(--ud-control-height-lg);
-  --ud-date-picker-icon-size: 20px;
+  --ud-date-picker-icon-size: var(--ud-icon-size-sm);
   --ud-date-picker-clear-size: 15px;
   --ud-date-picker-font-size: var(--ud-font-size-h4);
   --ud-date-picker-line-height: var(--ud-line-h4);

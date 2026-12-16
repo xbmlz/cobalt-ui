@@ -17,7 +17,7 @@
   --ud-input-required-color: var(--ud-color-danger);
   --ud-input-affix-gap: 8px;
   --ud-input-affix-text-gap: 8px;
-  --ud-input-icon-size: 16px;
+  --ud-input-icon-size: var(--ud-icon-size-xs);
   --ud-input-addon-min-width: 70px;
   --ud-input-addon-max-width: 300px;
   --ud-input-field-min-width: 120px;
@@ -64,7 +64,7 @@
   --ud-input-height: var(--ud-control-height-lg);
   --ud-input-font-size: var(--ud-font-size-h4);
   --ud-input-line-height: var(--ud-line-h4);
-  --ud-input-icon-size: 20px;
+  --ud-input-icon-size: var(--ud-icon-size-sm);
   --ud-input-affix-text-gap: 4px;
   --ud-input-clear-size: 15px;
 }

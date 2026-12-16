@@ -67,7 +67,7 @@
   --ud-tag-gap: 4px;
   --ud-tag-font-size: var(--ud-font-size-h4);
   --ud-tag-line-height: var(--ud-line-h4);
-  --ud-tag-icon-size: 16px;
+  --ud-tag-icon-size: var(--ud-icon-size-xs);
   --ud-tag-close-size: 14px;
 }
 

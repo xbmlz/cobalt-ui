@@ -512,3 +512,16 @@ describe('base token adoption', () => {
     expect(violations).toEqual([])
   })
 })
+
+describe('icon token adoption', () => {
+  it('uses icon-size tokens for standard icon sizes', () => {
+    const violations: string[] = []
+    for (const file of themeFiles()) {
+      for (const line of readFileSync(file, 'utf8').split('\n')) {
+        if (/^\s*--ud-[a-z-]+-icon-size: (?:16|20|24|32)px;/.test(line))
+          violations.push(`${file}: ${line.trim()}`)
+      }
+    }
+    expect(violations).toEqual([])
+  })
+})

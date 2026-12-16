@@ -13,7 +13,7 @@
   --ud-stepper-height: var(--ud-control-height-md);
   --ud-stepper-btn-width: 40px;
   --ud-stepper-radius: var(--ud-radius-s);
-  --ud-stepper-icon-size: 16px;
+  --ud-stepper-icon-size: var(--ud-icon-size-xs);
   --ud-stepper-font-size: var(--ud-font-size-body);
   --ud-stepper-line-height: var(--ud-line-body);
   --ud-stepper-bg: var(--ud-color-bg-white);

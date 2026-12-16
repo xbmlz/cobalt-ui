@@ -14,7 +14,7 @@
   --ud-button-border-color: transparent;
   --ud-button-focus-ring: var(--ud-color-focus-ring);
   --ud-button-spinner-color: currentColor;
-  --ud-button-icon-size: 16px;
+  --ud-button-icon-size: var(--ud-icon-size-xs);
   --ud-button-gap: 6px;
 
   box-sizing: border-box;
@@ -68,13 +68,13 @@
 .ud-button--xl {
   --ud-button-height: var(--ud-control-height-xl);
   --ud-button-padding-inline: var(--ud-space-5);
-  --ud-button-icon-size: 20px;
+  --ud-button-icon-size: var(--ud-icon-size-sm);
 }
 
 .ud-button--lg {
   --ud-button-height: var(--ud-control-height-lg);
   --ud-button-padding-inline: var(--ud-space-5);
-  --ud-button-icon-size: 20px;
+  --ud-button-icon-size: var(--ud-icon-size-sm);
 }
 
 .ud-button--md {

@@ -15,6 +15,8 @@ Token 源码在 `packages/tokens/src/`，通过 `@universe-ui/tokens` 导入：
 | `spacing.css` | 2px 网格间距（`--ud-space-0…10`）与控件高度（`--ud-control-height-xs…xl`） |
 | `motion.css` | 过渡时长（fast/base/slow）与缓动曲线 |
 | `z-index.css` | 层叠基准（dropdown / popover / overlay / modal / toast / tooltip） |
+| `icon.css` | 图标输出尺寸、描边宽度与 24px 栅格活动区域 |
+| `border.css` | 1px / 0.5px 描边宽度 |
 | `tailwind.css` | Tailwind v4 的少量别名映射 |
 
 在颜色上分为三层，组件样式按层引用：
@@ -34,7 +36,7 @@ Token 源码在 `packages/tokens/src/`，通过 `@universe-ui/tokens` 导入：
 
 ### 接入进度
 
-- Button、Input、Select、Cascader、DatePicker、TimePicker、TreeSelect、ColorPicker、Stepper、Tabs、Tag 等组件的标准高度与内边距已接入 `--ud-control-height-*` 与 `--ud-space-*`；icon-only 的 36px / 20px 等设计特例仍保留专属值，不强行套控件高度。
+- Button、Input、Select、Cascader、DatePicker、TimePicker、TreeSelect、ColorPicker、Stepper、Tabs、Tag 等组件的标准高度与内边距已接入 `--ud-control-height-*` 与 `--ud-space-*`；16/20/24/32px 的图标尺寸已接入 `--ud-icon-size-*`。icon-only 的 36px / 20px 等设计特例，以及 14px / 12px 等不在图标输出尺寸内的值，仍保留专属值。
 - 组件过渡时长已接入 `--ud-motion-duration-fast/base/slow/slower`，缓动统一走 `--ud-motion-ease-default/out/in-out/linear`；Drawer 的 250ms 使用 `slower`。
 - spacing / motion 其他组件、以及 `z-index` token 仍是渐进迁移状态；`nextLayerZ()` 继续负责弹层层级。
 
@@ -60,6 +62,19 @@ Token 源码在 `packages/tokens/src/`，通过 `@universe-ui/tokens` 导入：
 | 最小辅助（label-sm） | 10/16/Regular | 10/16/Regular |
 
 移动端不是 desktop 的等比缩小：h4 和正文大辅助的字重与 PC 不同，`typography-guardrails.test.ts` 会按上面的规格逐项校验，避免把 PC 字重直接套到 mobile。
+
+## 图标与描边
+
+- 图标 token 来自 `design/design-language/icon.md`：输出尺寸 16/20/24/32（`--ud-icon-size-xs…lg`），24px 绘制栅格，线条 2px、面型 4px、复杂图标 1.5px，活动区域 22px + 1px 间隙。
+- 描边宽度来自 `design/design-language/style.md`：`--ud-border-width: 1px`，发丝线 `--ud-border-width-hairline: 0.5px`。
+- 圆角与阴影 token 也已对齐同一份样式规范（4/6/8/10/full 圆角，以及 2%–6% 的多层阴影）；组件里 `1px` 的 border 目前仍多为直接字面量，新增组件应优先使用 `--ud-border-width`。
+
+## 设计稿覆盖范围
+
+- 字体、色彩、图标、圆角、阴影、描边在 `design/design-language/` 里有明确的数值规范，token 已按这些值落地并有测试校验。
+- `layout.md` 只定义信息密度和对齐原则，没有给出间距数值阶梯；`spacing.css` 是工程推导的 2px 网格，不是设计稿原文。
+- `animation.md` 只定义时长/曲线的选择原则，没有给出具体毫秒数或 cubic-bezier；`motion.css` 的持续时间与缓动是工程值，不是设计稿原文。
+- 深色主题没有官方设计稿，当前按 Arco/EP/AntD 参考推导。
 
 ## 切换主题
 
