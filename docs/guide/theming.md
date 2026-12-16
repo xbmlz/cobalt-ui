@@ -17,7 +17,7 @@ Token 源码在 `packages/tokens/src/`，通过 `@universe-ui/tokens` 导入：
 | `z-index.css` | 层叠基准（dropdown / popover / overlay / modal / toast / tooltip） |
 | `icon.css` | 图标输出尺寸、描边宽度与 24px 栅格活动区域 |
 | `border.css` | 1px / 0.5px 描边宽度 |
-| `tailwind.css` | Tailwind v4 的少量别名映射 |
+| `tailwind.css` | 基础 token 的 Tailwind v4 映射（颜色、圆角、阴影、间距、字体、动效、描边、图标） |
 
 在颜色上分为三层，组件样式按层引用：
 
@@ -75,6 +75,21 @@ Token 源码在 `packages/tokens/src/`，通过 `@universe-ui/tokens` 导入：
 - `layout.md` 只定义信息密度和对齐原则，没有给出间距数值阶梯；`spacing.css` 是工程推导的 2px 网格，不是设计稿原文。
 - `animation.md` 只定义时长/曲线的选择原则，没有给出具体毫秒数或 cubic-bezier；`motion.css` 的持续时间与缓动是工程值，不是设计稿原文。
 - 深色主题没有官方设计稿，当前按 Arco/EP/AntD 参考推导。
+
+## TypeScript 与 Tailwind
+
+Token 同时提供 TypeScript 映射，避免消费者靠字符串记忆变量名：
+
+```ts
+import { cssVar, tokens } from '@universe-ui/tokens/tokens'
+
+cssVar('color-brand') // 'var(--ud-color-brand)'
+tokens['radius-m'] // 'var(--ud-radius-m)'
+```
+
+该映射由 `pnpm tokens:types` 生成，导出所有公开 token（内部的 shadow rgb / alpha 变量除外）。
+
+Tailwind v4 可以直接导入 `@universe-ui/tokens/tailwind.css`，获得 `bg-ud-bg-surface`、`text-ud-text-secondary`、`rounded-ud-m`、`shadow-ud-down-s3`、`p-ud-4`、`text-ud-body`、`duration-ud-base`、`ease-ud-standard` 等基础映射。组件主题不依赖 Tailwind。
 
 ## 切换主题
 

@@ -16,7 +16,8 @@
     "docs:preview": "pnpm --filter @universe-ui/docs preview",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots",
-    "tokens:docs": "node scripts/generate-component-tokens.mjs"
+    "tokens:docs": "node scripts/generate-component-tokens.mjs",
+    "tokens:types": "node scripts/generate-token-types.mjs"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
