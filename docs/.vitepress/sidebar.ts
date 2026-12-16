@@ -14,6 +14,7 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: '安装', link: '/guide/installation' },
         { text: '主题与 Dark Mode', link: '/guide/theming' },
         { text: '全局配置与国际化', link: '/guide/config' },
+        { text: '组件 Token 参考', link: '/guide/component-tokens' },
       ],
     },
   ],

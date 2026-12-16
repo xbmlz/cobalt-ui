@@ -15,7 +15,8 @@
     "docs:build": "pnpm --filter @universe-ui/docs build",
     "docs:preview": "pnpm --filter @universe-ui/docs preview",
     "test:visual": "playwright test",
-    "test:visual:update": "playwright test --update-snapshots"
+    "test:visual:update": "playwright test --update-snapshots",
+    "tokens:docs": "node scripts/generate-component-tokens.mjs"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
