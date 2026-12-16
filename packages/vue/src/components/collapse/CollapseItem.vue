@@ -7,7 +7,7 @@ import ParkIcon from '../../internal/park-icon.vue'
 import Spin from '../spin/Spin.vue'
 import { COLLAPSE_KEY } from './context'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   name: CollapseName
   title?: string
   disabled?: boolean
@@ -23,7 +23,9 @@ const props = defineProps<{
   hitArea?: CollapseHitArea
   /** Nested-table selected wash (B500*8%). Only with row hit area. */
   selected?: boolean
-}>()
+}>(), {
+  allowCollapse: true,
+})
 
 const collapse = inject(COLLAPSE_KEY)
 const locale = useLocale()
