@@ -79,7 +79,7 @@
   background: var(--ud-switch-knob-bg);
   box-shadow: var(--ud-switch-knob-shadow);
   /* Motion duration is unspecified (inferred). */
-  transition: left 0.2s ease;
+  transition: left var(--ud-motion-duration-base) var(--ud-motion-ease-default);
 }
 
 .ud-switch--checked {

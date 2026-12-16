@@ -68,7 +68,7 @@
   justify-content: center;
   font-size: var(--ud-rate-icon);
   line-height: 0;
-  transition: font-size 0.2s ease;
+  transition: font-size var(--ud-motion-duration-base) var(--ud-motion-ease-default);
 }
 
 .ud-rate__icon--base {

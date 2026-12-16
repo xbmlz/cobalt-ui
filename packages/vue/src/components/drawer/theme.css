@@ -72,7 +72,7 @@
 
 .ud-drawer-enter-active .ud-drawer--overlay,
 .ud-drawer-leave-active .ud-drawer--overlay {
-  transition: transform 0.25s ease-out;
+  transition: transform var(--ud-motion-duration-slower) var(--ud-motion-ease-out);
 }
 
 .ud-drawer-enter-from .ud-drawer--overlay,
@@ -82,7 +82,7 @@
 
 .ud-drawer-enter-active .ud-drawer-mask,
 .ud-drawer-leave-active .ud-drawer-mask {
-  transition: opacity 0.25s ease-out;
+  transition: opacity var(--ud-motion-duration-slower) var(--ud-motion-ease-out);
 }
 
 .ud-drawer-enter-from .ud-drawer-mask,

@@ -32,6 +32,12 @@ Token 源码在 `packages/tokens/src/`，通过 `@universe-ui/tokens` 导入：
 - 语义 token 在 light 和 dark 必须成对声明；组件主题里引用的每个语义 token 在两种主题下都必须可解析。
 - `spacing` / `motion` / `z-index` 是新增的基础 token：新建组件或重构旧组件时优先使用，旧组件的字面量会渐进迁移；覆盖层目前仍由 JS 的 `nextLayerZ()` 分配层级。
 
+### 接入进度
+
+- Button 已接入 `--ud-control-height-*`（高度）和 `--ud-space-*`（左右内边距 / 小尺寸间距）；icon-only 的 36px / 20px 特例仍是设计专属值，暂不强行套控件高度。
+- 组件过渡时长已接入 `--ud-motion-duration-fast/base/slow/slower`，缓动统一走 `--ud-motion-ease-default/out/in-out/linear`；Drawer 的 250ms 使用 `slower`。
+- spacing / motion 其他组件、以及 `z-index` token 仍是渐进迁移状态；`nextLayerZ()` 继续负责弹层层级。
+
 ## 切换主题
 
 核心就是给 `html` 加一个 `.dark` class。组件本身不依赖 VitePress 或任何应用框架，也不需要额外的主题 Provider：

@@ -162,8 +162,8 @@
 .ud-toast-enter-active,
 .ud-toast-leave-active {
   transition:
-    transform 0.2s ease-out,
-    opacity 0.2s ease-out;
+    transform var(--ud-motion-duration-base) var(--ud-motion-ease-out),
+    opacity var(--ud-motion-duration-base) var(--ud-motion-ease-out);
 }
 
 .ud-toast-enter-from,

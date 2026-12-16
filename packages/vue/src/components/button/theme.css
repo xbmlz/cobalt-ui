@@ -1,6 +1,6 @@
 .ud-button {
-  --ud-button-height: 32px;
-  --ud-button-padding-inline: 12px;
+  --ud-button-height: var(--ud-control-height-md);
+  --ud-button-padding-inline: var(--ud-space-4);
   --ud-button-radius: var(--ud-radius-s);
   --ud-button-font-size: var(--ud-font-size-body);
   --ud-button-line-height: var(--ud-line-body);
@@ -66,33 +66,33 @@
 }
 
 .ud-button--xl {
-  --ud-button-height: 48px;
-  --ud-button-padding-inline: 16px;
+  --ud-button-height: var(--ud-control-height-xl);
+  --ud-button-padding-inline: var(--ud-space-5);
   --ud-button-icon-size: 20px;
 }
 
 .ud-button--lg {
-  --ud-button-height: 40px;
-  --ud-button-padding-inline: 16px;
+  --ud-button-height: var(--ud-control-height-lg);
+  --ud-button-padding-inline: var(--ud-space-5);
   --ud-button-icon-size: 20px;
 }
 
 .ud-button--md {
-  --ud-button-height: 32px;
-  --ud-button-padding-inline: 12px;
+  --ud-button-height: var(--ud-control-height-md);
+  --ud-button-padding-inline: var(--ud-space-4);
 }
 
 .ud-button--sm {
-  --ud-button-height: 28px;
-  --ud-button-padding-inline: 8px;
-  --ud-button-gap: 4px;
+  --ud-button-height: var(--ud-control-height-sm);
+  --ud-button-padding-inline: var(--ud-space-3);
+  --ud-button-gap: var(--ud-space-2);
   --ud-button-icon-size: 14px;
 }
 
 .ud-button--xs {
-  --ud-button-height: 24px;
-  --ud-button-padding-inline: 8px;
-  --ud-button-gap: 4px;
+  --ud-button-height: var(--ud-control-height-xs);
+  --ud-button-padding-inline: var(--ud-space-3);
+  --ud-button-gap: var(--ud-space-2);
   --ud-button-icon-size: 14px;
 }
 
@@ -115,15 +115,15 @@
 }
 
 .ud-button--lg.ud-button--icon-only {
-  --ud-button-height: 32px;
+  --ud-button-height: var(--ud-control-height-md);
 }
 
 .ud-button--md.ud-button--icon-only {
-  --ud-button-height: 28px;
+  --ud-button-height: var(--ud-control-height-sm);
 }
 
 .ud-button--sm.ud-button--icon-only {
-  --ud-button-height: 24px;
+  --ud-button-height: var(--ud-control-height-xs);
 }
 
 .ud-button--xs.ud-button--icon-only {
@@ -148,11 +148,11 @@
 }
 
 .ud-button--float-lg {
-  --ud-button-height: 48px;
+  --ud-button-height: var(--ud-control-height-xl);
 }
 
 .ud-button--float-md {
-  --ud-button-height: 40px;
+  --ud-button-height: var(--ud-control-height-lg);
 }
 
 .ud-button--float-sm {

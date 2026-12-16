@@ -449,3 +449,42 @@ describe('dark surface details', () => {
     expect(shadowCss).not.toMatch(/rgb\(var\(--ud-shadow-(?:brand-)?rgb\) \/ \d+%\)/)
   })
 })
+
+describe('motion token adoption', () => {
+  const motionCss = readFileSync(new URL('../../../tokens/src/motion.css', import.meta.url), 'utf8')
+  const motionTokens = new Set(
+    [
+      ...motionCss.matchAll(/--(ud-motion-[a-z-]+):/g),
+    ].map(match => `--${match[1]}`),
+  )
+
+  it('does not hardcode tokenised transition timings in component themes', () => {
+    const violations: string[] = []
+    for (const file of themeFiles()) {
+      const source = readFileSync(file, 'utf8')
+      for (const block of source.matchAll(/transition:[^;]*;/g)) {
+        if (/0\.15s|0\.2s|0\.25s|0\.3s/.test(block[0]))
+          violations.push(`${file}: ${block[0].replace(/\s+/g, ' ').trim()}`)
+      }
+    }
+    expect(violations).toEqual([])
+  })
+
+  it('only references declared motion easing tokens', () => {
+    const problems = new Set<string>()
+    for (const file of themeFiles()) {
+      const source = readFileSync(file, 'utf8')
+      for (const match of source.matchAll(/var\((--ud-motion-ease-[a-z-]+)\)/g)) {
+        if (!motionTokens.has(match[1]))
+          problems.add(`${file}: ${match[1]}`)
+      }
+    }
+    expect([...problems]).toEqual([])
+  })
+
+  it('adopts control heights and spacing in Button', () => {
+    const button = readFileSync(fileURLToPath(new URL('../components/button/theme.css', import.meta.url)), 'utf8')
+    expect(button).toContain('var(--ud-control-height-md)')
+    expect(button).toContain('var(--ud-space-4)')
+  })
+})

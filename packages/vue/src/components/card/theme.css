@@ -103,7 +103,7 @@
 }
 
 .ud-card--hoverable {
-  transition: box-shadow 0.2s ease;
+  transition: box-shadow var(--ud-motion-duration-base) var(--ud-motion-ease-default);
 }
 
 /* card.md state table: hover and pressed lift the card to Shadow-M-down, a card that

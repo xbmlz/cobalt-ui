@@ -124,7 +124,7 @@
 /* Timing is unspecified (inferred, same as the other menus). */
 .ud-dropdown-enter-active,
 .ud-dropdown-leave-active {
-  transition: opacity 0.15s ease-out;
+  transition: opacity var(--ud-motion-duration-fast) var(--ud-motion-ease-out);
 }
 
 .ud-dropdown-enter-from,

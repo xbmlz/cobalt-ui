@@ -174,8 +174,8 @@
 .ud-notification-enter-active,
 .ud-notification-leave-active {
   transition:
-    transform 0.3s ease-out,
-    opacity 0.3s ease-out;
+    transform var(--ud-motion-duration-slow) var(--ud-motion-ease-out),
+    opacity var(--ud-motion-duration-slow) var(--ud-motion-ease-out);
 }
 
 .ud-notification-enter-from,

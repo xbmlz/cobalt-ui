@@ -35,7 +35,7 @@
 /* Timing is unspecified (inferred), matching the Element Plus dialog fade. */
 .ud-dialog-enter-active,
 .ud-dialog-leave-active {
-  transition: opacity 0.2s ease-out;
+  transition: opacity var(--ud-motion-duration-base) var(--ud-motion-ease-out);
 }
 
 .ud-dialog-enter-from,

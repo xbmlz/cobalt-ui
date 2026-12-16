@@ -421,7 +421,7 @@
 /* Timing is unspecified (inferred). */
 .ud-select-menu-enter-active,
 .ud-select-menu-leave-active {
-  transition: opacity 0.15s ease-out;
+  transition: opacity var(--ud-motion-duration-fast) var(--ud-motion-ease-out);
 }
 
 .ud-select-menu-enter-from,
