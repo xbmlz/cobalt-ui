@@ -141,3 +141,14 @@ const { mode, setMode } = useTheme({
 - 正文、次要文字、占位符、图标、focus ring、状态文字与 tag 色板有对比度下限检查。
 - `--ud-color-white-a*`、头像/评分等装饰色是跨主题常量，已列入测试白名单。
 - 运行时换肤支持 `.dark` 全局切换、CSS 变量覆盖和 `ConfigProvider` 的 `tokens` / `dark` 局部作用域；`ConfigProvider` 不处理 `Teleport` 到 `body` 的弹层主题。
+
+## 视觉回归
+
+深色主题的视觉回归使用 Playwright，复用本机 Chrome（`channel: 'chrome'`），不下载额外浏览器：
+
+```bash
+pnpm test:visual        # 对比基线
+pnpm test:visual:update # 更新基线
+```
+
+当前覆盖 Table、Dialog、Drawer、Dropdown 和 NavigationMenu 的文档页深色截图；基线随代码提交，因此截图差异会出现在 PR diff 里。由于字体渲染和平台差异，基线目前以本机环境为准，CI 接入前需要固定字体和浏览器版本。

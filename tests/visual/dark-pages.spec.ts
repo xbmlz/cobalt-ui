@@ -1,0 +1,23 @@
+import { expect, test } from '@playwright/test'
+
+const pages = [
+  ['table', '/components/table'],
+  ['dialog', '/components/dialog'],
+  ['drawer', '/components/drawer'],
+  ['dropdown', '/components/dropdown'],
+  ['navigation-menu', '/components/navigation-menu'],
+] as const
+
+for (const [name, path] of pages) {
+  test(`dark ${name}`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('vitepress-theme-appearance', 'dark'))
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.goto(path)
+    await page.evaluate(() => document.documentElement.classList.add('dark'))
+    await page.waitForTimeout(300)
+    await expect(page).toHaveScreenshot(`${name}.png`, {
+      animations: 'disabled',
+      maxDiffPixelRatio: 0.02,
+    })
+  })
+}
