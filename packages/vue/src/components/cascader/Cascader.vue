@@ -255,7 +255,7 @@ function toggleCheck(option: CascaderOption) {
   if (option.children?.length) {
     const checked = subtreeState(option, selectedValues.value) !== 'checked'
     const values = collectValues(option)
-    model.value = checked
+    const next = checked
       ? [
           ...new Set([
             ...selectedValues.value,
@@ -263,6 +263,8 @@ function toggleCheck(option: CascaderOption) {
           ]),
         ]
       : selectedValues.value.filter(value => !values.includes(value))
+    model.value = next
+    emit('change', next)
     return
   }
   toggleValue(option)
@@ -309,12 +311,11 @@ function removeValue(value: string) {
   if (resolvedDisabled.value || resolvedReadonly.value)
     return
   const option = findOptionPath(options, value)?.at(-1)
-  if (changeOnSelect && option?.children?.length) {
-    const values = collectValues(option)
-    model.value = selectedValues.value.filter(item => !values.includes(item))
-    return
-  }
-  model.value = selectedValues.value.filter(item => item !== value)
+  const next = changeOnSelect && option?.children?.length
+    ? selectedValues.value.filter(item => !collectValues(option).includes(item))
+    : selectedValues.value.filter(item => item !== value)
+  model.value = next
+  emit('change', next)
 }
 
 function clear(event: MouseEvent) {
@@ -360,8 +361,8 @@ function clear(event: MouseEvent) {
         role="combobox"
         :tabindex="resolvedDisabled ? -1 : 0"
         :aria-expanded="open"
-        :aria-disabled="resolvedDisabled || undefined"
-        :aria-invalid="resolvedError || undefined"
+        :aria-disabled="resolvedDisabled ? 'true' : undefined"
+        :aria-invalid="resolvedError ? 'true' : undefined"
         @click="toggle"
         @keydown.enter.prevent="toggle"
         @keydown.space.prevent="toggle"
