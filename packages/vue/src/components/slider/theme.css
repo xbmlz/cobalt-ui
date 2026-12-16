@@ -14,7 +14,7 @@
  * from the input scale.
  */
 .ud-slider {
-  --ud-slider-height: 32px;
+  --ud-slider-height: var(--ud-control-height-md);
   --ud-slider-rail: 4px;
   --ud-slider-thumb: 16px;
   --ud-slider-thumb-hit: 20px;

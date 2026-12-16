@@ -1,8 +1,8 @@
 .ud-date-picker {
-  --ud-date-picker-height: 32px;
+  --ud-date-picker-height: var(--ud-control-height-md);
   --ud-date-picker-min-width: 240px;
   --ud-date-picker-max-width: 600px;
-  --ud-date-picker-padding-inline: 12px;
+  --ud-date-picker-padding-inline: var(--ud-space-4);
   --ud-date-picker-radius: var(--ud-radius-s);
   --ud-date-picker-bg: var(--ud-color-bg-white);
   --ud-date-picker-border: var(--ud-color-border);
@@ -34,8 +34,8 @@
 }
 
 .ud-date-picker--sm {
-  --ud-date-picker-height: 28px;
-  --ud-date-picker-padding-inline: 8px;
+  --ud-date-picker-height: var(--ud-control-height-sm);
+  --ud-date-picker-padding-inline: var(--ud-space-3);
   --ud-date-picker-icon-size: 14px;
   --ud-date-picker-clear-size: 10.5px;
   --ud-date-picker-font-size: var(--ud-font-size-caption);
@@ -43,7 +43,7 @@
 }
 
 .ud-date-picker--lg {
-  --ud-date-picker-height: 40px;
+  --ud-date-picker-height: var(--ud-control-height-lg);
   --ud-date-picker-icon-size: 20px;
   --ud-date-picker-clear-size: 15px;
   --ud-date-picker-font-size: var(--ud-font-size-h4);
@@ -188,8 +188,8 @@
   --ud-date-picker-time-height: 309px;
   --ud-date-picker-footer-gap: 12px;
   --ud-date-picker-time-top-pad: 12px;
-  --ud-date-picker-time-option-height: 32px;
-  --ud-date-picker-time-label-height: 28px;
+  --ud-date-picker-time-option-height: var(--ud-control-height-md);
+  --ud-date-picker-time-label-height: var(--ud-control-height-sm);
   --ud-date-picker-time-scrollbar-inset: 3px;
   --ud-date-picker-time-list-pad-top: 8px;
   --ud-date-picker-time-option-pad: 12px;

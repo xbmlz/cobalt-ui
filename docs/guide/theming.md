@@ -34,7 +34,7 @@ Token 源码在 `packages/tokens/src/`，通过 `@universe-ui/tokens` 导入：
 
 ### 接入进度
 
-- Button 已接入 `--ud-control-height-*`（高度）和 `--ud-space-*`（左右内边距 / 小尺寸间距）；icon-only 的 36px / 20px 特例仍是设计专属值，暂不强行套控件高度。
+- Button、Input、Select、Cascader、DatePicker、TimePicker、TreeSelect、ColorPicker、Stepper、Tabs、Tag 等组件的标准高度与内边距已接入 `--ud-control-height-*` 与 `--ud-space-*`；icon-only 的 36px / 20px 等设计特例仍保留专属值，不强行套控件高度。
 - 组件过渡时长已接入 `--ud-motion-duration-fast/base/slow/slower`，缓动统一走 `--ud-motion-ease-default/out/in-out/linear`；Drawer 的 250ms 使用 `slower`。
 - spacing / motion 其他组件、以及 `z-index` token 仍是渐进迁移状态；`nextLayerZ()` 继续负责弹层层级。
 

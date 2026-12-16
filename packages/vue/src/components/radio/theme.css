@@ -141,7 +141,7 @@
 
 /* Button style. Size figure: the selected block is 24px tall for small and medium, 32px for large. Small has shorter ink, so 12px text. */
 .ud-radio-group--button {
-  --ud-radio-button-height: 24px;
+  --ud-radio-button-height: var(--ud-control-height-xs);
   --ud-radio-button-font: var(--ud-font-size-body);
   --ud-radio-button-line: var(--ud-line-body);
 
@@ -157,7 +157,7 @@
 }
 
 .ud-radio-group--button[data-size='lg'] {
-  --ud-radio-button-height: 32px;
+  --ud-radio-button-height: var(--ud-control-height-md);
 }
 
 .ud-radio--button {

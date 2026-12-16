@@ -52,7 +52,7 @@
 }
 
 .ud-tag--md {
-  --ud-tag-height: 24px;
+  --ud-tag-height: var(--ud-control-height-xs);
   --ud-tag-padding-inline: 6px;
   --ud-tag-gap: 4px;
   --ud-tag-font-size: var(--ud-font-size-body);
@@ -62,8 +62,8 @@
 }
 
 .ud-tag--lg {
-  --ud-tag-height: 32px;
-  --ud-tag-padding-inline: 8px;
+  --ud-tag-height: var(--ud-control-height-md);
+  --ud-tag-padding-inline: var(--ud-space-3);
   --ud-tag-gap: 4px;
   --ud-tag-font-size: var(--ud-font-size-h4);
   --ud-tag-line-height: var(--ud-line-h4);

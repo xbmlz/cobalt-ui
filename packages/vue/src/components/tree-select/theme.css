@@ -4,7 +4,7 @@
  * rows are menu-like. Row height, indentation and the dropdown gap are inferred.
  */
 .ud-tree-select {
-  --ud-tree-select-height: 32px;
+  --ud-tree-select-height: var(--ud-control-height-md);
   --ud-tree-select-radius: var(--ud-radius-s);
   --ud-tree-select-border: var(--ud-color-border);
   --ud-tree-select-border-hover: var(--ud-color-brand);
@@ -13,7 +13,7 @@
   --ud-tree-select-field-max-width: 600px;
   --ud-tree-select-panel-max: 256px;
   --ud-tree-select-panel-max-width: 420px;
-  --ud-tree-select-tag-height: 24px;
+  --ud-tree-select-tag-height: var(--ud-control-height-xs);
   --ud-tree-select-tag-gap: 4px;
   --ud-tree-select-tag-padding-inline: 6px;
   --ud-tree-select-tag-close-size: 11px;
@@ -40,7 +40,7 @@
 }
 
 .ud-tree-select--sm {
-  --ud-tree-select-height: 28px;
+  --ud-tree-select-height: var(--ud-control-height-sm);
   --ud-tree-select-tag-height: 20px;
   --ud-tree-select-arrow-size: 13px;
   --ud-tree-select-clear-size: 10.5px;
@@ -49,8 +49,8 @@
 }
 
 .ud-tree-select--lg {
-  --ud-tree-select-height: 40px;
-  --ud-tree-select-tag-height: 32px;
+  --ud-tree-select-height: var(--ud-control-height-lg);
+  --ud-tree-select-tag-height: var(--ud-control-height-md);
   --ud-tree-select-arrow-size: 22px;
   --ud-tree-select-clear-size: 15px;
   --ud-tree-select-tag-close-size: 13px;

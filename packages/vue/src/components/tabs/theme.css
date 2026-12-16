@@ -279,9 +279,9 @@
  */
 .ud-tabs--capsule {
   --ud-tabs-gap: 12px;
-  --ud-tabs-height: 28px;
+  --ud-tabs-height: var(--ud-control-height-sm);
   /* Measured "Tab 2" at 54 (md) and 49 (sm) wide; subtracting the text width gives 8 inline padding for both. */
-  --ud-tabs-padding-inline: 8px;
+  --ud-tabs-padding-inline: var(--ud-space-3);
   --ud-tabs-bg: var(--ud-color-text-a10);
   /* The state figure samples #D6E2FF (B100) for Selected, not the 10% brand wash
    * used by breadcrumb hover. #D8E2FC is within 3/255 of that sample. */
@@ -293,7 +293,7 @@
 
 .ud-tabs--capsule.ud-tabs--sm {
   --ud-tabs-gap: 8px;
-  --ud-tabs-height: 24px;
+  --ud-tabs-height: var(--ud-control-height-xs);
 }
 
 .ud-tabs--capsule .ud-tab {

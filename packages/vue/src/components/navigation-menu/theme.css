@@ -9,7 +9,7 @@
  */
 .ud-navigation-menu {
   --ud-navigation-menu-height: 56px;
-  --ud-navigation-menu-padding: 24px;
+  --ud-navigation-menu-padding: var(--ud-space-7);
   --ud-navigation-menu-brand-gap: 40px;
   --ud-navigation-menu-tab-gap: 32px;
   --ud-navigation-menu-label-max: 320px;

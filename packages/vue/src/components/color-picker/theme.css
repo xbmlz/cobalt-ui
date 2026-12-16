@@ -7,10 +7,10 @@
  * from the input scale.
  */
 .ud-color-picker {
-  --ud-color-picker-height: 32px;
+  --ud-color-picker-height: var(--ud-control-height-md);
   --ud-color-picker-gap: 8px;
   --ud-color-picker-chip: 16px;
-  --ud-color-picker-panel-padding: 12px;
+  --ud-color-picker-panel-padding: var(--ud-space-4);
   --ud-color-picker-swatch: 20px;
   --ud-color-picker-swatch-gap: 8px;
   --ud-color-picker-radius: var(--ud-radius-s);
@@ -36,12 +36,12 @@
 }
 
 .ud-color-picker--sm {
-  --ud-color-picker-height: 28px;
+  --ud-color-picker-height: var(--ud-control-height-sm);
   --ud-color-picker-chip: 12px;
 }
 
 .ud-color-picker--lg {
-  --ud-color-picker-height: 40px;
+  --ud-color-picker-height: var(--ud-control-height-lg);
   --ud-color-picker-chip: 20px;
 }
 
@@ -112,7 +112,7 @@
 .ud-color-picker__panel {
   /* The panel is teleported to the body, so it must restate the variables and type it uses. */
   --ud-color-picker-panel-shadow: var(--ud-shadow-down-s5);
-  --ud-color-picker-panel-padding: 12px;
+  --ud-color-picker-panel-padding: var(--ud-space-4);
   --ud-color-picker-swatch: 20px;
   --ud-color-picker-swatch-gap: 8px;
   --ud-color-picker-custom-width: 236px;

@@ -1,9 +1,9 @@
 .ud-select {
-  --ud-select-height: 32px;
-  --ud-select-tag-height: 24px;
+  --ud-select-height: var(--ud-control-height-md);
+  --ud-select-tag-height: var(--ud-control-height-xs);
   --ud-select-min-width: 240px;
   --ud-select-max-width: 600px;
-  --ud-select-padding-inline: 12px;
+  --ud-select-padding-inline: var(--ud-space-4);
   --ud-select-radius: var(--ud-radius-s);
   --ud-select-border-color: var(--ud-color-border);
   --ud-select-border-color-hover: var(--ud-color-brand);
@@ -56,9 +56,9 @@
 
 /* Only M has a figure for the clear button; S / L scale with the arrow (inferred). */
 .ud-select--sm {
-  --ud-select-height: 28px;
+  --ud-select-height: var(--ud-control-height-sm);
   --ud-select-tag-height: 20px;
-  --ud-select-padding-inline: 8px;
+  --ud-select-padding-inline: var(--ud-space-3);
   --ud-select-font-size: var(--ud-font-size-caption);
   --ud-select-line-height: var(--ud-line-caption);
   --ud-select-arrow-size: 13px;
@@ -67,13 +67,13 @@
 }
 
 .ud-select--lg {
-  --ud-select-height: 40px;
-  --ud-select-tag-height: 32px;
+  --ud-select-height: var(--ud-control-height-lg);
+  --ud-select-tag-height: var(--ud-control-height-md);
   --ud-select-font-size: var(--ud-font-size-h4);
   --ud-select-line-height: var(--ud-line-h4);
   --ud-select-arrow-size: 22px;
   --ud-select-clear-size: 15px;
-  --ud-select-tag-padding-inline: 8px;
+  --ud-select-tag-padding-inline: var(--ud-space-3);
   --ud-select-tag-close-size: 13px;
 }
 

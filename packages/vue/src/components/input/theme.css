@@ -1,8 +1,8 @@
 .ud-input {
-  --ud-input-height: 32px;
+  --ud-input-height: var(--ud-control-height-md);
   --ud-input-min-width: 240px;
   --ud-input-max-width: 600px;
-  --ud-input-padding-inline: 12px;
+  --ud-input-padding-inline: var(--ud-space-4);
   --ud-input-radius: var(--ud-radius-s);
   --ud-input-bg: var(--ud-color-bg-white);
   --ud-input-border-color: var(--ud-color-border);
@@ -51,8 +51,8 @@
  * Only M has a clear button figure; S / L scale with the icon (inferred).
  */
 .ud-input--sm {
-  --ud-input-height: 28px;
-  --ud-input-padding-inline: 8px;
+  --ud-input-height: var(--ud-control-height-sm);
+  --ud-input-padding-inline: var(--ud-space-3);
   --ud-input-font-size: var(--ud-font-size-caption);
   --ud-input-line-height: var(--ud-line-caption);
   --ud-input-icon-size: 14px;
@@ -61,7 +61,7 @@
 }
 
 .ud-input--lg {
-  --ud-input-height: 40px;
+  --ud-input-height: var(--ud-control-height-lg);
   --ud-input-font-size: var(--ud-font-size-h4);
   --ud-input-line-height: var(--ud-line-h4);
   --ud-input-icon-size: 20px;
@@ -693,7 +693,7 @@
 }
 
 .ud-input-otp {
-  --ud-input-height: 32px;
+  --ud-input-height: var(--ud-control-height-md);
   --ud-input-radius: var(--ud-radius-s);
   --ud-input-border-color: var(--ud-color-border);
   --ud-input-border-color-focus: var(--ud-color-brand);
@@ -716,11 +716,11 @@
 }
 
 .ud-input-otp--sm {
-  --ud-input-height: 28px;
+  --ud-input-height: var(--ud-control-height-sm);
 }
 
 .ud-input-otp--lg {
-  --ud-input-height: 40px;
+  --ud-input-height: var(--ud-control-height-lg);
 }
 
 .ud-input-otp--error {
@@ -801,13 +801,13 @@
 }
 
 .ud-input-area {
-  --ud-input-height: 32px;
+  --ud-input-height: var(--ud-control-height-md);
   /* Both the text and the size figure give a recommended height of 92px; the same figure measures 100px at 2x. */
   --ud-textarea-height: 92px;
   --ud-input-min-width: 240px;
   --ud-input-max-width: 600px;
   /* Measured at 2x from the state figure: text is 9px from the edge (1 border + 8 padding), unlike the 12 of single-line Input. */
-  --ud-input-padding-inline: 8px;
+  --ud-input-padding-inline: var(--ud-space-3);
   --ud-input-radius: var(--ud-radius-s);
   --ud-input-bg: var(--ud-color-bg-white);
   --ud-input-border-color: var(--ud-color-border);
@@ -824,7 +824,7 @@
   /* First-line glyph top is 11.5px from the edge, which works out to 5px top padding. */
   --ud-input-area-padding-block: 5px;
   /* Single-line state in the size figure: 12px padding like Input, chip vertically centred and 6px from the right edge. */
-  --ud-input-area-single-padding: 12px;
+  --ud-input-area-single-padding: var(--ud-space-4);
   --ud-input-area-single-count-inset: 6px;
 
   display: flex;
@@ -841,11 +841,11 @@
 }
 
 .ud-input-area--sm {
-  --ud-input-height: 28px;
+  --ud-input-height: var(--ud-control-height-sm);
 }
 
 .ud-input-area--lg {
-  --ud-input-height: 40px;
+  --ud-input-height: var(--ud-control-height-lg);
 }
 
 .ud-input-area--error {

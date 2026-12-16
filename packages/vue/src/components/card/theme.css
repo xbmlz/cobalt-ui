@@ -16,7 +16,7 @@
  * because the whole declaration becomes invalid.
  */
 .ud-card {
-  --ud-card-padding: 12px;
+  --ud-card-padding: var(--ud-space-4);
   --ud-card-gap: 12px;
   --ud-card-radius: var(--ud-radius-s);
   --ud-card-bg: var(--ud-color-bg-white);

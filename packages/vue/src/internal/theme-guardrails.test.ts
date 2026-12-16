@@ -488,3 +488,27 @@ describe('motion token adoption', () => {
     expect(button).toContain('var(--ud-space-4)')
   })
 })
+
+describe('base token adoption', () => {
+  it('uses control-height tokens for standard component heights', () => {
+    const violations: string[] = []
+    for (const file of themeFiles()) {
+      for (const line of readFileSync(file, 'utf8').split('\n')) {
+        if (/^\s*--ud-[a-z-]+-height: (?:24|28|32|40|48)px;/.test(line))
+          violations.push(`${file}: ${line.trim()}`)
+      }
+    }
+    expect(violations).toEqual([])
+  })
+
+  it('uses spacing tokens for standard component paddings', () => {
+    const violations: string[] = []
+    for (const file of themeFiles()) {
+      for (const line of readFileSync(file, 'utf8').split('\n')) {
+        if (/^\s*--ud-[a-z-]+-padding(?:-inline|-block)?: (?:8|12|16|20|24)px;/.test(line))
+          violations.push(`${file}: ${line.trim()}`)
+      }
+    }
+    expect(violations).toEqual([])
+  })
+})
