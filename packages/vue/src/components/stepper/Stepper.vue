@@ -125,7 +125,9 @@ function repeatStep(direction: 1 | -1) {
 }
 
 function beginRepeat(direction: 1 | -1) {
-  repeatTimer = window.setInterval(repeatStep, 800, direction)
+  repeatStep(direction)
+  if (pressing.value === direction)
+    repeatTimer = window.setInterval(repeatStep, 800, direction)
 }
 
 function startRepeat(direction: 1 | -1, event: PointerEvent) {
@@ -229,7 +231,7 @@ function onKeydown(event: KeyboardEvent) {
         :aria-valuenow="model ?? undefined"
         :aria-valuemin="min"
         :aria-valuemax="max"
-        :aria-invalid="error || undefined"
+        :aria-invalid="error ? 'true' : undefined"
         @input="onInput"
         @blur="onBlur"
         @keydown="onKeydown"
