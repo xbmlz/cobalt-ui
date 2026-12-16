@@ -64,7 +64,7 @@
   height: var(--ud-cascader-height);
   border: 1px solid var(--ud-cascader-border);
   border-radius: var(--ud-cascader-radius);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
 }
 
 /* Specified: multi-select shows its chosen values as tags and grows with them. */
@@ -231,7 +231,7 @@
   overflow: hidden;
   border: 1px solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-m);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   box-shadow: var(--ud-shadow-down-s2);
   color: var(--ud-color-text);
   font-family: var(--ud-font-family);

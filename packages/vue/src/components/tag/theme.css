@@ -240,7 +240,7 @@
 }
 
 .ud-tag--two-tone {
-  background: linear-gradient(135deg, var(--ud-tag-bg), var(--ud-color-bg-white));
+  background: linear-gradient(135deg, var(--ud-tag-bg), var(--ud-color-bg-surface));
 }
 
 .ud-tag__status {

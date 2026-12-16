@@ -7,7 +7,7 @@
   --ud-select-radius: var(--ud-radius-s);
   --ud-select-border-color: var(--ud-color-border);
   --ud-select-border-color-hover: var(--ud-color-brand);
-  --ud-select-bg: var(--ud-color-bg-white);
+  --ud-select-bg: var(--ud-color-bg-surface);
   --ud-select-color: var(--ud-color-text);
   --ud-select-placeholder: var(--ud-color-text-placeholder);
   --ud-select-label-gap: 8px;
@@ -286,7 +286,7 @@
   padding: 12px 16px;
   border: 1px solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-m);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   box-shadow: var(--ud-shadow-down-s4);
   transform: translateX(-50%);
 }
@@ -387,7 +387,7 @@
   overflow: auto;
   border: 1px solid var(--ud-color-border-card);
   border-radius: var(--ud-select-radius);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   /* s2 is only 2% alpha but the figure's menu shadow is visible, so s4. */
   box-shadow: var(--ud-shadow-down-s4);
 }

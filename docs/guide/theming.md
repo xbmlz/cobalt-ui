@@ -148,7 +148,9 @@ const { mode, setMode } = useTheme({
 }
 ```
 
-品牌色不是单个变量：按钮、选中态、浅色洗底分别使用 `brand`、`brand-hover`、`brand-pressed`、`brand-text`、`brand-subtle*` 这一组 token，替换品牌色时应一起调整。
+品牌色不是单个变量：按钮、选中态、浅色洗底分别使用 `brand`、`brand-hover`、`brand-pressed`、`brand-text`、`brand-subtle*` 这一组 token，替换品牌色时应一起调整。`brand-subtle-weak / brand-subtle / brand-subtle-strong / brand-subtle-active` 是一条有序的浅底梯度（12/20/28/35%）。
+
+`--ud-color-bg-white` 已标记为 deprecated 兼容别名，内部和示例统一改用 `--ud-color-bg-surface`。
 
 ### 组件级覆盖
 

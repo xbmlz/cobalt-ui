@@ -69,7 +69,7 @@
   overflow: auto;
   border: 1px solid var(--ud-tree-select-border);
   border-radius: var(--ud-tree-select-radius);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   cursor: pointer;
 }
 
@@ -234,7 +234,7 @@
   overflow: hidden;
   border: 1px solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-m);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   box-shadow: var(--ud-shadow-down-s2);
   color: var(--ud-color-text);
   font-family: var(--ud-font-family);

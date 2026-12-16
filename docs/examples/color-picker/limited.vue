@@ -69,7 +69,7 @@ function clear() {
   padding: 0 12px;
   border: 1px solid var(--ud-color-border);
   border-radius: var(--ud-radius-s);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   color: var(--ud-color-text);
   font: inherit;
   cursor: pointer;

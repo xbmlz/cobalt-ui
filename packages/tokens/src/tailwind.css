@@ -10,7 +10,7 @@
   --color-ud-danger: var(--ud-color-danger);
   --color-ud-success: var(--ud-color-success);
   --color-ud-warning: var(--ud-color-warning);
-  --color-ud-bg: var(--ud-color-bg-white);
+  --color-ud-bg: var(--ud-color-bg-surface);
   --color-ud-bg-page: var(--ud-color-bg-page);
   --color-ud-border: var(--ud-color-border);
   --radius-ud-xs: var(--ud-radius-xs);

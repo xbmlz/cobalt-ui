@@ -525,3 +525,49 @@ describe('icon token adoption', () => {
     expect(violations).toEqual([])
   })
 })
+
+describe('deprecated aliases', () => {
+  it('does not use bg-white in component and playground styles', () => {
+    const violations: string[] = []
+    for (const file of [
+      ...themeFiles(),
+      ...cssFiles(),
+    ]) {
+      if (readFileSync(file, 'utf8').includes('var(--ud-color-bg-white)'))
+        violations.push(file)
+    }
+    expect(violations).toEqual([])
+  })
+})
+
+describe('brand washes', () => {
+  const names = [
+    '--ud-color-brand-subtle-weak',
+    '--ud-color-brand-subtle',
+    '--ud-color-brand-subtle-strong',
+    '--ud-color-brand-subtle-active',
+  ]
+  const darkVars = new Map([
+    ...root,
+    ...dark,
+  ])
+
+  it('orders the light washes from weakest to strongest', () => {
+    const values = names.map(name => luminance(parseColor(resolveVar(name, root)))
+      .valueOf())
+    expect(values[0]).toBeGreaterThan(values[1])
+    expect(values[1]).toBeGreaterThan(values[2])
+    expect(values[2]).toBeGreaterThan(values[3])
+  })
+
+  it('uses the 12/20/28/35 alpha ladder in dark', () => {
+    const alphas = names.map((name) => {
+      const value = darkVars.get(name) ?? ''
+      const match = value.match(/\/\s*(\d+)%/)
+      if (!match)
+        throw new Error(`No alpha for ${name}: ${value}`)
+      return Number(match[1])
+    })
+    expect(alphas).toEqual([12, 20, 28, 35])
+  })
+})

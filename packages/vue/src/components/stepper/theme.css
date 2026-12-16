@@ -16,7 +16,7 @@
   --ud-stepper-icon-size: var(--ud-icon-size-xs);
   --ud-stepper-font-size: var(--ud-font-size-body);
   --ud-stepper-line-height: var(--ud-line-body);
-  --ud-stepper-bg: var(--ud-color-bg-white);
+  --ud-stepper-bg: var(--ud-color-bg-surface);
   --ud-stepper-border: var(--ud-color-border-strong);
   --ud-stepper-color: var(--ud-color-text);
   --ud-stepper-btn-color: var(--ud-color-icon-secondary);

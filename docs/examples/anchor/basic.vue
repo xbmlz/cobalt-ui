@@ -64,7 +64,7 @@ const content = ref<HTMLElement | null>(null)
   min-width: 0;
   padding: 0 20px 240px;
   overflow-y: auto;
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   border: 1px solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-m);
 }

@@ -61,7 +61,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-card-padding` | `var(--ud-space-4)` |
 | `--ud-card-gap` | `12px` |
 | `--ud-card-radius` | `var(--ud-radius-s)` |
-| `--ud-card-bg` | `var(--ud-color-bg-white)` |
+| `--ud-card-bg` | `var(--ud-color-bg-surface)` |
 | `--ud-card-border` | `var(--ud-color-border-card)` |
 | `--ud-card-ring` | `var(--ud-card-border)` |
 | `--ud-card-inset` | `0px` |
@@ -110,7 +110,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-checkbox-gap` | `8px` |
 | `--ud-checkbox-line` | `var(--ud-line-body)` |
 | `--ud-checkbox-border` | `var(--ud-color-icon-tertiary)` |
-| `--ud-checkbox-bg` | `var(--ud-color-bg-white)` |
+| `--ud-checkbox-bg` | `var(--ud-color-bg-surface)` |
 | `--ud-checkbox-mark` | `var(--ud-color-text-inverse)` |
 | `--ud-checkbox-color` | `var(--ud-color-text)` |
 
@@ -152,7 +152,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-date-picker-max-width` | `600px` |
 | `--ud-date-picker-padding-inline` | `var(--ud-space-4)` |
 | `--ud-date-picker-radius` | `var(--ud-radius-s)` |
-| `--ud-date-picker-bg` | `var(--ud-color-bg-white)` |
+| `--ud-date-picker-bg` | `var(--ud-color-bg-surface)` |
 | `--ud-date-picker-border` | `var(--ud-color-border)` |
 | `--ud-date-picker-border-hover` | `var(--ud-color-brand)` |
 | `--ud-date-picker-border-focus` | `var(--ud-color-brand)` |
@@ -206,7 +206,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-input-max-width` | `600px` |
 | `--ud-input-padding-inline` | `var(--ud-space-4)` |
 | `--ud-input-radius` | `var(--ud-radius-s)` |
-| `--ud-input-bg` | `var(--ud-color-bg-white)` |
+| `--ud-input-bg` | `var(--ud-color-bg-surface)` |
 | `--ud-input-border-color` | `var(--ud-color-border)` |
 | `--ud-input-border-color-hover` | `var(--ud-color-brand)` |
 | `--ud-input-border-color-focus` | `var(--ud-color-brand)` |
@@ -272,7 +272,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-radio-gap` | `8px` |
 | `--ud-radio-line` | `var(--ud-line-body)` |
 | `--ud-radio-border` | `var(--ud-color-icon-tertiary)` |
-| `--ud-radio-bg` | `var(--ud-color-bg-white)` |
+| `--ud-radio-bg` | `var(--ud-color-bg-surface)` |
 | `--ud-radio-dot` | `var(--ud-color-text-inverse)` |
 | `--ud-radio-color` | `var(--ud-color-text)` |
 
@@ -316,7 +316,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-select-radius` | `var(--ud-radius-s)` |
 | `--ud-select-border-color` | `var(--ud-color-border)` |
 | `--ud-select-border-color-hover` | `var(--ud-color-brand)` |
-| `--ud-select-bg` | `var(--ud-color-bg-white)` |
+| `--ud-select-bg` | `var(--ud-color-bg-surface)` |
 | `--ud-select-color` | `var(--ud-color-text)` |
 | `--ud-select-placeholder` | `var(--ud-color-text-placeholder)` |
 | `--ud-select-label-gap` | `8px` |
@@ -381,7 +381,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-stepper-icon-size` | `var(--ud-icon-size-xs)` |
 | `--ud-stepper-font-size` | `var(--ud-font-size-body)` |
 | `--ud-stepper-line-height` | `var(--ud-line-body)` |
-| `--ud-stepper-bg` | `var(--ud-color-bg-white)` |
+| `--ud-stepper-bg` | `var(--ud-color-bg-surface)` |
 | `--ud-stepper-border` | `var(--ud-color-border-strong)` |
 | `--ud-stepper-color` | `var(--ud-color-text)` |
 | `--ud-stepper-btn-color` | `var(--ud-color-icon-secondary)` |
@@ -470,7 +470,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-time-picker-max-width` | `600px` |
 | `--ud-time-picker-padding-inline` | `var(--ud-space-4)` |
 | `--ud-time-picker-radius` | `var(--ud-radius-s)` |
-| `--ud-time-picker-bg` | `var(--ud-color-bg-white)` |
+| `--ud-time-picker-bg` | `var(--ud-color-bg-surface)` |
 | `--ud-time-picker-border` | `var(--ud-color-border)` |
 | `--ud-time-picker-border-hover` | `var(--ud-color-brand)` |
 | `--ud-time-picker-border-focus` | `var(--ud-color-brand)` |
@@ -564,7 +564,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-upload-gap` | `8px` |
 | `--ud-upload-radius` | `var(--ud-radius-m)` |
 | `--ud-upload-border` | `var(--ud-color-border)` |
-| `--ud-upload-bg` | `var(--ud-color-bg-white)` |
+| `--ud-upload-bg` | `var(--ud-color-bg-surface)` |
 | `--ud-input-label-gap` | `8px` |
 | `--ud-input-message-gap` | `2px` |
 | `--ud-input-message-color` | `var(--ud-color-text-secondary)` |

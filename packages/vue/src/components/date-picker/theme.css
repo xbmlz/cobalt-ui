@@ -4,7 +4,7 @@
   --ud-date-picker-max-width: 600px;
   --ud-date-picker-padding-inline: var(--ud-space-4);
   --ud-date-picker-radius: var(--ud-radius-s);
-  --ud-date-picker-bg: var(--ud-color-bg-white);
+  --ud-date-picker-bg: var(--ud-color-bg-surface);
   --ud-date-picker-border: var(--ud-color-border);
   --ud-date-picker-border-hover: var(--ud-color-brand);
   --ud-date-picker-border-focus: var(--ud-color-brand);
@@ -201,7 +201,7 @@
   padding: var(--ud-date-picker-panel-pad);
   border: 1px solid var(--ud-color-border-card);
   border-radius: var(--ud-date-picker-panel-radius);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   color: var(--ud-color-text);
   font-family: var(--ud-font-family);
   font-size: var(--ud-font-size-body);
@@ -612,7 +612,7 @@
 
 .ud-date-picker__cancel {
   border: 1px solid var(--ud-color-border);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   color: var(--ud-color-text);
 }
 

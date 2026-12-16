@@ -28,7 +28,7 @@ import { Spin } from '@universe-ui/vue'
   min-width: 96px;
   padding: 16px;
   border-radius: var(--ud-radius-m);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
 }
 
 .spin-color__box--dark {

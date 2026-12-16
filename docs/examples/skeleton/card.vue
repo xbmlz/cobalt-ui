@@ -64,7 +64,7 @@ function reload() {
   padding: 16px;
   border: 1px solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-m);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
 }
 
 .skeleton-card__body {

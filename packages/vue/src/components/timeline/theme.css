@@ -157,7 +157,7 @@
   height: var(--ud-timeline-badge);
   margin-top: 3px;
   border: 2px solid var(--ud-color-brand-loading);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
 }
 
 /* Custom icons follow the 16px badge size from the custom-node figure. */

@@ -4,7 +4,7 @@
   --ud-time-picker-max-width: 600px;
   --ud-time-picker-padding-inline: var(--ud-space-4);
   --ud-time-picker-radius: var(--ud-radius-s);
-  --ud-time-picker-bg: var(--ud-color-bg-white);
+  --ud-time-picker-bg: var(--ud-color-bg-surface);
   --ud-time-picker-border: var(--ud-color-border);
   --ud-time-picker-border-hover: var(--ud-color-brand);
   --ud-time-picker-border-focus: var(--ud-color-brand);
@@ -193,7 +193,7 @@
   padding: var(--ud-time-picker-panel-pad);
   border: 1px solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-m);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   color: var(--ud-color-text);
   font-family: var(--ud-font-family);
   font-size: var(--ud-font-size-body);
@@ -283,7 +283,7 @@
   top: 0;
   z-index: 1;
   padding: 4px 8px 6px;
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   color: var(--ud-time-picker-column-label);
   font-size: var(--ud-font-size-caption);
   line-height: var(--ud-line-caption);

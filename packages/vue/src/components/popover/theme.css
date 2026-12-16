@@ -35,7 +35,7 @@
   /* Corner inset on the title figure is about 6.5px at 2×, so the small radius. */
   border-radius: var(--ud-radius-s);
   /* The colour figure names the fill token/bg/float. The sampled fill is white. */
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   box-shadow: var(--ud-shadow-down-s4);
 }
 
@@ -133,7 +133,7 @@
   /* 12×6 triangle: a square of 12/√2, rotated, with its centre on the card edge. */
   width: 8.485px;
   height: 8.485px;
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   border: 1px solid var(--ud-color-border-card);
   transform: rotate(45deg);
   z-index: 0;

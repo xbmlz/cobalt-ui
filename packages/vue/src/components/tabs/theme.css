@@ -378,7 +378,7 @@
 .ud-tabs--card .ud-tab-shell--selected {
   z-index: 1;
   border-color: var(--ud-color-border-card);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
 }
 
 /* The joined tab has no separating rule on either side. */

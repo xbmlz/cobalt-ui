@@ -210,7 +210,7 @@
 }
 
 .ud-button--secondary {
-  --ud-button-bg: var(--ud-color-bg-white);
+  --ud-button-bg: var(--ud-color-bg-surface);
   --ud-button-bg-hover: var(--ud-color-fill-hover);
   --ud-button-bg-active: var(--ud-color-fill-secondary-hover);
   --ud-button-border-color: var(--ud-color-border);
@@ -227,13 +227,13 @@
 }
 
 .ud-button--secondary-primary {
-  --ud-button-bg: var(--ud-color-bg-white);
+  --ud-button-bg: var(--ud-color-bg-surface);
   --ud-button-border-color: var(--ud-color-brand-text);
   --ud-button-color: var(--ud-color-brand-text);
 }
 
 .ud-button--secondary-danger {
-  --ud-button-bg: var(--ud-color-bg-white);
+  --ud-button-bg: var(--ud-color-bg-surface);
   --ud-button-border-color: var(--ud-color-danger);
   --ud-button-color: var(--ud-color-danger);
 }

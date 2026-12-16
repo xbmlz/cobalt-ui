@@ -31,7 +31,7 @@ const cards = Array.from({ length: 10 }, (_, index) => ({
   height: 132px;
   border: 1px solid var(--ud-color-border);
   border-radius: var(--ud-radius-m);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
 }
 
 .scroll-horizontal__track {

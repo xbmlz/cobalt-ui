@@ -22,7 +22,7 @@
   gap: var(--ud-navigation-menu-brand-gap);
   min-height: var(--ud-navigation-menu-height);
   padding: 0 var(--ud-navigation-menu-padding);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   color: var(--ud-color-text);
   font-family: var(--ud-font-family);
   font-size: var(--ud-font-size-h4);
@@ -40,7 +40,7 @@
   min-height: 0;
   padding: 0;
   border-right: 1px solid var(--ud-color-border-card);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   transition: width var(--ud-motion-duration-base) var(--ud-motion-ease-default);
 }
 
@@ -393,7 +393,7 @@
   overflow: hidden;
   border: 1px solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-s);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   color: var(--ud-color-text);
   font-family: var(--ud-font-family);
   font-size: var(--ud-font-size-body);

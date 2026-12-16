@@ -12,7 +12,7 @@
   --ud-upload-gap: 8px;
   --ud-upload-radius: var(--ud-radius-m);
   --ud-upload-border: var(--ud-color-border);
-  --ud-upload-bg: var(--ud-color-bg-white);
+  --ud-upload-bg: var(--ud-color-bg-surface);
   /* The label and message rows reuse .ud-input__label / .ud-input__message. */
   --ud-input-label-gap: 8px;
   --ud-input-message-gap: 2px;
@@ -90,7 +90,7 @@
   padding: 0 12px;
   border: 1px solid var(--ud-color-border);
   border-radius: var(--ud-radius-s);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   color: inherit;
   font: inherit;
   cursor: pointer;

@@ -43,7 +43,7 @@ const rows = [
   height: 240px;
   border: 1px solid var(--ud-color-border);
   border-radius: var(--ud-radius-m);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
 }
 
 .scroll-vertical__list {

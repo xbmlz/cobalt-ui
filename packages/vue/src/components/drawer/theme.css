@@ -48,7 +48,7 @@
   width: var(--ud-drawer-width);
   max-width: 100%;
   height: 100%;
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   color: var(--ud-color-text);
   font-family: var(--ud-font-family);
   font-size: var(--ud-font-size-body);

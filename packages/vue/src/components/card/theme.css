@@ -19,7 +19,7 @@
   --ud-card-padding: var(--ud-space-4);
   --ud-card-gap: 12px;
   --ud-card-radius: var(--ud-radius-s);
-  --ud-card-bg: var(--ud-color-bg-white);
+  --ud-card-bg: var(--ud-color-bg-surface);
   --ud-card-border: var(--ud-color-border-card);
   /* The frame is drawn as an inset shadow so it never changes the box size. */
   --ud-card-ring: var(--ud-card-border);
@@ -71,7 +71,7 @@
 }
 
 .ud-card--surface-white {
-  --ud-card-bg: var(--ud-color-bg-white);
+  --ud-card-bg: var(--ud-color-bg-surface);
 }
 
 .ud-card--surface-muted {

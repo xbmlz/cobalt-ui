@@ -4,7 +4,7 @@
   --ud-input-max-width: 600px;
   --ud-input-padding-inline: var(--ud-space-4);
   --ud-input-radius: var(--ud-radius-s);
-  --ud-input-bg: var(--ud-color-bg-white);
+  --ud-input-bg: var(--ud-color-bg-surface);
   --ud-input-border-color: var(--ud-color-border);
   --ud-input-border-color-hover: var(--ud-color-brand);
   --ud-input-border-color-focus: var(--ud-color-brand);
@@ -366,7 +366,7 @@
   padding-block: 4px;
   border: 1px solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-s);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   box-shadow: var(--ud-shadow-down-s4);
 }
 
@@ -747,7 +747,7 @@
   padding: 0;
   border: 1px solid var(--ud-input-border-color);
   border-radius: var(--ud-input-radius);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   color: inherit;
   font: inherit;
   line-height: calc(var(--ud-input-height) - 2px);
@@ -809,7 +809,7 @@
   /* Measured at 2x from the state figure: text is 9px from the edge (1 border + 8 padding), unlike the 12 of single-line Input. */
   --ud-input-padding-inline: var(--ud-space-3);
   --ud-input-radius: var(--ud-radius-s);
-  --ud-input-bg: var(--ud-color-bg-white);
+  --ud-input-bg: var(--ud-color-bg-surface);
   --ud-input-border-color: var(--ud-color-border);
   --ud-input-border-color-focus: var(--ud-color-brand);
   --ud-input-color: var(--ud-color-text);

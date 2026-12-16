@@ -63,7 +63,7 @@ const longTitle = 'This is a long tab title to show how the label is clipped'
   padding: 28px 16px;
   border: 1px solid var(--ud-color-border-card);
   border-top: 0;
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   color: var(--ud-color-text);
   font-size: var(--ud-font-size-body);
   line-height: var(--ud-line-body);

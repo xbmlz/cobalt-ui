@@ -66,7 +66,7 @@ const pushOpen = ref(true)
   height: 320px;
   border: 1px solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-m);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
 }
 
 .drawer-modes__content {

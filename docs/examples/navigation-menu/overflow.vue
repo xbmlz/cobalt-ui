@@ -43,7 +43,7 @@ const selected = ref('data')
 
 .nav-overflow {
   overflow: hidden;
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   border: 1px solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-m);
 }

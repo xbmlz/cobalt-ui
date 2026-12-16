@@ -54,7 +54,7 @@
   padding: 0 12px;
   border: 1px solid var(--ud-color-picker-border);
   border-radius: var(--ud-color-picker-radius);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -87,7 +87,7 @@
       var(--ud-color-border) calc(50% + 0.5px),
       transparent calc(50% + 0.5px)
     ),
-    var(--ud-color-bg-white);
+    var(--ud-color-bg-surface);
 }
 
 .ud-color-picker__text {
@@ -130,7 +130,7 @@
   gap: 0;
   padding: var(--ud-color-picker-panel-padding);
   border-radius: var(--ud-radius-m);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   box-shadow: var(--ud-color-picker-panel-shadow);
   color: var(--ud-color-text);
   font-family: var(--ud-font-family);
@@ -184,7 +184,7 @@
       var(--ud-color-border) calc(50% + 0.5px),
       transparent calc(50% + 0.5px)
     ),
-    var(--ud-color-bg-white);
+    var(--ud-color-bg-surface);
 }
 
 .ud-color-picker__swatch:hover,
@@ -448,7 +448,7 @@
   padding: 0 4px;
   border: 1px solid var(--ud-color-border);
   border-radius: var(--ud-radius-s);
-  background: var(--ud-color-bg-white);
+  background: var(--ud-color-bg-surface);
   color: var(--ud-color-text);
   font-family: inherit;
   font-size: var(--ud-font-size-body-sm);
