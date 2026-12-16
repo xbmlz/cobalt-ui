@@ -19,83 +19,108 @@
   --ud-shadow-a24: 24%;
 
   --ud-shadow-down-s1:
-    0 1px 2px -2px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)), 0 2px 4px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    0 1px 2px -2px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    0 2px 4px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
     0 2px 8px 2px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2));
   --ud-shadow-down-s2:
-    0 2px 4px -4px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)), 0 4px 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    0 2px 4px -4px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    0 4px 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
     0 4px 16px 4px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2));
   --ud-shadow-down-s3:
-    0 3px 6px -6px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a5)), 0 4px 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a3)),
+    0 3px 6px -6px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a5)),
+    0 4px 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a3)),
     0 6px 18px 6px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a3));
   --ud-shadow-down-s4:
-    0 4px 8px -8px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)), 0 6px 12px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
+    0 4px 8px -8px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)),
+    0 6px 12px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
     0 8px 24px 8px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4));
   --ud-shadow-down-s5:
-    0 6px 12px -10px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)), 0 8px 24px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
+    0 6px 12px -10px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)),
+    0 8px 24px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
     0 10px 36px 10px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4));
 
   --ud-shadow-up-s1:
-    0 -1px 2px -2px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)), 0 -2px 4px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    0 -1px 2px -2px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    0 -2px 4px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
     0 -2px 8px 2px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2));
   --ud-shadow-up-s2:
-    0 -2px 4px -4px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)), 0 -4px 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    0 -2px 4px -4px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    0 -4px 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
     0 -4px 16px 4px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2));
   --ud-shadow-up-s3:
-    0 -3px 6px -6px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a5)), 0 -4px 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a3)),
+    0 -3px 6px -6px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a5)),
+    0 -4px 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a3)),
     0 -6px 18px 6px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a3));
   --ud-shadow-up-s4:
-    0 -4px 8px -8px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)), 0 -6px 12px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
+    0 -4px 8px -8px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)),
+    0 -6px 12px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
     0 -8px 24px 8px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4));
   --ud-shadow-up-s5:
-    0 -6px 12px -10px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)), 0 -8px 24px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
+    0 -6px 12px -10px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)),
+    0 -8px 24px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
     0 -10px 36px 10px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4));
 
   --ud-shadow-left-s1:
-    -1px 0 2px -2px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)), -2px 0 4px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    -1px 0 2px -2px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    -2px 0 4px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
     -2px 0 8px 2px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2));
   --ud-shadow-left-s2:
-    -2px 0 4px -4px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)), -4px 0 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    -2px 0 4px -4px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    -4px 0 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
     -4px 0 16px 4px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2));
   --ud-shadow-left-s3:
-    -3px 0 6px -6px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a5)), -4px 0 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a3)),
+    -3px 0 6px -6px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a5)),
+    -4px 0 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a3)),
     -6px 0 18px 6px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a3));
   --ud-shadow-left-s4:
-    -4px 0 8px -8px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)), -6px 0 12px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
+    -4px 0 8px -8px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)),
+    -6px 0 12px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
     -8px 0 24px 8px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4));
   --ud-shadow-left-s5:
-    -6px 0 12px -10px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)), -8px 0 24px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
+    -6px 0 12px -10px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)),
+    -8px 0 24px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
     -10px 0 36px 10px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4));
 
   --ud-shadow-right-s1:
-    1px 0 2px -2px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)), 2px 0 4px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    1px 0 2px -2px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    2px 0 4px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
     2px 0 8px 2px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2));
   --ud-shadow-right-s2:
-    2px 0 4px -4px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)), 4px 0 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    2px 0 4px -4px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
+    4px 0 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2)),
     4px 0 16px 4px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a2));
   --ud-shadow-right-s3:
-    3px 0 6px -6px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a5)), 4px 0 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a3)),
+    3px 0 6px -6px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a5)),
+    4px 0 8px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a3)),
     6px 0 18px 6px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a3));
   --ud-shadow-right-s4:
-    4px 0 8px -8px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)), 6px 0 12px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
+    4px 0 8px -8px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)),
+    6px 0 12px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
     8px 0 24px 8px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4));
   --ud-shadow-right-s5:
-    6px 0 12px -10px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)), 8px 0 24px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
+    6px 0 12px -10px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6)),
+    8px 0 24px 0 rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4)),
     10px 0 36px 10px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a4));
 
   --ud-shadow-down-pri-s1:
-    0 1px 2px -2px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a12)), 0 2px 4px 0 rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a4)),
+    0 1px 2px -2px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a12)),
+    0 2px 4px 0 rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a4)),
     0 2px 8px 2px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a2));
   --ud-shadow-down-pri-s2:
-    0 2px 4px -4px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a12)), 0 4px 8px 0 rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a4)),
+    0 2px 4px -4px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a12)),
+    0 4px 8px 0 rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a4)),
     0 4px 16px 4px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a3));
   --ud-shadow-down-pri-s3:
-    0 3px 6px -6px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a14)), 0 4px 8px 0 rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a6)),
+    0 3px 6px -6px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a14)),
+    0 4px 8px 0 rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a6)),
     0 6px 18px 6px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a4));
   --ud-shadow-down-pri-s4:
-    0 4px 8px -4px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a16)), 0 6px 12px 0 rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a8)),
+    0 4px 8px -4px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a16)),
+    0 6px 12px 0 rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a8)),
     0 8px 24px 8px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a6));
   --ud-shadow-down-pri-s5:
-    0 10px 12px -10px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a18)), 0 8px 24px 0 rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a10)),
+    0 10px 12px -10px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a18)),
+    0 8px 24px 0 rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a10)),
     0 10px 36px 10px rgb(var(--ud-shadow-brand-rgb) / var(--ud-shadow-a6));
 
   --ud-shadow-down-s1-mobile: 0 2px 2px rgb(var(--ud-shadow-rgb) / var(--ud-shadow-a6));
