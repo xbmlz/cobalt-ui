@@ -88,7 +88,7 @@ const classes = computed(() => [
   'ud-tag',
   `ud-tag--${variant}`,
   `ud-tag--${resolvedColor.value}`,
-  `ud-tag--${resolvedSize}`,
+  `ud-tag--${resolvedSize.value}`,
   {
     'ud-tag--solid': solid && (variant === 'property' || variant === 'status'),
     'ud-tag--disabled': disabled,
