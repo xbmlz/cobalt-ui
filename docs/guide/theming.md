@@ -9,7 +9,7 @@ Token 源码在 `packages/tokens/src/`，通过 `@universe-ui/tokens` 导入：
 | 文件 | 内容 |
 | --- | --- |
 | `color.css` | 基础色、语义色、标签色板、明暗主题值 |
-| `font.css` | 字族、字重、桌面/移动端字号与行高 |
+| `font.css` | 字族、桌面/移动端字号、行高与每一步的字重 |
 | `radius.css` | `xs` / `s` / `m` / `l` / `full` 圆角 |
 | `shadow.css` | 五档阴影与品牌阴影，dark 下调整阴影底色 |
 | `spacing.css` | 2px 网格间距（`--ud-space-0…10`）与控件高度（`--ud-control-height-xs…xl`） |
@@ -37,6 +37,29 @@ Token 源码在 `packages/tokens/src/`，通过 `@universe-ui/tokens` 导入：
 - Button、Input、Select、Cascader、DatePicker、TimePicker、TreeSelect、ColorPicker、Stepper、Tabs、Tag 等组件的标准高度与内边距已接入 `--ud-control-height-*` 与 `--ud-space-*`；icon-only 的 36px / 20px 等设计特例仍保留专属值，不强行套控件高度。
 - 组件过渡时长已接入 `--ud-motion-duration-fast/base/slow/slower`，缓动统一走 `--ud-motion-ease-default/out/in-out/linear`；Drawer 的 250ms 使用 `slower`。
 - spacing / motion 其他组件、以及 `z-index` token 仍是渐进迁移状态；`nextLayerZ()` 继续负责弹层层级。
+
+## 字体
+
+`font.css` 的字号、行高、字重直接对应当前仓库里的 `design/design-language/font.md`。每一步都有三个 token：`--ud-font-size-<step>`、`--ud-line-<step>`、`--ud-font-weight-<step>`；移动端在名字后加 `-mobile`。
+
+| 层级 | Desktop（字号/行高/字重） | Mobile 1x（字号/行高/字重） |
+| --- | --- | --- |
+| 特大（display） | 30/46/Semibold | 26/40/Semibold |
+| 一级标题（h1） | 24/36/Semibold | 24/36/Semibold |
+| 二级标题（h2） | 20/30/Medium | 20/30/Medium |
+| 三级标题（h3） | 18/28/Medium | 17/26/Medium |
+| 四级标题（h4） | 16/24/Medium | 17/26/Regular |
+| 五级标题（h5） | 16/24/Regular | 无 |
+| 辅助标题（title） | 14/22/Medium | 16/24/Medium |
+| 正文（body） | 14/22/Regular | 16/24/Regular |
+| 正文大辅助（body-lg） | 无 | 14/22/Medium |
+| 正文辅助（body-sm） | 12/20/Regular | 14/22/Regular |
+| 辅助（caption） | 12/20/Medium | 12/20/Medium |
+| 小辅助（caption-sm） | 无 | 12/20/Regular |
+| 次小辅助（label） | 10/16/Medium | 10/16/Medium |
+| 最小辅助（label-sm） | 10/16/Regular | 10/16/Regular |
+
+移动端不是 desktop 的等比缩小：h4 和正文大辅助的字重与 PC 不同，`typography-guardrails.test.ts` 会按上面的规格逐项校验，避免把 PC 字重直接套到 mobile。
 
 ## 切换主题
 
