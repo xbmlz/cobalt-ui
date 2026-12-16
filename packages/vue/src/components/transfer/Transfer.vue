@@ -368,7 +368,7 @@ function onDrop(target: TransferItem) {
             v-if="!rightItems.length"
             class="ud-transfer__empty"
           >
-            {{ rightEmptyText }}
+            {{ resolvedRightEmptyText }}
           </p>
         </div>
       </div>
