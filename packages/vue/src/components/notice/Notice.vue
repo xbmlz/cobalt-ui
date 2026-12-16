@@ -78,7 +78,11 @@ onMounted(() => {
   contentObserver.observe(contentRef.value)
 })
 onBeforeUnmount(() => contentObserver?.disconnect())
-watch([hasTitle, centered, maxLines], () => nextTick(measureWrapped), { flush: 'post' })
+watch([
+  hasTitle,
+  centered,
+  () => maxLines,
+], () => nextTick(measureWrapped), { flush: 'post' })
 
 function close() {
   open.value = false
