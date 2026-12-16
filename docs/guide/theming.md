@@ -206,4 +206,4 @@ pnpm test:visual        # 对比基线
 pnpm test:visual:update # 更新基线
 ```
 
-当前覆盖 Table、Dialog、Drawer、Dropdown 和 NavigationMenu 的文档页深色截图；基线随代码提交，因此截图差异会出现在 PR diff 里。由于字体渲染和平台差异，基线目前以本机环境为准，CI 接入前需要固定字体和浏览器版本。
+当前覆盖 Table、Dialog、Drawer、Dropdown 和 NavigationMenu 的文档页深色截图；基线随代码提交，因此截图差异会出现在 PR diff 里。CI 在 windows-latest 上运行同一套 win32 Chrome 基线，允许 6% 像素差以吸收 runner 字体栅格化差异；视觉回归现在是阻塞检查。

@@ -25,7 +25,7 @@ or product/design decisions rather than implementation.
 
 ## Testing
 
-- **Visual regression** — `pnpm test:visual` runs Playwright against docs pages using installed Chrome (no browser download). Baselines are win32 and currently generated locally; the CI visual job stays non-blocking until a runner font/browser baseline is pinned; the local threshold is 6% pixel diff to absorb cross-runner font rasterisation.
+- **Visual regression** — `pnpm test:visual` runs Playwright against docs pages using installed Chrome (no browser download). Baselines are win32 and currently generated locally; the CI visual job now runs blocking on windows-latest with a 6% pixel-diff threshold to absorb cross-runner font rasterisation.
 - **Coverage** — unit tests run under `pnpm test`; `pnpm test:coverage` produces the Vitest coverage report.
 
 ## Design

@@ -32,9 +32,8 @@ jobs:
       - run: pnpm docs:build
 
   visual:
-    # Baselines are win32; keep this non-blocking until runner fonts/browser are pinned.
+    # Baselines are win32, so the screenshot smoke test runs on Windows.
     runs-on: windows-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
 
