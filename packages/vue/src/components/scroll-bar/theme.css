@@ -129,7 +129,7 @@
 }
 
 .ud-scrollbar--styled .ud-scrollbar__thumb::before {
-  border: 1px solid var(--ud-scrollbar-border);
+  border: var(--ud-border-width) solid var(--ud-scrollbar-border);
 }
 
 @media (prefers-reduced-motion: reduce) {

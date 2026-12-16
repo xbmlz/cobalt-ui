@@ -110,7 +110,7 @@
 
 .ud-select--underline .ud-select__trigger {
   border: 0;
-  border-bottom: 1px solid var(--ud-select-border-color);
+  border-bottom: var(--ud-border-width) solid var(--ud-select-border-color);
   border-radius: 0;
   background: transparent;
   padding-inline: 0;
@@ -144,7 +144,7 @@
   min-height: var(--ud-select-height);
   height: var(--ud-select-height);
   padding-inline: var(--ud-select-padding-inline);
-  border: 1px solid var(--ud-select-border-color);
+  border: var(--ud-border-width) solid var(--ud-select-border-color);
   border-radius: var(--ud-select-radius);
   background: var(--ud-select-bg);
   color: inherit;
@@ -284,7 +284,7 @@
   width: max-content;
   max-width: var(--ud-select-max-width);
   padding: 12px 16px;
-  border: 1px solid var(--ud-color-border-card);
+  border: var(--ud-border-width) solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-m);
   background: var(--ud-color-bg-surface);
   box-shadow: var(--ud-shadow-down-s4);
@@ -385,7 +385,7 @@
   margin: 0;
   padding-block: 4px;
   overflow: auto;
-  border: 1px solid var(--ud-color-border-card);
+  border: var(--ud-border-width) solid var(--ud-color-border-card);
   border-radius: var(--ud-select-radius);
   background: var(--ud-color-bg-surface);
   /* s2 is only 2% alpha but the figure's menu shadow is visible, so s4. */

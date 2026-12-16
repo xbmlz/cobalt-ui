@@ -85,7 +85,7 @@
   gap: 8px;
   height: var(--ud-date-picker-height);
   padding: 0 var(--ud-date-picker-padding-inline);
-  border: 1px solid var(--ud-date-picker-border);
+  border: var(--ud-border-width) solid var(--ud-date-picker-border);
   border-radius: var(--ud-date-picker-radius);
   background: var(--ud-date-picker-bg);
   color: inherit;
@@ -199,7 +199,7 @@
   box-sizing: border-box;
   max-width: calc(100vw - 16px);
   padding: var(--ud-date-picker-panel-pad);
-  border: 1px solid var(--ud-color-border-card);
+  border: var(--ud-border-width) solid var(--ud-color-border-card);
   border-radius: var(--ud-date-picker-panel-radius);
   background: var(--ud-color-bg-surface);
   color: var(--ud-color-text);
@@ -416,7 +416,7 @@
   z-index: -1;
   inset: 2px;
   box-sizing: border-box;
-  border: 1px solid var(--ud-date-picker-today-ring);
+  border: var(--ud-border-width) solid var(--ud-date-picker-today-ring);
   border-radius: var(--ud-radius-full);
   content: '';
   pointer-events: none;
@@ -488,7 +488,7 @@
   margin: calc(var(--ud-date-picker-panel-pad) * -1) calc(var(--ud-date-picker-panel-pad) * -1)
     calc(var(--ud-date-picker-footer-gap) * -1) 0;
   padding-top: var(--ud-date-picker-time-top-pad);
-  border-left: 1px solid var(--ud-date-picker-footer-border);
+  border-left: var(--ud-border-width) solid var(--ud-date-picker-footer-border);
 }
 
 .ud-date-picker__time-column {
@@ -530,7 +530,7 @@
 }
 
 .ud-date-picker__time-column + .ud-date-picker__time-column {
-  border-left: 1px solid var(--ud-date-picker-footer-border);
+  border-left: var(--ud-border-width) solid var(--ud-date-picker-footer-border);
 }
 
 .ud-date-picker__time-option {
@@ -567,7 +567,7 @@
   margin: var(--ud-date-picker-footer-gap) calc(var(--ud-date-picker-panel-pad) * -1)
     calc(var(--ud-date-picker-panel-pad) * -1);
   padding: 11px var(--ud-date-picker-panel-pad);
-  border-top: 1px solid var(--ud-date-picker-footer-border);
+  border-top: var(--ud-border-width) solid var(--ud-date-picker-footer-border);
 }
 
 .ud-date-picker__today,
@@ -611,7 +611,7 @@
 }
 
 .ud-date-picker__cancel {
-  border: 1px solid var(--ud-color-border);
+  border: var(--ud-border-width) solid var(--ud-color-border);
   background: var(--ud-color-bg-surface);
   color: var(--ud-color-text);
 }
@@ -622,7 +622,7 @@
 }
 
 .ud-date-picker__done {
-  border: 1px solid var(--ud-date-picker-cell-selected);
+  border: var(--ud-border-width) solid var(--ud-date-picker-cell-selected);
   background: var(--ud-date-picker-cell-selected);
   color: var(--ud-date-picker-cell-selected-color);
 }

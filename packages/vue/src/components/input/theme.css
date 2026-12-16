@@ -99,7 +99,7 @@
 /* Same chrome as Select's underline variant, so the two fields can sit side by side. */
 .ud-input--underline .ud-input__control {
   border: 0;
-  border-bottom: 1px solid var(--ud-color-border);
+  border-bottom: var(--ud-border-width) solid var(--ud-color-border);
   border-radius: 0;
   background: transparent;
 }
@@ -133,7 +133,7 @@
   align-items: center;
   height: var(--ud-input-height);
   padding: 0 var(--ud-input-padding-inline);
-  border: 1px solid var(--ud-input-border-color);
+  border: var(--ud-border-width) solid var(--ud-input-border-color);
   border-radius: var(--ud-input-radius);
   background: var(--ud-input-bg);
   font-size: var(--ud-input-font-size);
@@ -193,7 +193,7 @@
 
 .ud-input__control:has(.ud-input__addon) .ud-input__main {
   min-width: max(var(--ud-input-field-min-width), var(--ud-input-field-min, 0px));
-  border: 1px solid var(--ud-input-border-color);
+  border: var(--ud-border-width) solid var(--ud-input-border-color);
   border-radius: var(--ud-input-radius);
   background: var(--ud-input-bg);
 }
@@ -236,7 +236,7 @@
   height: 100%;
   padding: 0 var(--ud-input-padding-inline);
   overflow: hidden;
-  border: 1px solid var(--ud-input-border-color);
+  border: var(--ud-border-width) solid var(--ud-input-border-color);
   background: var(--ud-input-addon-bg);
   color: var(--ud-input-addon-color);
 }
@@ -364,7 +364,7 @@
   box-sizing: border-box;
   margin: 0;
   padding-block: 4px;
-  border: 1px solid var(--ud-color-border-card);
+  border: var(--ud-border-width) solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-s);
   background: var(--ud-color-bg-surface);
   box-shadow: var(--ud-shadow-down-s4);
@@ -546,7 +546,7 @@
   box-sizing: border-box;
   width: var(--ud-input-stepper-width);
   height: 100%;
-  border-left: 1px solid var(--ud-input-divider);
+  border-left: var(--ud-border-width) solid var(--ud-input-divider);
 }
 
 .ud-input__step {
@@ -564,7 +564,7 @@
 }
 
 .ud-input__step + .ud-input__step {
-  border-top: 1px solid var(--ud-input-divider);
+  border-top: var(--ud-border-width) solid var(--ud-input-divider);
 }
 
 .ud-input__step:hover:not(:disabled) {
@@ -745,7 +745,7 @@
   height: var(--ud-input-height);
   margin: 0;
   padding: 0;
-  border: 1px solid var(--ud-input-border-color);
+  border: var(--ud-border-width) solid var(--ud-input-border-color);
   border-radius: var(--ud-input-radius);
   background: var(--ud-color-bg-surface);
   color: inherit;
@@ -881,7 +881,7 @@
   margin: 0;
   padding-block: var(--ud-input-area-padding-block);
   padding-inline: var(--ud-input-padding-inline);
-  border: 1px solid var(--ud-input-border-color);
+  border: var(--ud-border-width) solid var(--ud-input-border-color);
   border-radius: var(--ud-input-radius);
   background: var(--ud-input-bg);
   color: inherit;

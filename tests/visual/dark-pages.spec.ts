@@ -6,6 +6,11 @@ const pages = [
   ['drawer', '/components/drawer'],
   ['dropdown', '/components/dropdown'],
   ['navigation-menu', '/components/navigation-menu'],
+  ['input', '/components/input'],
+  ['form', '/components/form'],
+  ['tabs', '/components/tabs'],
+  ['tag', '/components/tag'],
+  ['upload', '/components/upload'],
 ] as const
 
 for (const [name, path] of pages) {

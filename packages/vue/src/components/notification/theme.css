@@ -12,7 +12,7 @@
   width: 420px;
   max-width: 100%;
   padding: 23px 23px 23px 27px;
-  border: 1px solid var(--ud-color-border-card);
+  border: var(--ud-border-width) solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-xs);
   background: var(--ud-color-bg-surface);
   /* The shadow level is unspecified; s4 matches the measured falloff (inferred). */

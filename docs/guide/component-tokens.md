@@ -349,7 +349,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-slider-rail` | `4px` |
 | `--ud-slider-thumb` | `16px` |
 | `--ud-slider-thumb-hit` | `20px` |
-| `--ud-slider-thumb-border` | `1px` |
+| `--ud-slider-thumb-border` | `var(--ud-border-width)` |
 | `--ud-slider-mark-dot` | `8px` |
 | `--ud-slider-label-gap` | `12px` |
 | `--ud-slider-rail-color` | `var(--ud-color-border-muted)` |

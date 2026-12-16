@@ -92,7 +92,7 @@
 
 /* Specified: push drawers usually have no shadow. The divider is inferred. */
 .ud-drawer--push {
-  border-left: 1px solid var(--ud-color-border-card);
+  border-left: var(--ud-border-width) solid var(--ud-color-border-card);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -113,7 +113,7 @@
   flex: none;
   box-sizing: border-box;
   padding: 16px var(--ud-drawer-padding);
-  border-bottom: 1px solid var(--ud-color-border-card);
+  border-bottom: var(--ud-border-width) solid var(--ud-color-border-card);
 }
 
 /* Specified in drawer.md: a title-only header is 56 on web and 68 in the PC client. */

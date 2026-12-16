@@ -62,7 +62,7 @@
   align-items: stretch;
   width: 100%;
   height: var(--ud-cascader-height);
-  border: 1px solid var(--ud-cascader-border);
+  border: var(--ud-border-width) solid var(--ud-cascader-border);
   border-radius: var(--ud-cascader-radius);
   background: var(--ud-color-bg-surface);
 }
@@ -229,7 +229,7 @@
   max-width: var(--ud-cascader-panel-max);
   max-height: 256px;
   overflow: hidden;
-  border: 1px solid var(--ud-color-border-card);
+  border: var(--ud-border-width) solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-m);
   background: var(--ud-color-bg-surface);
   box-shadow: var(--ud-shadow-down-s2);
@@ -257,7 +257,7 @@
   max-height: inherit;
   padding: 4px;
   overflow-y: auto;
-  border-right: 1px solid var(--ud-color-border-card);
+  border-right: var(--ud-border-width) solid var(--ud-color-border-card);
 }
 
 .ud-cascader__column:last-child {

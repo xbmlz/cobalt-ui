@@ -45,7 +45,7 @@
   box-sizing: border-box;
   width: var(--ud-radio-size);
   height: var(--ud-radio-size);
-  border: 1px solid var(--ud-radio-border);
+  border: var(--ud-border-width) solid var(--ud-radio-border);
   border-radius: var(--ud-radius-full);
   background: var(--ud-radio-bg);
 }
@@ -172,7 +172,7 @@
   max-width: 100%;
   /* Measured: text ink about 5px from the block edge (9–11px at 2x). The spec does not state this padding. */
   padding: 0 5px;
-  border: 1px solid transparent;
+  border: var(--ud-border-width) solid transparent;
   border-radius: var(--ud-radius-xs);
   background: transparent;
   font-size: var(--ud-radio-button-font);

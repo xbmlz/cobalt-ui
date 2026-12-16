@@ -67,7 +67,7 @@
   height: var(--ud-tree-select-height);
   padding: 0 12px;
   overflow: auto;
-  border: 1px solid var(--ud-tree-select-border);
+  border: var(--ud-border-width) solid var(--ud-tree-select-border);
   border-radius: var(--ud-tree-select-radius);
   background: var(--ud-color-bg-surface);
   cursor: pointer;
@@ -232,7 +232,7 @@
   max-height: var(--ud-tree-select-panel-max);
   max-width: var(--ud-tree-select-panel-max-width);
   overflow: hidden;
-  border: 1px solid var(--ud-color-border-card);
+  border: var(--ud-border-width) solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-m);
   background: var(--ud-color-bg-surface);
   box-shadow: var(--ud-shadow-down-s2);
@@ -260,7 +260,7 @@
   width: 100%;
   height: 32px;
   padding: 0 8px;
-  border: 1px solid var(--ud-color-border);
+  border: var(--ud-border-width) solid var(--ud-color-border);
   border-radius: var(--ud-radius-s);
   font: inherit;
 }

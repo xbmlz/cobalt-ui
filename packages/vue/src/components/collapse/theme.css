@@ -50,7 +50,7 @@
 }
 
 .ud-collapse--bordered .ud-collapse__header {
-  border-bottom: 1px solid var(--ud-color-divider);
+  border-bottom: var(--ud-border-width) solid var(--ud-color-divider);
 }
 
 .ud-collapse--filled .ud-collapse__header {

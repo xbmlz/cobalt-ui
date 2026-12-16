@@ -186,7 +186,7 @@
 /* Measured: the header keeps 24 below the title above its divider, the footer 24 above the buttons. */
 .ud-dialog--overflow .ud-dialog__header {
   padding-bottom: 24px;
-  border-bottom: 1px solid var(--ud-color-border-card);
+  border-bottom: var(--ud-border-width) solid var(--ud-color-border-card);
 }
 
 .ud-dialog--overflow .ud-dialog__body {
@@ -198,7 +198,7 @@
 }
 
 .ud-dialog--overflow .ud-dialog__footer {
-  border-top: 1px solid var(--ud-color-border-card);
+  border-top: var(--ud-border-width) solid var(--ud-color-border-card);
 }
 
 .ud-dialog__footer {

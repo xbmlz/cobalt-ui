@@ -25,7 +25,7 @@
   height: 28px;
   margin: 0;
   padding: 0 4px;
-  border: 1px solid var(--ud-color-border);
+  border: var(--ud-border-width) solid var(--ud-color-border);
   border-radius: var(--ud-radius-s);
   background: var(--ud-color-bg-surface);
   color: var(--ud-color-text);
@@ -88,7 +88,7 @@
   height: 28px;
   margin: 0;
   padding: 0 8px;
-  border: 1px solid var(--ud-color-border);
+  border: var(--ud-border-width) solid var(--ud-color-border);
   border-radius: var(--ud-radius-s);
   background: var(--ud-color-bg-surface);
   color: inherit;

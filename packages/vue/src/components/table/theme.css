@@ -38,12 +38,12 @@
 }
 
 .ud-table--bordered .ud-table__table {
-  border: 1px solid var(--ud-table-border-color);
+  border: var(--ud-border-width) solid var(--ud-table-border-color);
 }
 
 .ud-table__th {
   padding: var(--ud-table-padding-y) var(--ud-table-padding-x);
-  border-bottom: 1px solid var(--ud-table-border-color);
+  border-bottom: var(--ud-border-width) solid var(--ud-table-border-color);
   background: var(--ud-color-bg-surface);
   color: var(--ud-table-header-color);
   font-weight: var(--ud-font-weight-medium);
@@ -53,7 +53,7 @@
 
 .ud-table--bordered .ud-table__th + .ud-table__th,
 .ud-table--bordered .ud-table__td + .ud-table__td {
-  border-left: 1px solid var(--ud-table-border-color);
+  border-left: var(--ud-border-width) solid var(--ud-table-border-color);
 }
 
 /* table.md: with an internal scroll the header row stays pinned while the body moves. */
@@ -111,7 +111,7 @@
 
 .ud-table__td {
   padding: var(--ud-table-padding-y) var(--ud-table-padding-x);
-  border-bottom: 1px solid var(--ud-table-border-color);
+  border-bottom: var(--ud-border-width) solid var(--ud-table-border-color);
   vertical-align: middle;
 }
 
@@ -183,7 +183,7 @@
 /* table.md: a group row spans the table, takes N100 and toggles on any click. */
 .ud-table__group > td {
   padding: var(--ud-table-padding-y) var(--ud-table-padding-x);
-  border-bottom: 1px solid var(--ud-table-border-color);
+  border-bottom: var(--ud-border-width) solid var(--ud-table-border-color);
   background: var(--ud-color-bg-1);
   cursor: pointer;
 }
@@ -204,14 +204,14 @@
 /* table.md: the summary row can sit at the top or bottom and stays put while scrolling. */
 .ud-table__summary-row > td {
   padding: var(--ud-table-padding-y) var(--ud-table-padding-x);
-  border-bottom: 1px solid var(--ud-table-border-color);
+  border-bottom: var(--ud-border-width) solid var(--ud-table-border-color);
   background: var(--ud-color-bg-1);
   color: var(--ud-color-text);
   font-weight: var(--ud-font-weight-medium);
 }
 
 tfoot .ud-table__summary-row > td {
-  border-top: 1px solid var(--ud-table-border-color);
+  border-top: var(--ud-border-width) solid var(--ud-table-border-color);
   border-bottom: 0;
 }
 
@@ -311,7 +311,7 @@ tfoot .ud-table__summary-row > td {
   gap: 12px;
   margin-top: 8px;
   padding: 8px 12px;
-  border-top: 1px solid var(--ud-table-border-color);
+  border-top: var(--ud-border-width) solid var(--ud-table-border-color);
   background: var(--ud-color-bg-surface);
   box-shadow: var(--ud-shadow-up-s1);
 }

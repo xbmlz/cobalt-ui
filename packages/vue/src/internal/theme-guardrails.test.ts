@@ -571,3 +571,16 @@ describe('brand washes', () => {
     expect(alphas).toEqual([12, 20, 28, 35])
   })
 })
+
+describe('border width adoption', () => {
+  it('uses border-width tokens for 1px and hairline borders', () => {
+    const violations: string[] = []
+    for (const file of themeFiles()) {
+      for (const line of readFileSync(file, 'utf8').split('\n')) {
+        if (/^\s*border(?:-(?:top|bottom|left|right|block|inline))?: (?:1|0\.5)px(?:;| )/.test(line))
+          violations.push(`${file}: ${line.trim()}`)
+      }
+    }
+    expect(violations).toEqual([])
+  })
+})

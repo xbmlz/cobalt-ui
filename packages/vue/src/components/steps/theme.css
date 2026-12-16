@@ -41,7 +41,7 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  border: 1px solid var(--ud-color-text-placeholder);
+  border: var(--ud-border-width) solid var(--ud-color-text-placeholder);
   border-radius: var(--ud-radius-full);
   background: var(--ud-color-bg-surface);
   color: var(--ud-color-text-placeholder);

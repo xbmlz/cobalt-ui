@@ -359,7 +359,7 @@
   align-items: center;
   padding: 0 4px 0 12px;
   /* Reserved from the start so selecting a tab never shifts the row by 2px. */
-  border: 1px solid transparent;
+  border: var(--ud-border-width) solid transparent;
   border-bottom: 0;
   border-radius: var(--ud-radius-s) var(--ud-radius-s) 0 0;
   background: transparent;

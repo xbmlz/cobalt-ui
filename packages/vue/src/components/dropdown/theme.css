@@ -18,7 +18,7 @@
   max-height: 480px;
   padding: 8px 0;
   overflow: hidden;
-  border: 1px solid var(--ud-color-border-card);
+  border: var(--ud-border-width) solid var(--ud-color-border-card);
   border-radius: var(--ud-radius-s);
   background: var(--ud-color-bg-surface);
   color: var(--ud-color-text);
