@@ -19,6 +19,9 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [ScrollTop 回到顶部](/components/scroll-top) | 滚动后出现的返回顶部按钮 |
 | [QrCode 二维码](/components/qr-code) | SVG 二维码生成与展示 |
 | [Watermark 水印](/components/watermark) | 内容上方的重复文字水印 |
+| [Mockup 窗口容器](/components/mockup) | 浏览器、代码、手机与窗口外框 |
+| [PanelSplitter 面板分割](/components/panel-splitter) | 拖拽调整两个面板比例 |
+| [Swap 切换显示](/components/swap) | 按状态切换两个元素的可见性 |
 
 ## 数据录入
 
@@ -29,6 +32,7 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [AutoComplete 自动补全](/components/auto-complete) | 输入关键词过滤候选列表 |
 | [InputMask 输入掩码](/components/input-mask) | 按模板格式化输入 |
 | [InputChips 标签输入](/components/input-chips) | 回车或分隔符生成多个标签 |
+| [RichTextEditor 富文本编辑器](/components/rich-text-editor) | 所见即所得富文本输入与格式工具栏 |
 | [Form 表单](/components/form) | 规则校验、字段布局、校验时机与错误展示 |
 | [DatePicker 日期选择器](/components/date-picker) | 单日期、月份、年份与日期范围 |
 | [Calendar 日历](/components/calendar) | 独立月历网格与日期选择 |
@@ -43,7 +47,9 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [Slider 滑块](/components/slider) | 单滑块、双滑块、竖向与节点 |
 | [Rate 评分](/components/rate) | 星级评分、半星、即时提示与自定义图标 |
 | [Stepper 步进器](/components/stepper) | 整数增减、边界禁用、步长与长按 |
+| [Knob 旋钮](/components/knob) | 拖动或键盘调整连续数值 |
 | [Upload 上传](/components/upload) | 选择、拖拽与图片墙上传，格式 / 大小 / 数量校验、预览与重试 |
+| [SignaturePad 签名板](/components/signature-pad) | Canvas 手写签名与清除 |
 | [ColorPicker 颜色选择器](/components/color-picker) | 全量 / 限量色板、自定义色相与色值、取消颜色 |
 
 ## 数据显示
@@ -67,6 +73,7 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [Carousel 走马灯](/components/carousel) | 箭头、指示器、键盘与自动播放 |
 | [ChatBubble 聊天气泡](/components/chat-bubble) | 对话内容、头像与作者时间 |
 | [OrderList 排序列表](/components/order-list) | 上下移动与拖拽排序 |
+| [VirtualScroller 虚拟滚动](/components/virtual-scroller) | 固定行高长列表的高效渲染 |
 
 ## 导航
 
@@ -80,6 +87,8 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [Breadcrumb 面包屑](/components/breadcrumb) | 层级路径、超长折叠与单层级省略 |
 | [Dropdown 下拉菜单](/components/dropdown) | 悬停 / 点击 / 右键，级联与分组操作列表 |
 | [BottomTabs 底部导航](/components/bottom-tabs) | 底部主导航、图标与徽标 |
+| [CommandPalette 命令面板](/components/command-palette) | 搜索并执行命令的模态面板 |
+| [Dock 程序坞](/components/dock) | 图标导航栏，缩放、徽标与方向键 |
 
 ## 反馈
 
@@ -93,6 +102,7 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [Toast 全局提示](/components/toast) | 五种类型、显示时长、操作与关闭、多条合并 |
 | [Spin 加载中](/components/spin) | 尺寸、描述、颜色、延迟显示与蒙层加载 |
 | [Skeleton 骨架屏](/components/skeleton) | 文本与形状占位、卡片组合与渐进式加载 |
+| [Tour 漫游式引导](/components/tour) | 聚光灯高亮目标并逐步展示说明 |
 
 ## 规划中
 

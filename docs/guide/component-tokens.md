@@ -156,6 +156,13 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-input-label-gap` | `8px` |
 | `--ud-input-required-color` | `var(--ud-color-danger)` |
 
+## Command Palette
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-command-palette-offset` | `12vh` |
+| `--ud-command-palette-width` | `560px` |
+
 ## Container
 
 | Token | 默认值 |
@@ -195,6 +202,16 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-divider-color` | `var(--ud-color-divider)` |
 | `--ud-divider-text-color` | `var(--ud-color-text-secondary)` |
 | `--ud-divider-gap` | `var(--ud-space-4)` |
+
+## Dock
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-dock-item-size` | `var(--ud-control-height-xl)` |
+| `--ud-dock-icon-size` | `var(--ud-icon-size-md)` |
+| `--ud-dock-gap` | `var(--ud-space-2)` |
+| `--ud-dock-padding` | `var(--ud-space-2)` |
+| `--ud-dock-offset` | `var(--ud-space-5)` |
 
 ## Empty
 
@@ -267,6 +284,16 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-keyboard-key-padding` | `6px` |
 | `--ud-keyboard-key-font-size` | `var(--ud-font-size-caption)` |
 
+## Knob
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-knob-size` | `80px` |
+| `--ud-knob-track` | `var(--ud-color-border-muted)` |
+| `--ud-knob-fill` | `var(--ud-color-brand)` |
+| `--ud-knob-stroke-width` | `8` |
+| `--ud-knob-value-color` | `var(--ud-color-text)` |
+
 ## Listbox
 
 | Token | 默认值 |
@@ -274,6 +301,18 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-listbox-width` | `240px` |
 | `--ud-listbox-max-height` | `280px` |
 | `--ud-listbox-row-height` | `var(--ud-control-height-md)` |
+
+## Mockup
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-mockup-radius` | `var(--ud-radius-m)` |
+| `--ud-mockup-bg` | `var(--ud-color-bg-surface)` |
+| `--ud-mockup-frame` | `var(--ud-color-border-card)` |
+| `--ud-mockup-chrome-bg` | `var(--ud-color-bg-2)` |
+| `--ud-mockup-chrome-height` | `var(--ud-control-height-md)` |
+| `--ud-mockup-width` | `auto` |
+| `--ud-mockup-screen-height` | `240px` |
 
 ## Navigation Menu
 
@@ -300,6 +339,15 @@ description: 组件级 CSS 变量的公开覆盖面
 | Token | 默认值 |
 | --- | --- |
 | `--ud-notification-stripe` | `var(--ud-color-brand)` |
+
+## Panel Splitter
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-panel-splitter-ratio` | `50%` |
+| `--ud-panel-splitter-handle-size` | `var(--ud-space-3)` |
+| `--ud-panel-splitter-line` | `var(--ud-color-divider)` |
+| `--ud-panel-splitter-line-active` | `var(--ud-color-brand)` |
 
 ## Progress
 
@@ -342,6 +390,13 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-rate-disabled` | `var(--ud-color-text-disabled)` |
 | `--ud-input-message-gap` | `2px` |
 | `--ud-input-message-color` | `var(--ud-color-text-secondary)` |
+
+## Rich Text Editor
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-rte-min-height` | `160px` |
+| `--ud-rte-border` | `var(--ud-color-border)` |
 
 ## Scroll Bar
 
@@ -400,6 +455,12 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-select-clear-size` | `12px` |
 | `--ud-select-tag-padding-inline` | `6px` |
 | `--ud-select-tag-close-size` | `10px` |
+
+## Signature Pad
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-signature-pad-height` | `180px` |
 
 ## Slider
 
@@ -578,6 +639,12 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-toast-bg` | `var(--ud-color-info-subtle)` |
 | `--ud-toast-icon` | `var(--ud-color-brand)` |
 
+## Tour
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-tour-width` | `320px` |
+
 ## Transfer
 
 | Token | 默认值 |
@@ -629,6 +696,12 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-input-message-gap` | `2px` |
 | `--ud-input-message-color` | `var(--ud-color-text-secondary)` |
 | `--ud-input-required-color` | `var(--ud-color-danger)` |
+
+## Virtual Scroller
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-virtual-scroller-height` | `300px` |
 
 ## Watermark
 
