@@ -70,4 +70,27 @@ describe('tooltip branches', () => {
     await hover(wrapper)
     expect(document.body.querySelector('.ud-tooltip__bubble')).toBeNull()
   })
+
+  it('returns early when the overflow check has no parent or trigger', async () => {
+    const wrapper = mountTooltip({ onlyOverflow: true })
+    const anchor = wrapper.find('.anchor').element as HTMLElement
+    Object.defineProperty(anchor, 'scrollWidth', { configurable: true, value: 100 })
+    Object.defineProperty(anchor, 'clientWidth', { configurable: true, value: 100 })
+    Object.defineProperty(anchor, 'parentElement', { configurable: true, value: null })
+    const vm = wrapper.vm as unknown as { overflowing: () => boolean, place: () => void }
+    vm.place()
+    await hover(wrapper)
+    expect(document.body.querySelector('.ud-tooltip__bubble')).toBeNull()
+    wrapper.unmount()
+    expect(vm.overflowing()).toBe(false)
+  })
+
+  it('skips placement when the trigger or bubble is gone', async () => {
+    const wrapper = mountTooltip()
+    await hover(wrapper)
+    expect(document.body.querySelector('.ud-tooltip__bubble')).toBeTruthy()
+    const vm = wrapper.vm as unknown as { place: () => void }
+    wrapper.unmount()
+    expect(() => vm.place()).not.toThrow()
+  })
 })
