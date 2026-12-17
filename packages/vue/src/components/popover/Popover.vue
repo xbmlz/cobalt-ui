@@ -144,7 +144,8 @@ function place() {
     style.width = typeof props.width === 'number'
       ? `${props.width}px`
       : props.width
-    style.maxWidth = 'none'
+    // An explicit width may be narrower than the 280 recommendation; the CSS 420 cap still applies.
+    style.minWidth = '0'
   }
   cardStyle.value = style
   const body = bodyRef.value

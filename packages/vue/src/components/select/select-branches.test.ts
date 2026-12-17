@@ -88,6 +88,19 @@ describe('select branches', () => {
     expect(wrapper.emitted('visibleChange')?.at(-1)).toEqual([false])
   })
 
+  it('caps the menu width to the 120–420px range', async () => {
+    const wide = mountSelect()
+    wide.find('.ud-select__field').element.getBoundingClientRect = () => rect(100, 0, 600, 20)
+    await openMenu(wide)
+    expect(menu()!.style.width).toBe('420px')
+    wide.unmount()
+
+    const narrow = mountSelect()
+    narrow.find('.ud-select__field').element.getBoundingClientRect = () => rect(100, 0, 80, 20)
+    await openMenu(narrow)
+    expect(menu()!.style.width).toBe('120px')
+  })
+
   it('clamps the menu to the right edge and positions it below the field', async () => {
     const wrapper = mountSelect()
     const field = wrapper.find('.ud-select__field').element

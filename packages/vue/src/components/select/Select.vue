@@ -147,9 +147,9 @@ function place() {
   const rect = (field ?? root).getBoundingClientRect()
   // The menu is outside the select, so it no longer inherits the trigger's font.
   const font = getComputedStyle(root.querySelector('.ud-select__trigger') ?? root)
-  // Same 4px gap as --ud-select-menu-gap. The menu is at least 120px, matching --ud-select-menu-min-width.
+  // Same 4px gap as --ud-select-menu-gap. The menu follows the trigger width within the specified 120–420px range.
   const gap = 4
-  const width = Math.max(rect.width, 120)
+  const width = Math.min(Math.max(rect.width, 120), 420)
   const height = menu.offsetHeight
   const spaceBelow = window.innerHeight - rect.bottom
   const spaceAbove = rect.top

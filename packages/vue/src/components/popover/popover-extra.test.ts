@@ -122,7 +122,8 @@ describe('popover extras', () => {
     expect(card()?.querySelector('.ud-popover__body')?.textContent).toContain('内容')
     expect(card()?.querySelector('.ud-popover__arrow')).toBeNull()
     expect(card()?.style.width).toBe('220px')
-    expect(card()?.style.maxWidth).toBe('none')
+    expect(card()?.style.minWidth).toBe('0px')
+    expect(card()?.style.maxWidth).toBe('')
     wrapper.unmount()
 
     const loading = mountPopover({ loading: true, trigger: 'click' }, { footer: '<span class="foot">底部</span>' })

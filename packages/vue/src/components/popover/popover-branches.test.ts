@@ -197,7 +197,8 @@ describe('popover branches', () => {
     await nextTick()
     const pop = card()!
     expect(pop.style.width).toBe('20rem')
-    expect(pop.style.maxWidth).toBe('none')
+    expect(pop.style.minWidth).toBe('0px')
+    expect(pop.style.maxWidth).toBe('')
     expect(pop.querySelector('.custom-pop-icon')).toBeTruthy()
     expect(pop.querySelector('.custom-pop-title')).toBeTruthy()
     expect(pop.querySelector('.custom-pop-content')).toBeTruthy()

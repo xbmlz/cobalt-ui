@@ -329,6 +329,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-select-tag-pad` | `3px` |
 | `--ud-select-menu-gap` | `4px` |
 | `--ud-select-menu-min-width` | `120px` |
+| `--ud-select-menu-max-width` | `420px` |
 | `--ud-select-menu-max-height` | `246px` |
 | `--ud-select-tag-max-height` | `188px` |
 | `--ud-select-tag-bg` | `var(--ud-color-fill-secondary)` |
