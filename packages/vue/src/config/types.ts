@@ -227,4 +227,10 @@ export interface LocaleMessages {
     am: string
     pm: string
   }
+  scrollTop: {
+    label: string
+  }
+  qrCode: {
+    label: string
+  }
 }

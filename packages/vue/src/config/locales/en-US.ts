@@ -171,4 +171,10 @@ export const enUS: LocaleMessages = {
     am: 'AM',
     pm: 'PM',
   },
+  scrollTop: {
+    label: 'Back to top',
+  },
+  qrCode: {
+    label: 'QR code',
+  },
 }

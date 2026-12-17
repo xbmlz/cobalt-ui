@@ -23,6 +23,13 @@ export const sidebar: DefaultTheme.Sidebar = {
       text: '基础',
       items: [
         { text: 'Icon 图标', link: '/components/icon' },
+        { text: 'Divider 分割线', link: '/components/divider' },
+        { text: 'Container 容器', link: '/components/container' },
+        { text: 'Stack 堆叠', link: '/components/stack' },
+        { text: 'KeyboardKey 键盘按键', link: '/components/keyboard-key' },
+        { text: 'ScrollTop 回到顶部', link: '/components/scroll-top' },
+        { text: 'QrCode 二维码', link: '/components/qr-code' },
+        { text: 'Watermark 水印', link: '/components/watermark' },
       ],
     },
     {

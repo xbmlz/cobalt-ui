@@ -169,4 +169,10 @@ export const zhCN: LocaleMessages = {
     am: '上午',
     pm: '下午',
   },
+  scrollTop: {
+    label: '返回顶部',
+  },
+  qrCode: {
+    label: '二维码',
+  },
 }
