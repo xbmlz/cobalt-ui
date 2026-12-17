@@ -37,8 +37,12 @@ export const sidebar: DefaultTheme.Sidebar = {
       items: [
         { text: 'Button 按钮', link: '/components/button' },
         { text: 'Input 输入框', link: '/components/input' },
+        { text: 'AutoComplete 自动补全', link: '/components/auto-complete' },
+        { text: 'InputMask 输入掩码', link: '/components/input-mask' },
+        { text: 'InputChips 标签输入', link: '/components/input-chips' },
         { text: 'Form 表单', link: '/components/form' },
         { text: 'DatePicker 日期选择器', link: '/components/date-picker' },
+        { text: 'Calendar 日历', link: '/components/calendar' },
         { text: 'TimePicker 时间选择器', link: '/components/time-picker' },
         { text: 'Select 选择器', link: '/components/select' },
         { text: 'Cascader 级联选择', link: '/components/cascader' },
@@ -70,6 +74,11 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: 'Empty 空状态', link: '/components/empty' },
         { text: 'Placeholder 占位符', link: '/components/placeholder' },
         { text: 'ImageViewer 图片预览', link: '/components/image-viewer' },
+        { text: 'Listbox 列表选择', link: '/components/listbox' },
+        { text: 'Tree 树形控件', link: '/components/tree' },
+        { text: 'Carousel 走马灯', link: '/components/carousel' },
+        { text: 'ChatBubble 聊天气泡', link: '/components/chat-bubble' },
+        { text: 'OrderList 排序列表', link: '/components/order-list' },
       ],
     },
     {
@@ -82,6 +91,7 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: 'Pagination 分页', link: '/components/pagination' },
         { text: 'Breadcrumb 面包屑', link: '/components/breadcrumb' },
         { text: 'Dropdown 下拉菜单', link: '/components/dropdown' },
+        { text: 'BottomTabs 底部导航', link: '/components/bottom-tabs' },
       ],
     },
     {

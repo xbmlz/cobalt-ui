@@ -26,8 +26,12 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | --- | --- |
 | [Button 按钮](/components/button) | 基础按钮、按钮组、分裂按钮、图标和尺寸 |
 | [Input 输入框](/components/input) | 文本、数字、多行、验证码输入与输入组 |
+| [AutoComplete 自动补全](/components/auto-complete) | 输入关键词过滤候选列表 |
+| [InputMask 输入掩码](/components/input-mask) | 按模板格式化输入 |
+| [InputChips 标签输入](/components/input-chips) | 回车或分隔符生成多个标签 |
 | [Form 表单](/components/form) | 规则校验、字段布局、校验时机与错误展示 |
 | [DatePicker 日期选择器](/components/date-picker) | 单日期、月份、年份与日期范围 |
+| [Calendar 日历](/components/calendar) | 独立月历网格与日期选择 |
 | [TimePicker 时间选择器](/components/time-picker) | 时分合并、独立时分秒、12 小时制 |
 | [Select 选择器](/components/select) | 单选、多选、搜索与状态 |
 | [Cascader 级联选择](/components/cascader) | 基础 / 任意级、单选 / 多选与全路径回显 |
@@ -58,6 +62,11 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [Empty 空状态](/components/empty) | 空数据、无结果与初始化引导，尺寸与操作按钮 |
 | [Placeholder 占位符](/components/placeholder) | 默认图片与加载失败占位、尺寸与颜色 |
 | [ImageViewer 图片预览](/components/image-viewer) | 浮层预览、翻页、缩放、旋转、下载与自定义操作 |
+| [Listbox 列表选择](/components/listbox) | 单选 / 多选列表与键盘操作 |
+| [Tree 树形控件](/components/tree) | 展开收起、多选与层级勾选 |
+| [Carousel 走马灯](/components/carousel) | 箭头、指示器、键盘与自动播放 |
+| [ChatBubble 聊天气泡](/components/chat-bubble) | 对话内容、头像与作者时间 |
+| [OrderList 排序列表](/components/order-list) | 上下移动与拖拽排序 |
 
 ## 导航
 
@@ -70,6 +79,7 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [Pagination 分页](/components/pagination) | 普通 / 小型分页，总量、每页条数与跳转 |
 | [Breadcrumb 面包屑](/components/breadcrumb) | 层级路径、超长折叠与单层级省略 |
 | [Dropdown 下拉菜单](/components/dropdown) | 悬停 / 点击 / 右键，级联与分组操作列表 |
+| [BottomTabs 底部导航](/components/bottom-tabs) | 底部主导航、图标与徽标 |
 
 ## 反馈
 

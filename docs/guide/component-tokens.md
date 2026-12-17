@@ -32,6 +32,12 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-avatar-inner` | `0 0 0 0 transparent` |
 | `--ud-avatar-ring` | `0 0 0 0 transparent` |
 
+## Bottom Tabs
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-bottom-tabs-height` | `56px` |
+
 ## Button
 
 | Token | 默认值 |
@@ -75,6 +81,13 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-card-subtitle-font-size` | `var(--ud-font-size-body-sm)` |
 | `--ud-card-subtitle-line-height` | `var(--ud-line-body-sm)` |
 | `--ud-card-subtitle-color` | `var(--ud-color-text-secondary)` |
+
+## Carousel
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-carousel-height` | `240px` |
+| `--ud-carousel-arrow-size` | `32px` |
 
 ## Cascader
 
@@ -253,6 +266,14 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-keyboard-key-min-width` | `24px` |
 | `--ud-keyboard-key-padding` | `6px` |
 | `--ud-keyboard-key-font-size` | `var(--ud-font-size-caption)` |
+
+## Listbox
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-listbox-width` | `240px` |
+| `--ud-listbox-max-height` | `280px` |
+| `--ud-listbox-row-height` | `var(--ud-control-height-md)` |
 
 ## Navigation Menu
 
