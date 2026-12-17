@@ -621,7 +621,7 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
             </td>
           </tr>
           <tr
-            v-if="expandable && isRowExpanded(keyOf(item.row.original))"
+            v-if="expandable && item.kind === 'row' && isRowExpanded(keyOf(item.row.original))"
             class="ud-table__nested"
           >
             <td :colspan="columnCount + (selectable ? 1 : 0) + 1">
