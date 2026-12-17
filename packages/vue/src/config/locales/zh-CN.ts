@@ -175,4 +175,9 @@ export const zhCN: LocaleMessages = {
   qrCode: {
     label: '二维码',
   },
+  passwordIndicator: {
+    label: '密码强度',
+    empty: '输入密码查看强度',
+    levels: ['很弱', '较弱', '一般', '较强', '很强'],
+  },
 }

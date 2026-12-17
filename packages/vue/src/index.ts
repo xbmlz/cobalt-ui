@@ -64,6 +64,8 @@ export type {
 } from './components/form'
 export { ImageViewer } from './components/imageviewer'
 export type { ImageViewerImage } from './components/imageviewer'
+export { Indicator } from './components/indicator'
+export type { IndicatorOffset, IndicatorPlacement, IndicatorStatus } from './components/indicator'
 export { Input, InputAddon, InputArea, InputChars, InputGroup, InputNumber } from './components/input'
 export type { InputAddonOption, InputSize } from './components/input'
 export { InputChips } from './components/input-chips'
@@ -97,6 +99,12 @@ export { Pagination } from './components/pagination'
 export type { PaginationSize } from './components/pagination'
 export { PanelSplitter } from './components/panel-splitter'
 export type { PanelSplitterDirection } from './components/panel-splitter'
+export { evaluatePasswordStrength, PasswordIndicator } from './components/password-indicator'
+export type {
+  PasswordIndicatorProps,
+  PasswordStrength,
+  PasswordStrengthChecks,
+} from './components/password-indicator'
 export { Placeholder } from './components/placeholder'
 export type { PlaceholderType } from './components/placeholder'
 export { Popover } from './components/popover'
@@ -116,10 +124,24 @@ export { ScrollTop } from './components/scroll-top'
 export type { ScrollTopOffset, ScrollTopProps } from './components/scroll-top'
 export { Select } from './components/select'
 export type { SelectOption } from './components/select'
+export { SelectButton } from './components/select-button'
+export type {
+  SelectButtonModelValue,
+  SelectButtonOption,
+  SelectButtonSize,
+  SelectButtonValue,
+} from './components/select-button'
 export { SignaturePad } from './components/signature-pad'
 export type { SignaturePadHeight, SignaturePadProps } from './components/signature-pad'
 export { Slider } from './components/slider'
 export type { SliderMarks, SliderValue } from './components/slider'
+export { SpeedDial } from './components/speed-dial'
+export type {
+  SpeedDialDirection,
+  SpeedDialItem,
+  SpeedDialPosition,
+  SpeedDialSize,
+} from './components/speed-dial'
 export { Skeleton, Spin } from './components/spin'
 export type { SkeletonVariant, SpinColor, SpinDirection, SpinSize } from './components/spin'
 export { Stack } from './components/stack'
@@ -144,6 +166,8 @@ export { Timeline, TimelineItem } from './components/timeline'
 export type { TimelineDirection, TimelineSpacing, TimelineStatus } from './components/timeline'
 export { Toast, toast } from './components/toast'
 export type { ToastAction, ToastConfig, ToastHandle, ToastOptions, ToastType } from './components/toast'
+export { ToggleButton } from './components/toggle-button'
+export type { ToggleButtonProps } from './components/toggle-button'
 export { Tooltip } from './components/tooltip'
 export type { TooltipPlacement, TooltipProps } from './components/tooltip'
 export { Tour } from './components/tour'

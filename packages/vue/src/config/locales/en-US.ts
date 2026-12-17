@@ -177,4 +177,15 @@ export const enUS: LocaleMessages = {
   qrCode: {
     label: 'QR code',
   },
+  passwordIndicator: {
+    label: 'Password strength',
+    empty: 'Enter a password to check its strength',
+    levels: [
+      'Very weak',
+      'Weak',
+      'Fair',
+      'Strong',
+      'Very strong',
+    ],
+  },
 }

@@ -233,4 +233,9 @@ export interface LocaleMessages {
   qrCode: {
     label: string
   }
+  passwordIndicator: {
+    label: string
+    empty: string
+    levels: string[]
+  }
 }

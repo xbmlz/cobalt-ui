@@ -22,6 +22,7 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [Mockup 窗口容器](/components/mockup) | 浏览器、代码、手机与窗口外框 |
 | [PanelSplitter 面板分割](/components/panel-splitter) | 拖拽调整两个面板比例 |
 | [Swap 切换显示](/components/swap) | 按状态切换两个元素的可见性 |
+| [Indicator 指示标记](/components/indicator) | 在元素角落放置圆点、数字或自定义标记 |
 
 ## 数据录入
 
@@ -33,11 +34,14 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [InputMask 输入掩码](/components/input-mask) | 按模板格式化输入 |
 | [InputChips 标签输入](/components/input-chips) | 回车或分隔符生成多个标签 |
 | [RichTextEditor 富文本编辑器](/components/rich-text-editor) | 所见即所得富文本输入与格式工具栏 |
+| [ToggleButton 切换按钮](/components/toggle-button) | 切换布尔状态的按钮 |
+| [PasswordIndicator 密码强度](/components/password-indicator) | 实时评估并展示密码强度 |
 | [Form 表单](/components/form) | 规则校验、字段布局、校验时机与错误展示 |
 | [DatePicker 日期选择器](/components/date-picker) | 单日期、月份、年份与日期范围 |
 | [Calendar 日历](/components/calendar) | 独立月历网格与日期选择 |
 | [TimePicker 时间选择器](/components/time-picker) | 时分合并、独立时分秒、12 小时制 |
 | [Select 选择器](/components/select) | 单选、多选、搜索与状态 |
+| [SelectButton 选择按钮](/components/select-button) | 单选 / 多选按钮组与方向键 |
 | [Cascader 级联选择](/components/cascader) | 基础 / 任意级、单选 / 多选与全路径回显 |
 | [TreeSelect 树选择](/components/tree-select) | 基础 / 勾选型、单选 / 多选、搜索与已选层级回显 |
 | [Transfer 穿梭框](/components/transfer) | 双栏穿梭、搜索、全选、清空与已选项移除 |
@@ -89,6 +93,7 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [BottomTabs 底部导航](/components/bottom-tabs) | 底部主导航、图标与徽标 |
 | [CommandPalette 命令面板](/components/command-palette) | 搜索并执行命令的模态面板 |
 | [Dock 程序坞](/components/dock) | 图标导航栏，缩放、徽标与方向键 |
+| [SpeedDial 悬浮快捷操作](/components/speed-dial) | 悬浮按钮展开多个快捷操作 |
 
 ## 反馈
 

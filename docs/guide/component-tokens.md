@@ -242,6 +242,14 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-imageviewer-gap` | `8px` |
 | `--ud-imageviewer-icon` | `16px` |
 
+## Indicator
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-indicator-bg` | `var(--ud-color-danger)` |
+| `--ud-indicator-offset-x` | `0px` |
+| `--ud-indicator-offset-y` | `0px` |
+
 ## Input
 
 | Token | 默认值 |
@@ -348,6 +356,12 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-panel-splitter-handle-size` | `var(--ud-space-3)` |
 | `--ud-panel-splitter-line` | `var(--ud-color-divider)` |
 | `--ud-panel-splitter-line-active` | `var(--ud-color-brand)` |
+
+## Password Indicator
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-password-indicator-active` | `var(--ud-color-danger)` |
 
 ## Progress
 
@@ -456,6 +470,17 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-select-tag-padding-inline` | `6px` |
 | `--ud-select-tag-close-size` | `10px` |
 
+## Select Button
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-select-button-height` | `var(--ud-control-height-md)` |
+| `--ud-select-button-font` | `var(--ud-font-size-body)` |
+| `--ud-select-button-line` | `var(--ud-line-body)` |
+| `--ud-select-button-padding` | `var(--ud-space-4)` |
+| `--ud-select-button-gap` | `var(--ud-space-2)` |
+| `--ud-select-button-icon` | `var(--ud-icon-size-xs)` |
+
 ## Signature Pad
 
 | Token | 默认值 |
@@ -482,6 +507,17 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-slider-thumb-color` | `var(--ud-color-white)` |
 | `--ud-slider-thumb-ring` | `var(--ud-color-border)` |
 | `--ud-slider-mark-dot-ring` | `var(--ud-color-border)` |
+
+## Speed Dial
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-speed-dial-size` | `var(--ud-control-height-xl)` |
+| `--ud-speed-dial-action-size` | `var(--ud-control-height-lg)` |
+| `--ud-speed-dial-icon-size` | `var(--ud-icon-size-md)` |
+| `--ud-speed-dial-action-icon-size` | `var(--ud-icon-size-xs)` |
+| `--ud-speed-dial-gap` | `var(--ud-space-3)` |
+| `--ud-speed-dial-offset` | `var(--ud-space-5)` |
 
 ## Spin
 
