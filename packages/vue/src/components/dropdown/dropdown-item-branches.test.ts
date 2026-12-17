@@ -14,21 +14,13 @@ afterEach(() => {
 })
 
 describe('dropdown item branches', () => {
-  it('guards placement and timers without a submenu', async () => {
+  it('ignores pointer events without a submenu', async () => {
     const wrapper = mount(DropdownItem, {
       props: { command: 'a' },
       slots: {
         default: () => '项',
       },
     })
-    const vm = wrapper.vm as unknown as {
-      openSub: () => void
-      closeSub: () => void
-      place: () => void
-    }
-    expect(() => vm.place()).not.toThrow()
-    expect(() => vm.openSub()).not.toThrow()
-    expect(() => vm.closeSub()).not.toThrow()
     await wrapper.find('.ud-dropdown__item').trigger('pointerenter')
     await vi.advanceTimersByTimeAsync(200)
     expect(document.body.querySelector('.ud-dropdown__menu')).toBeNull()

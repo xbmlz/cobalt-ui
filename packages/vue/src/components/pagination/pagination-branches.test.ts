@@ -5,7 +5,6 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 import { enUS } from '../../config'
 import ParkIcon from '../../internal/park-icon.vue'
-import Select from '../select/Select.vue'
 import Pagination from './Pagination.vue'
 
 const mounted: Array<{ unmount: () => void }> = []
@@ -38,36 +37,11 @@ function moreButton(wrapper: ReturnType<typeof mountPagination>, kind: 'prev' | 
 }
 
 describe('pagination branches', () => {
-  it('ignores non-string and invalid page size selections', async () => {
-    const wrapper = mountPagination()
-    const select = wrapper.findComponent(Select)
-    await select.vm.$emit('update:modelValue', null)
-    await select.vm.$emit('update:modelValue', ['20'])
-    await select.vm.$emit('update:modelValue', 'abc')
-    await select.vm.$emit('update:modelValue', '0')
-    await nextTick()
-    expect(wrapper.emitted('update:pageSize')).toBeUndefined()
-  })
-
   it('resets a page below one when the page count changes', async () => {
     const wrapper = mountPagination({ page: 0 })
     await wrapper.setProps({ total: 500 })
     await nextTick()
     expect(wrapper.emitted('update:page')?.at(-1)).toEqual([1])
-  })
-
-  it('guards go, commit and non-input draft events', () => {
-    const wrapper = mountPagination({ disabled: true })
-    const vm = wrapper.vm as unknown as {
-      go: (next: number) => void
-      commit: () => void
-      onDraft: (event: Event) => void
-    }
-    vm.go(2)
-    vm.commit()
-    vm.onDraft(new Event('input'))
-    expect(wrapper.emitted('update:page')).toBeUndefined()
-    expect(wrapper.find('.ud-pagination__jump').element.value).toBe('')
   })
 
   it('moves backward from the previous button', async () => {

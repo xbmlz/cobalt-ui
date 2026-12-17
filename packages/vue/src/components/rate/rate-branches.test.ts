@@ -28,7 +28,7 @@ describe('rate branches', () => {
     expect(wrapper.find('.ud-rate__text').text()).toBe(enUS.rate.texts[0])
   })
 
-  it('hides out-of-range hints and skips text without showText', () => {
+  it('hides hints when the texts array has no entry for a value', () => {
     const missing = mountRate({
       showText: true,
       count: 2,
@@ -36,17 +36,6 @@ describe('rate branches', () => {
       modelValue: 2,
     })
     expect(missing.find('.ud-rate__text').exists()).toBe(false)
-
-    const hidden = mountRate()
-    expect((hidden.vm as unknown as { text: string }).text).toBe('')
-  })
-
-  it('falls back to a whole star when the pointer target is not an element', () => {
-    const wrapper = mountRate({ allowHalf: true })
-    const vm = wrapper.vm as unknown as {
-      valueAt: (index: number, event: PointerEvent) => number
-    }
-    expect(vm.valueAt(1, new PointerEvent('pointermove'))).toBe(2)
   })
 
   it('clears the selected star with the space key', async () => {

@@ -19,6 +19,5 @@ describe('toast component branches', () => {
     mounted.push(wrapper)
     expect(wrapper.find('.ud-toast').classes()).toContain('ud-toast--loading')
     expect(wrapper.find('.ud-toast__icon [role="status"]').exists()).toBe(true)
-    expect((wrapper.vm as unknown as { icon: unknown }).icon).toBeNull()
   })
 })

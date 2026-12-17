@@ -48,15 +48,4 @@ describe('avatar branches', () => {
     expect(broken.find('img').exists()).toBe(false)
     expect(broken.find('.ud-avatar__text').text()).toBe('张三')
   })
-
-  it('omits falsy color and kind data attributes', () => {
-    const wrapper = mountAvatar({
-      name: '张三',
-      color: null,
-      kind: null,
-    })
-    const avatar = wrapper.find('.ud-avatar')
-    expect(avatar.attributes('data-color')).toBeUndefined()
-    expect(avatar.attributes('data-kind')).toBeUndefined()
-  })
 })

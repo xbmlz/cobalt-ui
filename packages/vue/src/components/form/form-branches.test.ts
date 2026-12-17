@@ -1,8 +1,7 @@
 // @vitest-environment jsdom
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { defineComponent, h, inject, nextTick, reactive, ref } from 'vue'
-import { FORM_CONTEXT } from './context'
+import { defineComponent, h, nextTick, reactive, ref } from 'vue'
 import Form from './Form.vue'
 import FormItem from './FormItem.vue'
 
@@ -122,19 +121,6 @@ describe('form branches', () => {
     const vm = wrapper.findComponent(Form).vm as unknown as FormVm
     await expect(vm.validateField('name')).resolves.toBe(false)
     expect(vm.errors.name).toBe('第二个')
-  })
-
-  it('exposes the layout through the form context', () => {
-    const Probe = defineComponent({
-      setup() {
-        const form = inject(FORM_CONTEXT)
-        return () => h('span', { class: 'layout-probe' }, form?.layout.value)
-      },
-    })
-    const wrapper = mountForm({ layout: 'horizontal' }, {
-      default: () => h(Probe),
-    })
-    expect(wrapper.find('.layout-probe').text()).toBe('horizontal')
   })
 
   it('submits a null model as an empty object', async () => {

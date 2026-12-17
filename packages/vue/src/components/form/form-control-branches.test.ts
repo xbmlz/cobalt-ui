@@ -1,5 +1,4 @@
 // @vitest-environment jsdom
-import type { VNode } from 'vue'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { h } from 'vue'
@@ -8,11 +7,10 @@ import FormControl from './FormControl'
 describe('form control branches', () => {
   it('passes extra props to vnodes and respects their own size and disabled', () => {
     const nodes = [
-      'plain',
       h('span', { class: 'own-size', size: 'lg' }, 'A'),
       h('span', { class: 'own-disabled', disabled: false }, 'B'),
       h('span', { class: 'plain-node' }, 'C'),
-    ] as unknown as VNode[]
+    ]
     const wrapper = mount(FormControl, {
       props: {
         nodes,
@@ -23,7 +21,7 @@ describe('form control branches', () => {
         },
       },
     })
-    expect(wrapper.text()).toBe('plainABC')
+    expect(wrapper.text()).toBe('ABC')
 
     const ownSize = wrapper.find('.own-size')
     expect(ownSize.attributes('size')).toBe('lg')

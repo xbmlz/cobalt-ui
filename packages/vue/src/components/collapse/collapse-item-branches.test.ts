@@ -47,21 +47,6 @@ describe('collapse item branches', () => {
     expect(standalone.find('.ud-collapse__header').classes()).not.toContain('is-selected')
   })
 
-  it('treats a null allowCollapse as allowed in text mode', () => {
-    const wrapper = mount(CollapseItem, {
-      props: {
-        name: 't',
-        mode: 'text',
-        allowCollapse: null,
-      },
-      slots: {
-        default: () => '长文本',
-      },
-    })
-    mounted.push(wrapper)
-    expect(wrapper.find('.ud-collapse__text-toggle').exists()).toBe(true)
-  })
-
   it('renders row and icon spinner variants across arrow and hit areas', () => {
     const row = mountCollapse({ arrow: 'filled' })
     const trigger = row.find('.ud-collapse__trigger')

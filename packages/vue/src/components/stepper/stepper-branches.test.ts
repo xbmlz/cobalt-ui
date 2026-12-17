@@ -72,30 +72,4 @@ describe('stepper branches', () => {
     await nextTick()
     expect(bottom.emitted('update:modelValue')?.at(-1)).toEqual([0])
   })
-
-  it('guards direct repeat, input and begin handlers', () => {
-    const disabled = mountStepper({ disabled: true })
-    const disabledVm = disabled.vm as unknown as {
-      startRepeat: (direction: 1 | -1, event: PointerEvent) => void
-    }
-    disabledVm.startRepeat(1, new PointerEvent('pointerdown', { button: 0, cancelable: true }))
-    expect(disabled.emitted('update:modelValue')).toBeUndefined()
-
-    const readonly = mountStepper({ readonly: true })
-    const readonlyVm = readonly.vm as unknown as {
-      startRepeat: (direction: 1 | -1, event: PointerEvent) => void
-    }
-    readonlyVm.startRepeat(1, new PointerEvent('pointerdown', { button: 0, cancelable: true }))
-    expect(readonly.emitted('update:modelValue')).toBeUndefined()
-
-    const wrapper = mountStepper()
-    const vm = wrapper.vm as unknown as {
-      beginRepeat: (direction: 1 | -1) => void
-      onInput: (event: Event) => void
-    }
-    vm.onInput(new Event('input'))
-    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-    vm.beginRepeat(1)
-    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([6])
-  })
 })

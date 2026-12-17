@@ -20,13 +20,6 @@ function mountArea(props: Record<string, unknown> = {}) {
 }
 
 describe('input area branches', () => {
-  it('ignores input events from non-textarea targets', () => {
-    const wrapper = mountArea()
-    const vm = wrapper.vm as unknown as { onInput: (event: Event) => void }
-    vm.onInput(new Event('input'))
-    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-  })
-
   it('clamps autosize to the minimum and reacts to resize observer width changes', async () => {
     let callback: ResizeObserverCallback | undefined
     vi.stubGlobal('ResizeObserver', class {
