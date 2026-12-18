@@ -93,6 +93,7 @@ const data = [
 | ProForm | [高级表单](/pro/form) |
 | ProLayout | [高级布局](/pro/layout) |
 | ProList | [高级列表](/pro/list) |
+| ProSkeleton | [骨架屏](/pro/skeleton) |
 | ProTable | [高级表格](/pro/table) |
 
 ## 类型与扩展
@@ -105,5 +106,6 @@ Pro 组件导出的类型可用于构建自己的配置：
 - `ProLayoutMenuItem`、`ProLayoutBreadcrumbItem`
 - `ProCardTab`
 - `ProListMetas`、`ProListRequest`
+- `ProSkeletonType`
 
 返回 [Pro 总览](/pro/)。

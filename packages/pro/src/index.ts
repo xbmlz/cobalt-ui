@@ -32,6 +32,8 @@ export type {
   ProListResponse,
   ProListTag,
 } from './pro-list'
+export { ProSkeleton } from './pro-skeleton'
+export type { ProSkeletonType } from './pro-skeleton'
 export { ProTable } from './pro-table'
 export type {
   ProTableColumn,

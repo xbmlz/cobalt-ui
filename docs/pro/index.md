@@ -46,6 +46,7 @@ const columns: ProTableColumn[] = [
 | [ProForm 高级表单](/pro/form) | schema 驱动字段、校验与异步提交 |
 | [ProLayout 高级布局](/pro/layout) | 侧边 / 顶部导航、嵌套菜单与面包屑 |
 | [ProList 高级列表](/pro/list) | metas 映射、请求分页与卡片式列表 |
+| [ProSkeleton 骨架屏](/pro/skeleton) | 列表、描述列表与结果页占位骨架 |
 | [ProTable 高级表格](/pro/table) | 请求驱动、搜索、树形、行内编辑与批量选择 |
 
 ## 与基础组件的关系

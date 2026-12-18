@@ -142,6 +142,7 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: 'ProForm 高级表单', link: '/pro/form' },
         { text: 'ProLayout 高级布局', link: '/pro/layout' },
         { text: 'ProList 高级列表', link: '/pro/list' },
+        { text: 'ProSkeleton 骨架屏', link: '/pro/skeleton' },
         { text: 'ProTable 高级表格', link: '/pro/table' },
       ],
     },
