@@ -5,12 +5,14 @@ import { ChatBubble } from '@universe-ui/vue'
 <template>
   <div class="chat-bubble-demo">
     <ChatBubble
+      avatar="/photos/photo-1.svg"
       author-name="林安"
       time="14:20"
       content="下午三点评审，记得带上交互稿。"
     />
     <ChatBubble
       placement="end"
+      avatar="/photos/photo-2.svg"
       author-name="周舟"
       time="14:22"
       content="收到，我先把流程标注补齐。"
@@ -25,6 +27,6 @@ import { ChatBubble } from '@universe-ui/vue'
   gap: 16px;
   padding: 20px;
   border-radius: var(--ud-radius-m);
-  background: var(--ud-color-bg-1);
+  background: var(--ud-color-bg-surface);
 }
 </style>
