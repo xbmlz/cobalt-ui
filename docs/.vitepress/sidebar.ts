@@ -96,6 +96,7 @@ export const sidebar: DefaultTheme.Sidebar = {
     {
       text: 'Pro 组件',
       items: [
+        { text: 'ProForm 高级表单', link: '/components/pro-form' },
         { text: 'ProTable 高级表格', link: '/components/pro-table' },
       ],
     },

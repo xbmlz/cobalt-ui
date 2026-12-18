@@ -149,3 +149,38 @@
 .ud-pro-table__columns .ud-checkbox {
   min-height: 28px;
 }
+
+.ud-pro-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ud-space-4);
+  width: 100%;
+  min-width: 0;
+  color: var(--ud-color-text);
+  font-family: var(--ud-font-family);
+}
+
+.ud-pro-form__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ud-space-2) var(--ud-space-4);
+}
+
+.ud-pro-form .ud-pro-form__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ud-color-text);
+  font-size: var(--ud-font-size-title);
+  font-weight: var(--ud-font-weight-semibold);
+  line-height: var(--ud-line-title);
+}
+
+.ud-pro-form .ud-pro-form__description {
+  margin: 0;
+  padding: 0;
+  color: var(--ud-color-text-secondary);
+  font-size: var(--ud-font-size-body-sm);
+  line-height: var(--ud-line-body-sm);
+}
