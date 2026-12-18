@@ -1,13 +1,16 @@
 ---
 title: ProTable
-description: 通过 request 驱动的表格，内置搜索、工具栏、服务端分页排序、列设置与全屏。
+description: 通过 request 驱动的表格，内置搜索、工具栏、服务端分页排序、树形分组、列设置与全屏。
 ---
 
 # ProTable 高级表格
 
-ProTable 在 `Table` 之上补齐请求驱动的工作流：搜索条件、分页、排序、刷新、密度、列显隐和全屏统一收口在一个组件里。它在 `request` 模式下把 `current`、`pageSize`、搜索字段和排序器合并成一个参数对象交给请求函数，并负责加载态、错误态、请求竞态和分页总数。
+ProTable 在 `Table` 之上补齐请求驱动的工作流：搜索条件、分页、排序、刷新、密度、列显隐、全屏以及树形 / 分组 / 拖拽等高级表格能力统一收口在一个组件里。它在 `request` 模式下把 `current`、`pageSize`、搜索字段和排序器合并成一个参数对象交给请求函数，并负责加载态、错误态、请求竞态和分页总数。
 
 :::demo pro-table/basic 请求驱动的成员列表
+:::
+
+:::demo pro-table/tree 树形数据的本地模式
 :::
 
 ## 两种数据模式
@@ -62,6 +65,8 @@ const columns: ProTableColumn[] = [
 
 搜索值只有在点击“查询”或回车时才会进入请求，不会随每次输入触发请求。`resetSearch()` 会恢复默认值并回到第一页，`hideInSearch` 可阻止某一列进入自动生成的搜索区。
 
+搜索项超过 `searchCollapseLimit`（默认 3）时会折叠，并显示“展开 / 收起”。`searchDefaultCollapsed` 控制初始状态，`searchCollapsible: false` 可关闭折叠。
+
 ## 工具栏与列设置
 
 工具栏默认包含刷新、密度、列设置和全屏。`options` 可逐项关闭：
@@ -76,9 +81,36 @@ const columns: ProTableColumn[] = [
 
 列设置面板只影响当前表格实例的显隐状态；`hideInTable` 控制某一列是否默认隐藏，`hideInSearch` 单独控制搜索区。序号列由 `show-index` 打开，会跟随分页计算当前页的起始序号。
 
+传入 `persist-key` 后，列显隐会写入 `localStorage` 并在挂载时恢复；也可以用 `v-model:column-state` 完全受控列状态。`resetColumns()` 不会直接暴露，但“恢复默认”按钮会清空当前覆盖值。
+
+```vue
+<ProTable
+  :request="request"
+  :columns="columns"
+  persist-key="users-table"
+/>
+```
+
+## 高级表格能力
+
+ProTable 直接透传 `Table` 的树形、分组、拖拽和总结行能力：
+
+| 属性 | 说明 |
+| --- | --- |
+| `tree` | 行数据带 `children`，首列显示展开箭头 |
+| `expandable` | 显示独立展开列，配合 `expand` 插槽 |
+| `groupBy` | 按列键聚合行并渲染可折叠的分组行 |
+| `rowSortable` | 行拖拽手柄，拖放后触发 `rowMove` |
+| `columnSortable` | 列拖拽手柄，拖放后触发 `columnMove` |
+| `summaryPosition` | 总结行位于 `'top'` 或 `'bottom'` |
+
+拖拽事件只负责报告 `from` / `to` 行键或列键，排序后的 `data` / `columns` 由调用方写回，和底层 `Table` 的契约一致。
+
 ## 错误与竞态
 
 `request` 抛错或返回 `success: false` 时，表格会清空数据并把错误文案显示在空状态中，同时触发 `error` 事件。发起新请求会作废之前的响应，较晚返回的旧请求不会覆盖新数据。
+
+每次请求都会收到一个 `AbortSignal`：新请求开始或 ProTable 卸载时，上一个请求的 signal 会被 abort。请求函数可以把 signal 传给 `fetch` 或取消令牌；即使请求方忽略 signal，ProTable 也会通过请求序号丢弃过期响应。
 
 ## 单元格展示
 
@@ -91,7 +123,7 @@ const columns: ProTableColumn[] = [
 
 ## 当前范围
 
-P0 已覆盖请求模式、本地模式、搜索、服务端分页与排序、刷新、密度、列显隐、全屏、加载 / 错误 / 竞态处理、序号列与基础值类型格式化。树形数据、分组、拖拽排序、可编辑单元格和批量工具栏属于后续版本；这些能力仍可直接使用底层 `Table` 的对应 props 和插槽。
+当前版本已覆盖请求模式、本地模式、搜索与折叠、服务端分页与排序、刷新、密度、列显隐与持久化、全屏、加载 / 错误 / 竞态处理、请求取消、序号列、基础值类型格式化，以及树形、分组、行 / 列拖拽和总结行。可编辑单元格、schema 表单、ProLayout 和完整的批量操作工具栏仍属于后续版本；当前 ProTable 只负责高级表格本身，不宣称覆盖完整 Ant Design Pro 的所有能力。
 
 ## API
 
@@ -119,6 +151,17 @@ P0 已覆盖请求模式、本地模式、搜索、服务端分页与排序、�
 | `emptyText` | 空状态文案；请求错误时显示错误信息 | `string` | `'暂无数据'` |
 | `showIndex` | 是否显示序号列 | `boolean` | `false` |
 | `selectable` | 是否启用勾选列与批量栏 | `boolean` | `false` |
+| `tree` | 树形数据模式 | `boolean` | `false` |
+| `expandable` | 显示独立展开列 | `boolean` | `false` |
+| `groupBy` | 分组列键 | `string` | - |
+| `rowSortable` | 行拖拽手柄，拖放触发 `rowMove` | `boolean` | `false` |
+| `columnSortable` | 列拖拽手柄，拖放触发 `columnMove` | `boolean` | `false` |
+| `summaryPosition` | 总结行位置 | `'top' \| 'bottom'` | `'bottom'` |
+| `searchCollapsible` | 搜索项过多时是否允许折叠 | `boolean` | `true` |
+| `searchDefaultCollapsed` | 搜索区初始是否折叠 | `boolean` | `true` |
+| `searchCollapseLimit` | 折叠阈值 | `number` | `3` |
+| `persistKey` | 列显隐持久化键；写入 `localStorage` | `string` | `''` |
+| `columnState` | 受控列显隐状态（`v-model:column-state`） | `Record<string, boolean>` | `{}` |
 
 ### ProTable Events
 
@@ -127,6 +170,8 @@ P0 已覆盖请求模式、本地模式、搜索、服务端分页与排序、�
 | `load` | 请求即将发出 | `params: ProTableRequestParams` |
 | `success` | 请求成功 | `response: ProTableResponse` |
 | `error` | 请求失败或被 `success: false` 拒绝 | `error: unknown` |
+| `rowMove` | 行被拖放到另一行 | `(from: string, to: string)` |
+| `columnMove` | 列被拖放到另一列 | `(from: string, to: string)` |
 
 ### ProTable Slots
 
@@ -169,6 +214,7 @@ interface ProTableRequestParams {
   current: number
   pageSize: number
   sorter?: { field: string, order: 'asc' | 'desc' }
+  signal?: AbortSignal
   [key: string]: unknown
 }
 

@@ -34,6 +34,16 @@ const props = withDefaults(defineProps<{
   emptyText?: string
   showIndex?: boolean
   selectable?: boolean
+  tree?: boolean
+  expandable?: boolean
+  groupBy?: string
+  rowSortable?: boolean
+  columnSortable?: boolean
+  summaryPosition?: 'top' | 'bottom'
+  searchCollapsible?: boolean
+  searchDefaultCollapsed?: boolean
+  searchCollapseLimit?: number
+  persistKey?: string
 }>(), {
   rowKey: 'id',
   pagination: true,
@@ -52,16 +62,30 @@ const props = withDefaults(defineProps<{
   emptyText: '暂无数据',
   showIndex: false,
   selectable: false,
+  tree: false,
+  expandable: false,
+  rowSortable: false,
+  columnSortable: false,
+  summaryPosition: 'bottom',
+  searchCollapsible: true,
+  searchDefaultCollapsed: true,
+  searchCollapseLimit: 3,
+  persistKey: '',
 })
 
 const emit = defineEmits<{
   load: [params: ProTableRequestParams]
   success: [response: ProTableResponse]
   error: [error: unknown]
+  rowMove: [from: string, to: string]
+  columnMove: [from: string, to: string]
 }>()
 
 const selected = defineModel<string[]>('selected', {
   default: () => [],
+})
+const columnState = defineModel<Record<string, boolean>>('columnState', {
+  default: () => ({}),
 })
 const slots = useSlots()
 
@@ -89,6 +113,7 @@ const loading = ref(false)
 const error = ref('')
 const sorter = shallowRef<{ field: string, order: 'asc' | 'desc' } | null>(null)
 let requestSequence = 0
+let activeController: AbortController | undefined
 
 const size = ref<TableSize>(props.size)
 const densityOptions: SelectOption[] = [
@@ -136,6 +161,13 @@ function initialSearch(fields: ProTableSearchField[]) {
   }, {})
 }
 
+const searchCollapsed = ref(props.searchDefaultCollapsed)
+const searchCollapseLimit = computed(() => Math.max(1, props.searchCollapseLimit))
+const searchCollapsible = computed(() => props.searchCollapsible && resolvedSearchFields.value.length > searchCollapseLimit.value)
+const displayedSearchFields = computed(() => searchCollapsible.value && searchCollapsed.value
+  ? resolvedSearchFields.value.slice(0, searchCollapseLimit.value)
+  : resolvedSearchFields.value)
+
 const search = ref<Record<string, string>>({})
 const appliedSearch = ref<Record<string, string>>({})
 watch(resolvedSearchFields, (fields) => {
@@ -160,23 +192,21 @@ const requestParams = computed<ProTableRequestParams>(() => ({
     : {}),
 }))
 
-const visibility = ref<Record<string, boolean>>({})
-
-watch(() => props.columns, (columns) => {
-  const next = { ...visibility.value }
-  for (const column of flattenColumns(columns)) {
-    if (!(column.key in next))
-      next[column.key] = !column.hideInTable
-  }
-  visibility.value = next
-}, { immediate: true, deep: true })
-
 const settingsColumns = computed(() => flattenColumns(props.columns))
-const hiddenColumns = computed(() => settingsColumns.value.filter(column => visibility.value[column.key] === false).length)
+const storageKey = computed(() => props.persistKey
+  ? `ud-pro-table:${props.persistKey}`
+  : '')
+const columnVisibility = computed<Record<string, boolean>>(() => {
+  const result: Record<string, boolean> = {}
+  for (const column of settingsColumns.value)
+    result[column.key] = columnState.value[column.key] ?? !column.hideInTable
+  return result
+})
+const hiddenColumns = computed(() => settingsColumns.value.filter(column => columnVisibility.value[column.key] === false).length)
 
 function visibleColumns(list: ProTableColumn[]): ProTableColumn[] {
   return list.flatMap((column) => {
-    if (visibility.value[column.key] === false)
+    if (columnVisibility.value[column.key] === false)
       return []
     if (column.children?.length) {
       const children = visibleColumns(column.children)
@@ -254,13 +284,16 @@ async function load() {
     error.value = ''
     return
   }
+  activeController?.abort()
+  const controller = new AbortController()
+  activeController = controller
   const sequence = ++requestSequence
   loading.value = true
   error.value = ''
   emit('load', { ...requestParams.value })
   try {
-    const response = await props.request({ ...requestParams.value })
-    if (sequence !== requestSequence)
+    const response = await props.request({ ...requestParams.value, signal: controller.signal })
+    if (sequence !== requestSequence || controller.signal.aborted)
       return
     if (response.success === false)
       throw new Error(response.message || '数据加载失败')
@@ -269,7 +302,7 @@ async function load() {
     emit('success', response)
   }
   catch (cause) {
-    if (sequence !== requestSequence)
+    if (sequence !== requestSequence || controller.signal.aborted)
       return
     remoteData.value = []
     remoteTotal.value = 0
@@ -332,14 +365,37 @@ function onSortChange(key: string | null, direction: 'asc' | 'desc' | null) {
 }
 
 function setColumnVisible(key: string, value: boolean) {
-  visibility.value = {
-    ...visibility.value,
+  columnState.value = {
+    ...columnState.value,
     [key]: value,
   }
 }
 
 function resetColumns() {
-  visibility.value = Object.fromEntries(settingsColumns.value.map(column => [column.key, !column.hideInTable]))
+  columnState.value = Object.fromEntries(settingsColumns.value.map(column => [column.key, !column.hideInTable]))
+}
+
+function restoreColumnState() {
+  if (!storageKey.value)
+    return
+  try {
+    const raw = localStorage.getItem(storageKey.value)
+    if (!raw)
+      return
+    const parsed = JSON.parse(raw) as Record<string, unknown>
+    const persisted: Record<string, boolean> = {}
+    for (const [key, value] of Object.entries(parsed)) {
+      if (typeof value === 'boolean')
+        persisted[key] = value
+    }
+    columnState.value = {
+      ...persisted,
+      ...columnState.value,
+    }
+  }
+  catch {
+    // Storage may be unavailable or contain stale JSON; defaults remain usable.
+  }
 }
 
 function isTag(column?: TableColumn) {
@@ -409,7 +465,19 @@ watch(() => props.request, (next, previous) => {
   }
 })
 
+watch([columnState, storageKey], ([state, key]) => {
+  if (!key)
+    return
+  try {
+    localStorage.setItem(key, JSON.stringify(state))
+  }
+  catch {
+    // Persisting column settings is best-effort.
+  }
+}, { deep: true })
+
 onMounted(() => {
+  restoreColumnState()
   document.addEventListener('keydown', closeFullscreen)
   if (props.request)
     load()
@@ -417,6 +485,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', closeFullscreen)
+  activeController?.abort()
   requestSequence++
 })
 
@@ -445,7 +514,7 @@ defineExpose({
       @submit.prevent="submitSearch"
     >
       <label
-        v-for="field in resolvedSearchFields"
+        v-for="field in displayedSearchFields"
         :key="field.name"
         class="ud-pro-table__field"
       >
@@ -476,6 +545,13 @@ defineExpose({
           html-type="submit"
         >
           查询
+        </Button>
+        <Button
+          v-if="searchCollapsible"
+          type="text"
+          @click="searchCollapsed = !searchCollapsed"
+        >
+          {{ searchCollapsed ? '展开' : '收起' }}
         </Button>
       </div>
     </form>
@@ -536,7 +612,7 @@ defineExpose({
               <Checkbox
                 v-for="column in settingsColumns"
                 :key="column.key"
-                :model-value="visibility[column.key] !== false"
+                :model-value="columnVisibility[column.key] !== false"
                 @update:model-value="value => setColumnVisible(column.key, value)"
               >
                 {{ column.label }}
@@ -577,9 +653,17 @@ defineExpose({
         :striped="striped"
         :height="height"
         :selectable="selectable"
+        :tree="tree"
+        :expandable="expandable"
+        :group-by="groupBy"
+        :row-sortable="rowSortable"
+        :column-sortable="columnSortable"
+        :summary-position="summaryPosition"
         manual-sorting
         :empty-text="error || emptyText"
         @sort-change="onSortChange"
+        @row-move="(from, to) => emit('rowMove', from, to)"
+        @column-move="(from, to) => emit('columnMove', from, to)"
       >
         <template #cell="{ column, value, row, index }">
           <span

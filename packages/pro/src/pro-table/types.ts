@@ -31,6 +31,8 @@ export interface ProTableColumn extends TableColumn {
 export interface ProTableRequestParams {
   current: number
   pageSize: number
+  /** Aborted when a newer request starts or the table unmounts. */
+  signal?: AbortSignal
   [key: string]: unknown
 }
 

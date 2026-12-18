@@ -26,13 +26,20 @@ const columns: ProTableColumn[] = [
       options: departments.map(department => ({ value: department, label: department })),
     },
   },
-  { key: 'role', label: '岗位' },
+  { key: 'role', label: '岗位', searchable: true },
   { key: 'amount', label: '月度预算', valueType: 'money', sortable: true, align: 'right' },
   {
     key: 'status',
     label: '状态',
     valueType: 'tag',
     tagColor: value => value === '启用' ? 'green' : 'neutral',
+    searchable: {
+      type: 'select',
+      options: [
+        { value: '启用', label: '启用' },
+        { value: '停用', label: '停用' },
+      ],
+    },
   },
 ]
 
@@ -44,9 +51,13 @@ const request: ProTableRequest = async (params) => {
   await delay(280)
   const name = String(params.name ?? '').trim()
   const department = String(params.department ?? '')
+  const role = String(params.role ?? '').trim()
+  const status = String(params.status ?? '')
 
   let rows = allUsers.filter(row => (!name || String(row.name).includes(name))
-    && (!department || row.department === department))
+    && (!department || row.department === department)
+    && (!role || String(row.role).includes(role))
+    && (!status || row.status === status))
 
   const sorter = params.sorter as ProTableSorter | undefined
   if (sorter) {

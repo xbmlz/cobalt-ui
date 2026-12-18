@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import type { TableRow } from '@universe-ui/vue'
-import type { ProTableColumn, ProTableRequest, ProTableResponse } from './types'
+import type { ProTableColumn, ProTableRequest, ProTableResponse, ProTableSearchField } from './types'
+import { Table } from '@universe-ui/vue'
 import { flushPromises, mount } from '@vue/test-utils'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import ProTable from './ProTable.vue'
 
@@ -66,6 +67,10 @@ function nextPageButton(wrapper: ReturnType<typeof mount>) {
   const buttons = wrapper.findAll('.ud-pagination__btn')
   return buttons.at(-1)!
 }
+
+afterEach(() => {
+  localStorage.clear()
+})
 
 describe('pro-table', () => {
   it('requests the first page and renders the response total', async () => {
@@ -294,5 +299,94 @@ describe('pro-table', () => {
     expect(wrapper.findAll('.ud-table__row')[0]!.findAll('.ud-table__td')[3]!.text()).toBe('¥10.00')
     expect(wrapper.find('.ud-tag').text()).toBe('启用')
     expect(wrapper.find('.ud-tag').classes()).toContain('ud-tag--green')
+  })
+
+  it('aborts the previous request when a new one starts', async () => {
+    const signals: AbortSignal[] = []
+    const request = vi.fn<ProTableRequest>((params) => {
+      signals.push(params.signal!)
+      return new Promise<ProTableResponse>(() => {})
+    })
+    const wrapper = mount(ProTable, {
+      props: { columns, request },
+    })
+    await nextTick()
+    const refresh = wrapper.findAll('button').find(button => button.text() === '刷新')!
+    await refresh.trigger('click')
+    await nextTick()
+
+    expect(signals).toHaveLength(2)
+    expect(signals[0]!.aborted).toBe(true)
+    expect(signals[1]!.aborted).toBe(false)
+
+    wrapper.unmount()
+    expect(signals[1]!.aborted).toBe(true)
+  })
+
+  it('forwards advanced table props and drag events', async () => {
+    const wrapper = mount(ProTable, {
+      props: {
+        columns,
+        data: localData,
+        pagination: false,
+        tree: true,
+        expandable: true,
+        groupBy: 'department',
+        rowSortable: true,
+        columnSortable: true,
+        summaryPosition: 'top',
+      },
+    })
+    const table = wrapper.findComponent(Table)
+    expect(table.props()).toMatchObject({
+      tree: true,
+      expandable: true,
+      groupBy: 'department',
+      rowSortable: true,
+      columnSortable: true,
+      summaryPosition: 'top',
+    })
+
+    table.vm.$emit('rowMove', '1', '2')
+    table.vm.$emit('columnMove', 'name', 'amount')
+    expect(wrapper.emitted('rowMove')?.at(-1)).toEqual(['1', '2'])
+    expect(wrapper.emitted('columnMove')?.at(-1)).toEqual(['name', 'amount'])
+  })
+
+  it('collapses search fields above the configured limit', async () => {
+    const searchFields: ProTableSearchField[] = ['姓名', '部门', '岗位', '状态'].map(label => ({
+      name: label,
+      label,
+    }))
+    const wrapper = mount(ProTable, {
+      props: {
+        columns,
+        data: localData,
+        pagination: false,
+        searchFields,
+      },
+    })
+
+    expect(wrapper.findAll('.ud-pro-table__field')).toHaveLength(3)
+    const toggle = wrapper.findAll('.ud-pro-table__search-actions button').find(button => button.text() === '展开')!
+    await toggle.trigger('click')
+    expect(wrapper.findAll('.ud-pro-table__field')).toHaveLength(4)
+    expect(wrapper.findAll('.ud-pro-table__search-actions button').at(-1)!.text()).toBe('收起')
+  })
+
+  it('restores persisted column visibility', async () => {
+    localStorage.setItem('ud-pro-table:users', JSON.stringify({ name: false }))
+    const wrapper = mount(ProTable, {
+      props: {
+        columns,
+        data: localData,
+        persistKey: 'users',
+        pagination: false,
+      },
+    })
+    await nextTick()
+
+    expect(wrapper.findAll('.ud-table__th').map(header => header.text())).not.toContain('姓名')
+    expect(wrapper.findAll('button').find(button => button.text().startsWith('列设置'))!.text()).toBe('列设置（2）')
   })
 })
