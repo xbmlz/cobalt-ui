@@ -1,5 +1,289 @@
-/* Only the demo component styles. VitePress theme variables are left untouched. */
+/* Element Plus documentation visual language for the Universe UI docs. */
+:root {
+  --vp-c-brand-1: #409eff;
+  --vp-c-brand-2: #66b1ff;
+  --vp-c-brand-3: #a0cfff;
+  --vp-c-brand-soft: rgb(64 158 255 / 14%);
 
+  --vp-c-bg: #fff;
+  --vp-c-bg-alt: #fff;
+  --vp-c-bg-elv: #fff;
+  --vp-c-bg-soft: #f6f6f7;
+  --vp-c-text-1: #303133;
+  --vp-c-text-2: #606266;
+  --vp-c-text-3: #909399;
+  --vp-c-divider: #dcdfe6;
+  --vp-c-border: #dcdfe6;
+  --vp-c-gutter: #dcdfe6;
+
+  --vp-code-bg: #f5f7fa;
+  --vp-code-color: #409eff;
+  --vp-code-block-bg: #f6f6f7;
+  --vp-code-block-color: #303133;
+  --vp-code-line-number-color: #909399;
+
+  --vp-sidebar-width: 266px;
+  --vp-sidebar-bg-color: #fff;
+  --vp-nav-height: 55px;
+  --vp-nav-logo-height: 24px;
+  --vp-nav-bg-color: #fff;
+  --vp-nav-backdrop-filter: none;
+
+  --vp-font-family-base: Inter, "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", 微软雅黑, Arial, sans-serif;
+  --vp-font-family-mono: "JetBrains Mono", source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+
+  --ud-docs-sidebar-hover: #f5f7fa;
+  --ud-docs-sidebar-active: #ecf5ff;
+}
+
+.dark {
+  --vp-c-bg: #141414;
+  --vp-c-bg-alt: #141414;
+  --vp-c-bg-elv: #1d1e1f;
+  --vp-c-bg-soft: #1d1e1f;
+  --vp-c-text-1: #e5eaf3;
+  --vp-c-text-2: #cfd3dc;
+  --vp-c-text-3: #a3a6ad;
+  --vp-c-divider: #4c4d4f;
+  --vp-c-border: #4c4d4f;
+  --vp-c-gutter: #000;
+
+  --vp-code-bg: #262727;
+  --vp-code-color: #79bbff;
+  --vp-code-block-bg: #1d1e1f;
+  --vp-code-block-color: #e5eaf3;
+  --vp-sidebar-bg-color: #141414;
+  --vp-nav-bg-color: #141414;
+
+  --ud-docs-sidebar-hover: #262727;
+  --ud-docs-sidebar-active: rgb(64 158 255 / 16%);
+}
+
+body {
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-family: var(--vp-font-family-base);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top navigation */
+body .VPNavBar.VPNavBar {
+  background-color: var(--vp-nav-bg-color);
+  backdrop-filter: none;
+}
+
+.VPNavBar.VPNavBar .divider-line {
+  background-color: var(--vp-c-divider);
+}
+
+.VPNavBar .VPNavBarTitle .title {
+  color: var(--vp-c-text-1);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink {
+  padding: 0 12px;
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink:hover,
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink.active {
+  color: var(--vp-c-brand-1);
+}
+
+/* Sidebar */
+aside.VPSidebar.VPSidebar .curtain {
+  background-color: var(--vp-c-bg);
+}
+
+@media (min-width: 960px) {
+  aside.VPSidebar.VPSidebar {
+    width: var(--vp-sidebar-width);
+    padding: calc(var(--vp-nav-height) + 48px) 32px 48px;
+    background-color: var(--vp-sidebar-bg-color);
+    box-shadow: none;
+  }
+}
+
+.VPSidebar .VPSidebarItem.level-0 {
+  padding-bottom: 24px;
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item {
+  margin-bottom: 8px;
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item .text {
+  margin: 0;
+  padding: 0;
+  color: var(--vp-c-text-1);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.VPSidebar .VPSidebarItem.level-1 {
+  padding-bottom: 2px;
+}
+
+.VPSidebar .VPSidebarItem.level-1 > .item {
+  border-radius: 8px;
+  padding: 0 12px;
+  transition: background-color 0.2s ease;
+}
+
+.VPSidebar .VPSidebarItem.level-1 > .item:hover {
+  background-color: var(--ud-docs-sidebar-hover);
+}
+
+.VPSidebar .VPSidebarItem.level-1 > .item > .indicator {
+  display: none;
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active > .item {
+  background-color: var(--ud-docs-sidebar-active);
+}
+
+.VPSidebar .VPSidebarItem.level-1 > .item > .link {
+  min-height: 36px;
+  padding: 8px 0;
+}
+
+.VPSidebar .VPSidebarItem.level-1 > .item .text {
+  margin: 0;
+  padding: 0;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.VPSidebar .VPSidebarItem.level-1 > .item:hover .text {
+  color: var(--vp-c-brand-1);
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active > .item .text {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+/* Documentation content */
+#VPContent .vp-doc {
+  color: var(--vp-c-text-1);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+#VPContent .vp-doc h1 {
+  margin: 0 0 32px;
+  padding: 0;
+  border: 0;
+  color: #606266;
+  font-size: 2.2em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+#VPContent .vp-doc h2 {
+  margin: 36px 0 20px;
+  padding: 0 0 5px;
+  border: 0;
+  color: #606266;
+  font-size: 1.65em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+#VPContent .vp-doc h3 {
+  margin: 28px 0 16px;
+  padding: 0;
+  border: 0;
+  color: #606266;
+  font-size: 1.35em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+#VPContent .vp-doc h4 {
+  margin: 24px 0 12px;
+  padding: 0;
+  border: 0;
+  color: #606266;
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+#VPContent .vp-doc p {
+  margin: 16px 0;
+  line-height: 1.4;
+}
+
+#VPContent .vp-doc a {
+  color: var(--vp-c-brand-1);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+#VPContent .vp-doc a:hover {
+  color: var(--vp-c-brand-2);
+}
+
+#VPContent .vp-doc :not(pre) > code {
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--vp-code-bg);
+  color: var(--vp-code-color);
+  font-size: 0.875em;
+}
+
+#VPContent .vp-doc blockquote {
+  margin: 16px 0;
+  padding: 8px 16px;
+  border-left: 4px solid var(--vp-c-divider);
+  background: #fafafa;
+  color: var(--vp-c-text-2);
+}
+
+html.dark #VPContent .vp-doc blockquote {
+  background: #1d1e1f;
+}
+
+#VPContent .vp-doc table {
+  display: table;
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+}
+
+#VPContent .vp-doc tr {
+  border-top: 0;
+  background: transparent;
+}
+
+#VPContent .vp-doc tr:nth-child(2n) {
+  background: transparent;
+}
+
+#VPContent .vp-doc th,
+#VPContent .vp-doc td {
+  padding: 10px 12px;
+  border: 1px solid var(--vp-c-divider);
+  text-align: left;
+}
+
+#VPContent .vp-doc th {
+  background: var(--ud-docs-sidebar-hover);
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+/* Demo blocks */
 .ud-demo-row {
   display: flex;
   flex-wrap: wrap;
@@ -20,10 +304,11 @@
 }
 
 .ud-demo {
-  margin: 16px 0;
+  margin: 16px 0 24px;
   overflow: hidden;
-  border: 1px solid var(--ud-color-border-card);
-  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background: var(--vp-c-bg);
 }
 
 .ud-demo__preview {
@@ -32,8 +317,8 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  /* Match Element Plus: preview stays on the page surface; only the code block is tinted. */
-  background: var(--ud-color-bg-surface);
+  border-radius: 4px;
+  background: var(--vp-c-bg);
 }
 
 .ud-demo__toolbar {
@@ -41,10 +326,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 16px;
-  border-top: 1px solid var(--ud-color-divider);
-  background: var(--ud-color-bg-surface);
-  color: var(--ud-color-text-secondary);
+  min-height: 40px;
+  padding: 8px 12px 8px 16px;
+  border-top: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-3);
   font-size: 13px;
 }
 
@@ -58,14 +344,13 @@
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: var(--vp-c-text-2);
+  color: var(--vp-c-text-3);
   font: inherit;
   font-size: 13px;
   cursor: pointer;
 }
 
 .ud-demo__actions button:hover {
-  background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
 }
 
@@ -96,6 +381,7 @@
   padding: 16px 20px;
   overflow-x: auto;
   background: transparent !important;
+  font-family: var(--vp-font-family-mono);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -114,10 +400,23 @@ html.dark .ud-demo__code .shiki span {
   font-size: 13px;
 }
 
-/* Widescreen docs: use available width instead of VitePress' fixed 1440px/688px caps. */
+.ud-demo__preview--wide {
+  align-items: stretch;
+}
+
+.ud-demo__preview--wide > * {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Widescreen docs: keep EP's 1440px geometry, then let the reading column grow. */
 @media (min-width: 1440px) {
   :root {
     --vp-layout-max-width: 100%;
+  }
+
+  #VPContent .VPDoc {
+    padding: 64px 0 0 64px;
   }
 
   #VPContent .VPDoc .container {
@@ -128,22 +427,21 @@ html.dark .ud-demo__code .shiki span {
     flex: 1 1 0;
     width: auto;
     min-width: 0;
+    padding: 0 0 128px;
   }
 
   #VPContent .VPDoc .aside {
-    flex: 0 0 256px;
+    flex: 0 0 296px;
+    max-width: 296px;
+    padding: 0 32px 0 64px;
+  }
+
+  #VPContent .VPDoc .aside-container,
+  #VPContent .VPDoc .aside-curtain {
+    width: 200px;
   }
 
   #VPContent .VPDoc.has-aside .content-container {
     max-width: 1600px;
   }
-}
-
-.ud-demo__preview--wide {
-  align-items: stretch;
-}
-
-.ud-demo__preview--wide > * {
-  width: 100%;
-  min-width: 0;
 }
