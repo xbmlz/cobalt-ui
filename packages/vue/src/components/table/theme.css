@@ -181,7 +181,7 @@
   color: var(--ud-color-brand-text);
 }
 
-.ud-table .ud-table__td {
+.ud-table .ud-table__table .ud-table__td {
   box-sizing: border-box;
   margin: 0;
   padding: var(--ud-table-padding-y) var(--ud-table-padding-x);
@@ -196,6 +196,13 @@
 .ud-table .ud-table__table tbody tr,
 .ud-table .ud-table__table tfoot tr {
   border: 0;
+}
+
+/* Every cell starts without a host border; the table applies its own dividers. */
+.ud-table .ud-table__table td {
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
 }
 
 .ud-table .ud-table__table .ud-table__row {
