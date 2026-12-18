@@ -33,6 +33,7 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [AutoComplete 自动补全](/components/auto-complete) | 输入关键词过滤候选列表 |
 | [InputMask 输入掩码](/components/input-mask) | 按模板格式化输入 |
 | [InputChips 标签输入](/components/input-chips) | 回车或分隔符生成多个标签 |
+| [OtpInput 一次性密码输入](/components/otp-input) | 多格验证码输入、分隔符与粘贴 |
 | [RichTextEditor 富文本编辑器](/components/rich-text-editor) | 所见即所得富文本输入与格式工具栏 |
 | [ToggleButton 切换按钮](/components/toggle-button) | 切换布尔状态的按钮 |
 | [PasswordIndicator 密码强度](/components/password-indicator) | 实时评估并展示密码强度 |
@@ -101,6 +102,7 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | --- | --- |
 | [Dialog 对话框](/components/dialog) | 模态确认、状态图标、自定义内容、尺寸、自适应与嵌套 |
 | [Drawer 抽屉](/components/drawer) | 覆盖 / 挤压、模态、尺寸、标题操作、Tabs 与操作区对齐 |
+| [Alert 警告提示](/components/alert) | 带标题、描述和操作的警告提示 |
 | [Notice 常驻提示](/components/notice) | 四种类型、标题与操作、居中、通栏与文本截断 |
 | [Notification 通知提醒框](/components/notification) | 命令式调用、自动关闭、操作按钮、色条与自定义布局 |
 | [Progress 进度条](/components/progress) | 线性与圆形、成功 / 失败、不确定进度与自定义文案 |

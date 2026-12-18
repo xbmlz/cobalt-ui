@@ -44,6 +44,7 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: 'AutoComplete 自动补全', link: '/components/auto-complete' },
         { text: 'InputMask 输入掩码', link: '/components/input-mask' },
         { text: 'InputChips 标签输入', link: '/components/input-chips' },
+        { text: 'OtpInput 一次性密码输入', link: '/components/otp-input' },
         { text: 'RichTextEditor 富文本编辑器', link: '/components/rich-text-editor' },
         { text: 'ToggleButton 切换按钮', link: '/components/toggle-button' },
         { text: 'PasswordIndicator 密码强度', link: '/components/password-indicator' },
@@ -113,6 +114,7 @@ export const sidebar: DefaultTheme.Sidebar = {
       items: [
         { text: 'Dialog 对话框', link: '/components/dialog' },
         { text: 'Drawer 抽屉', link: '/components/drawer' },
+        { text: 'Alert 警告提示', link: '/components/alert' },
         { text: 'Notice 常驻提示', link: '/components/notice' },
         { text: 'Notification 通知提醒框', link: '/components/notification' },
         { text: 'Progress 进度条', link: '/components/progress' },
