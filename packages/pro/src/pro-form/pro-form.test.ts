@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import type { ProFormField } from './types'
-import { Form, FormItem } from '@universe-ui/vue'
+import { Form, FormItem, Select } from '@universe-ui/vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
@@ -144,5 +144,94 @@ describe('pro-form', () => {
     expect(wrapper.findComponent(Form).props('layout')).toBe('horizontal')
     expect(wrapper.findAllComponents(FormItem)[0]!.props('span')).toBe(2)
     expect(wrapper.find('.custom-field').text()).toBe('custom')
+  })
+
+  it('supports field visibility, dynamic options, disabled predicates and clearOnHide', async () => {
+    const linkageFields: ProFormField[] = [
+      {
+        name: 'type',
+        label: '主体类型',
+        type: 'select',
+        defaultValue: 'personal',
+        options: [
+          { value: 'personal', label: '个人' },
+          { value: 'company', label: '企业' },
+        ],
+      },
+      {
+        name: 'company',
+        label: '公司名称',
+        visible: values => values.type === 'company',
+        required: true,
+        rules: { required: true, message: '请输入公司名称' },
+      },
+      {
+        name: 'department',
+        label: '部门',
+        type: 'select',
+        visible: values => values.type === 'company',
+        options: values => values.type === 'company'
+          ? [
+              { value: 'ops', label: '运营' },
+            ]
+          : [],
+      },
+      {
+        name: 'invite',
+        label: '邀请码',
+        visible: values => values.type === 'personal',
+        defaultValue: '',
+      },
+      {
+        name: 'remark',
+        label: '备注',
+        type: 'textarea',
+        disabled: values => values.type === 'company',
+      },
+    ]
+    const wrapper = mount(ProForm, {
+      props: {
+        fields: linkageFields,
+        modelValue: {
+          type: 'personal',
+          company: '',
+          department: '',
+          invite: 'ABC',
+          remark: '',
+        },
+      },
+    })
+
+    expect(wrapper.findAll('.ud-form-item__label-text').map(label => label.text())).toEqual([
+      '主体类型',
+      '邀请码',
+      '备注',
+    ])
+    expect(wrapper.find('textarea').element.disabled).toBe(false)
+
+    await wrapper.setProps({
+      modelValue: {
+        type: 'company',
+        company: '',
+        department: '',
+        invite: 'ABC',
+        remark: '',
+      },
+    })
+    await nextTick()
+    await flushPromises()
+
+    expect(wrapper.findAll('.ud-form-item__label-text').map(label => label.text())).toEqual([
+      '主体类型',
+      '公司名称',
+      '部门',
+      '备注',
+    ])
+    expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({ invite: '' })
+    const departmentSelect = wrapper.findAllComponents(Select).find(select => select.props('placeholder') === '请选择部门')
+    expect(departmentSelect?.props('options')).toEqual([
+      { value: 'ops', label: '运营' },
+    ])
+    expect(wrapper.find('textarea').element.disabled).toBe(true)
   })
 })

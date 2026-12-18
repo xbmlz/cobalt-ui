@@ -75,6 +75,18 @@ function defaultValue(field: ProFormField) {
   return ''
 }
 
+function writeValues(next: Record<string, unknown>) {
+  const current = values.value
+  if (current && typeof current === 'object' && current !== next) {
+    for (const key of Object.keys(current)) {
+      if (!(key in next))
+        delete current[key]
+    }
+    Object.assign(current, next)
+  }
+  values.value = next
+}
+
 watch(() => props.fields, (fields) => {
   const next = { ...values.value }
   let changed = false
@@ -85,16 +97,61 @@ watch(() => props.fields, (fields) => {
     }
   }
   if (changed)
-    values.value = next
+    writeValues(next)
 }, { immediate: true, deep: true })
 
 const initialValues = JSON.parse(JSON.stringify(values.value)) as Record<string, unknown>
 
+function isFieldVisible(field: ProFormField) {
+  const visible = field.visible
+  return typeof visible === 'function'
+    ? visible(values.value)
+    : visible !== false
+}
+
+function fieldDisabled(field: ProFormField) {
+  const disabled = field.disabled
+  return typeof disabled === 'function'
+    ? disabled(values.value)
+    : Boolean(disabled)
+}
+
+function fieldOptions(field: ProFormField) {
+  const options = field.options
+  return typeof options === 'function'
+    ? options(values.value)
+    : options ?? []
+}
+
+const visibleFields = computed(() => props.fields.filter(isFieldVisible))
+const visibleFieldNames = computed(() => visibleFields.value.map(field => field.name))
+
+watch(visibleFieldNames, (next, previous) => {
+  if (!previous)
+    return
+  const hidden = props.fields.filter(field => previous.includes(field.name)
+    && !next.includes(field.name)
+    && field.clearOnHide !== false)
+  if (!hidden.length)
+    return
+  const nextValues = { ...values.value }
+  let changed = false
+  for (const field of hidden) {
+    const empty = defaultValue(field)
+    if (nextValues[field.name] !== empty) {
+      nextValues[field.name] = empty
+      changed = true
+    }
+  }
+  if (changed)
+    writeValues(nextValues)
+})
+
 function setValue(name: string, value: unknown) {
-  values.value = {
+  writeValues({
     ...values.value,
     [name]: value,
-  }
+  })
 }
 
 function textValue(name: string) {
@@ -167,7 +224,7 @@ async function submit() {
 
 function reset() {
   form.value?.resetFields()
-  values.value = JSON.parse(JSON.stringify(initialValues)) as Record<string, unknown>
+  writeValues(JSON.parse(JSON.stringify(initialValues)) as Record<string, unknown>)
   emit('reset', { ...values.value })
 }
 
@@ -221,7 +278,7 @@ defineExpose({
       @invalid="errors => emit('invalid', errors)"
     >
       <FormItem
-        v-for="field in fields"
+        v-for="field in visibleFields"
         :key="field.name"
         :prop="field.name"
         :label="field.label"
@@ -241,7 +298,7 @@ defineExpose({
             v-if="field.type === 'textarea'"
             :model-value="textValue(field.name)"
             :placeholder="field.placeholder ?? `请输入${field.label}`"
-            :disabled="field.disabled"
+            :disabled="fieldDisabled(field)"
             :autosize="false"
             @update:model-value="value => setValue(field.name, value)"
           />
@@ -252,23 +309,23 @@ defineExpose({
             :max="field.max"
             :step="field.step"
             :placeholder="field.placeholder ?? `请输入${field.label}`"
-            :disabled="field.disabled"
+            :disabled="fieldDisabled(field)"
             @update:model-value="value => setValue(field.name, value)"
           />
           <Select
             v-else-if="field.type === 'select'"
             :model-value="selectValue(field.name, field.multiple)"
-            :options="field.options ?? []"
+            :options="fieldOptions(field)"
             :multiple="field.multiple"
             :placeholder="field.placeholder ?? `请选择${field.label}`"
-            :disabled="field.disabled"
+            :disabled="fieldDisabled(field)"
             :clearable="field.clearable ?? true"
             @update:model-value="value => setValue(field.name, value)"
           />
           <Switch
             v-else-if="field.type === 'switch'"
             :model-value="booleanValue(field.name)"
-            :disabled="field.disabled"
+            :disabled="fieldDisabled(field)"
             @update:model-value="value => setValue(field.name, value)"
           />
           <DatePicker
@@ -276,7 +333,7 @@ defineExpose({
             :model-value="dateValue(field.name)"
             :type="field.dateType ?? 'date'"
             :placeholder="field.placeholder"
-            :disabled="field.disabled"
+            :disabled="fieldDisabled(field)"
             :clearable="field.clearable ?? true"
             @update:model-value="value => setValue(field.name, value)"
           />
@@ -284,7 +341,7 @@ defineExpose({
             v-else-if="field.type !== 'slot'"
             :model-value="textValue(field.name)"
             :placeholder="field.placeholder ?? `请输入${field.label}`"
-            :disabled="field.disabled"
+            :disabled="fieldDisabled(field)"
             :clearable="field.clearable"
             @update:model-value="value => setValue(field.name, value)"
           />

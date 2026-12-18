@@ -12,6 +12,7 @@ export type {
 export { ProForm } from './pro-form'
 export type {
   ProFormField,
+  ProFormFieldPredicate,
   ProFormFieldSlotProps,
   ProFormFieldType,
   ProFormSubmitHandler,
