@@ -1305,3 +1305,18 @@
     animation: none;
   }
 }
+
+.ud-pro-table__batch-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ud-space-2);
+}
+
+.ud-pro-table__edit-error {
+  display: block;
+  margin-top: var(--ud-space-1);
+  color: var(--ud-color-danger);
+  font-size: var(--ud-font-size-caption);
+  line-height: 1.3;
+}

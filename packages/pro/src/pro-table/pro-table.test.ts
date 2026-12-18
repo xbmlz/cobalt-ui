@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import type { TableRow } from '@universe-ui/vue'
-import type { ProTableColumn, ProTableRequest, ProTableResponse, ProTableSaveHandler, ProTableSearchField } from './types'
+import type { ProTableBatchAction, ProTableColumn, ProTableRequest, ProTableResponse, ProTableSaveHandler, ProTableSearchField } from './types'
 import { Table } from '@universe-ui/vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -502,5 +502,94 @@ describe('pro-table', () => {
     expect(saveWrapper.emitted('error')).toHaveLength(1)
     expect(saveWrapper.emitted('save')).toBeUndefined()
     expect(saveWrapper.find('.ud-pro-table__edit-cell').exists()).toBe(true)
+  })
+
+  it('validates editable cells before saving', async () => {
+    const save = vi.fn<ProTableSaveHandler>(() => true)
+    const columnsWithRules: ProTableColumn[] = [
+      {
+        key: 'name',
+        label: '姓名',
+        editable: {
+          required: true,
+          rules: { min: 2, message: '姓名至少2个字' },
+        },
+      },
+    ]
+    const wrapper = mount(ProTable, {
+      props: {
+        columns: columnsWithRules,
+        data: [
+          { id: 1, name: '林安' },
+        ],
+        pagination: false,
+        save,
+      },
+    })
+    await wrapper.findAll('button').find(button => button.text() === '编辑')!.trigger('click')
+    const input = wrapper.find('.ud-pro-table__edit-cell .ud-input input')
+    await input.setValue('周')
+    await wrapper.findAll('button').find(button => button.text() === '保存')!.trigger('click')
+    await flushPromises()
+
+    expect(save).not.toHaveBeenCalled()
+    expect(wrapper.find('.ud-pro-table__edit-error').text()).toBe('姓名至少2个字')
+    expect(wrapper.emitted('save')).toBeUndefined()
+
+    await input.setValue('周舟')
+    expect(wrapper.find('.ud-pro-table__edit-error').exists()).toBe(false)
+    await wrapper.findAll('button').find(button => button.text() === '保存')!.trigger('click')
+    await flushPromises()
+
+    expect(save).toHaveBeenCalledTimes(1)
+    expect(save.mock.calls[0]![0]).toMatchObject({ name: '周舟' })
+    expect(wrapper.emitted('save')).toHaveLength(1)
+    expect(wrapper.find('.ud-pro-table__edit-cell').exists()).toBe(false)
+  })
+
+  it('runs configured batch actions and clears selection when requested', async () => {
+    const actionClick = vi.fn(async () => {})
+    const batchActions: ProTableBatchAction[] = [
+      {
+        key: 'export',
+        label: '导出',
+        type: 'primary',
+        onClick: actionClick,
+      },
+      { key: 'archive', label: '归档', clearOnSuccess: true },
+      { key: 'disabled', label: '禁用操作', disabled: true },
+    ]
+    const wrapper = mount(ProTable, {
+      props: {
+        columns,
+        data: localData.slice(0, 2),
+        pagination: false,
+        selectable: true,
+        selected: ['1'],
+        batchActions,
+      },
+    })
+
+    expect(wrapper.find('.ud-table__batch').exists()).toBe(true)
+    expect(wrapper.findAll('.ud-pro-table__batch-actions button').map(button => button.text())).toEqual([
+      '导出',
+      '归档',
+      '禁用操作',
+    ])
+    expect(wrapper.findAll('.ud-pro-table__batch-actions button')[2]!.attributes('disabled')).toBeDefined()
+
+    await wrapper.findAll('.ud-pro-table__batch-actions button')[0]!.trigger('click')
+    await flushPromises()
+    expect(actionClick).toHaveBeenCalledTimes(1)
+    expect(actionClick.mock.calls[0]![0]).toEqual(['1'])
+    expect(actionClick.mock.calls[0]![1]).toEqual([
+      expect.objectContaining({ id: 1 }),
+    ])
+    expect(wrapper.emitted('batchAction')?.at(-1)?.[0]).toBe('export')
+
+    await wrapper.findAll('.ud-pro-table__batch-actions button')[1]!.trigger('click')
+    await flushPromises()
+    expect(wrapper.emitted('batchAction')?.at(-1)?.[0]).toBe('archive')
+    expect(wrapper.emitted('update:selected')?.at(-1)).toEqual([[]])
   })
 })

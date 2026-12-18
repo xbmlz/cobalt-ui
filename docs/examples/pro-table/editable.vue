@@ -10,12 +10,20 @@ const data = ref([
 ])
 
 const columns: ProTableColumn[] = [
-  { key: 'name', label: '姓名', editable: true },
+  {
+    key: 'name',
+    label: '姓名',
+    editable: {
+      required: true,
+      rules: { min: 2, message: '姓名至少 2 个字' },
+    },
+  },
   {
     key: 'department',
     label: '部门',
     editable: {
       type: 'select',
+      required: true,
       options: [
         { value: '设计', label: '设计' },
         { value: '研发', label: '研发' },
@@ -50,7 +58,7 @@ function save() {
     <ProTable
       v-model:data="data"
       title="成员预算"
-      description="点击“编辑”修改行内字段，保存后通过 v-model:data 写回本地数据。"
+      description="点击“编辑”修改行内字段；保存前会校验必填和最小长度，校验通过后通过 v-model:data 写回本地数据。"
       :columns="columns"
       :save="save"
       :pagination="false"

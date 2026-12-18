@@ -100,7 +100,7 @@ const data = [
 
 Pro 组件导出的类型可用于构建自己的配置：
 
-- `ProTableColumn`、`ProTableRequest`、`ProTableResponse`、`ProTableEditableConfig`
+- `ProTableColumn`、`ProTableRequest`、`ProTableResponse`、`ProTableEditableConfig`、`ProTableBatchAction`
 - `ProFormField`、`ProFormSubmitHandler`
 - `ProDescriptionsItem`、`ProDescriptionsRequest`
 - `ProLayoutMenuItem`、`ProLayoutBreadcrumbItem`

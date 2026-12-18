@@ -118,18 +118,51 @@ ProTable 直接透传 `Table` 的树形、分组、拖拽和总结行能力：
 
 ```ts
 const columns: ProTableColumn[] = [
-  { key: 'name', label: '姓名', editable: true },
+  {
+    key: 'name',
+    label: '姓名',
+    editable: {
+      required: true,
+      rules: { min: 2, message: '姓名至少 2 个字' },
+    },
+  },
   {
     key: 'department',
     label: '部门',
-    editable: { type: 'select', options: departmentOptions },
+    editable: { type: 'select', required: true, options: departmentOptions },
   },
   { key: 'amount', label: '预算', valueType: 'money', editable: { type: 'number', min: 0 } },
   { key: 'active', label: '启用', valueType: 'boolean', editable: { type: 'switch' } },
 ]
 ```
 
+可编辑配置支持 `required` 和 `rules`（`FormRule | FormRule[]`）。保存前会先校验当前行所有可编辑列；校验失败时在单元格下方显示错误并保持编辑态，不会调用 `save`。修改字段会清除该字段的错误。
+
 `save(values, original)` 可以返回 `false` 让表格保持编辑态；返回 Promise 时保存按钮显示 loading，抛错时触发 `error` 事件并保持编辑态。请求模式下保存后可以调用 ProTable 实例的 `refresh()` 重新拉取数据。
+
+## 批量操作
+
+开启 `selectable` 后，勾选行会显示批量操作栏。通过 `batchActions` 可以声明内置按钮：
+
+```ts
+const batchActions: ProTableBatchAction[] = [
+  {
+    key: 'export',
+    label: '批量导出',
+    type: 'primary',
+    onClick: async (keys, rows) => {
+      await api.export(keys)
+    },
+  },
+  {
+    key: 'archive',
+    label: '批量归档',
+    clearOnSuccess: true,
+  },
+]
+```
+
+`onClick` 返回 Promise 时对应按钮显示 loading，同一时间只执行一个批量操作；返回 `false` 可取消后续事件。`clearOnSuccess: true` 会在成功后清空勾选，`disabled` 可按选中键和行数据动态禁用。无论是否配置 `onClick`，执行成功都会触发 `batchAction` 事件；也可以通过 `batch` 插槽追加自定义按钮。
 
 ## 错误与竞态
 
@@ -148,7 +181,7 @@ const columns: ProTableColumn[] = [
 
 ## 当前范围
 
-当前版本已覆盖请求模式、本地模式、搜索与折叠、服务端分页与排序、刷新、密度、列显隐与持久化、全屏、加载 / 错误 / 竞态处理、请求取消、序号列、基础值类型格式化、行内编辑，以及树形、分组、行 / 列拖拽和总结行。完整的批量操作工具栏、schema 表单和更复杂的编辑校验仍属于后续版本；当前 ProTable 只负责高级表格本身，不宣称覆盖完整 Ant Design Pro 的所有能力。
+当前版本已覆盖请求模式、本地模式、搜索与折叠、服务端分页与排序、刷新、密度、列显隐与持久化、全屏、加载 / 错误 / 竞态处理、请求取消、序号列、基础值类型格式化、行内编辑与校验、内置批量操作，以及树形、分组、行 / 列拖拽和总结行。schema 表单、跨字段联动校验和更复杂的批量确认流程仍属于后续版本；当前 ProTable 只负责高级表格本身，不宣称覆盖完整 Ant Design Pro 的所有能力。
 
 ## API
 
@@ -188,6 +221,7 @@ const columns: ProTableColumn[] = [
 | `persistKey` | 列显隐持久化键；写入 `localStorage` | `string` | `''` |
 | `columnState` | 受控列显隐状态（`v-model:column-state`） | `Record<string, boolean>` | `{}` |
 | `save` | 行内编辑保存回调；返回 `false` 保持编辑态 | `ProTableSaveHandler` | - |
+| `batchActions` | 勾选后显示的内置批量操作按钮 | `ProTableBatchAction[]` | `[]` |
 
 ### ProTable Events
 
@@ -201,6 +235,7 @@ const columns: ProTableColumn[] = [
 | `edit` | 开始编辑一行 | `(row: TableRow)` |
 | `cancel` | 取消编辑 | `(row: TableRow)` |
 | `save` | 行内编辑保存成功 | `(values: TableRow, original: TableRow)` |
+| `batchAction` | 批量操作执行成功 | `(key: string, selectedKeys: string[], rows: TableRow[])` |
 | `update:data` | 本地模式保存后生成的新数据 | `(data: TableRow[])` |
 
 ### ProTable Slots
@@ -234,9 +269,33 @@ const columns: ProTableColumn[] = [
 | `valueType` | 基础值类型格式化 | `'text' \| 'money' \| 'date' \| 'boolean' \| 'tag'` |
 | `formatter` | 自定义展示，优先于 `valueType` | `(value, row, index) => string \| number` |
 | `tagColor` | `valueType="tag"` 时的标签颜色，可按行计算 | `TagColor \| ((value, row, index) => TagColor)` |
-| `editable` | 开启该列行内编辑，可配置控件类型和选项 | `boolean \| ProTableEditableConfig` |
+| `editable` | 开启该列行内编辑，可配置控件类型、选项和校验规则 | `boolean \| ProTableEditableConfig` |
 | `ellipsis` | 单元格省略并显示悬停标题 | `boolean` |
 | `tooltip` | 覆盖单元格的悬停标题 | `string` |
+
+### ProTableEditableConfig
+
+| 字段 | 说明 | 类型 |
+| --- | --- | --- |
+| `type` | 编辑控件类型，默认 `input`（`money` / `date` / `boolean` 会推断对应控件） | `'input' \| 'number' \| 'select' \| 'switch' \| 'date'` |
+| `options` | `select` 选项 | `SelectOption[]` |
+| `multiple` | `select` 是否多选 | `boolean` |
+| `placeholder` | 输入占位文案 | `string` |
+| `min` / `max` / `step` | 数字输入配置 | `number` |
+| `dateType` | 日期选择器类型 | `DatePickerType` |
+| `required` | 保存前必填校验 | `boolean` |
+| `rules` | 保存前校验规则 | `FormRule \| FormRule[]` |
+
+### ProTableBatchAction
+
+| 字段 | 说明 | 类型 |
+| --- | --- | --- |
+| `key` | 操作键，同时作为按钮 loading 的标识 | `string` |
+| `label` | 按钮文案 | `string` |
+| `type` | 按钮类型 | `ButtonType` |
+| `disabled` | 是否禁用，可按选中键与行数据动态判断 | `boolean \| ((keys, rows) => boolean)` |
+| `clearOnSuccess` | 成功后是否清空勾选 | `boolean` |
+| `onClick` | 点击回调，可返回 Promise 或 `false` | `(keys, rows, clear) => boolean \| void \| Promise<boolean \| void>` |
 
 ### ProTableRequestParams / ProTableResponse
 

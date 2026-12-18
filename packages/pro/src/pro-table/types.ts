@@ -1,4 +1,4 @@
-import type { DatePickerType, SelectOption, TableColumn, TableRow, TagColor } from '@universe-ui/vue'
+import type { ButtonType, DatePickerType, FormRule, SelectOption, TableColumn, TableRow, TagColor } from '@universe-ui/vue'
 
 export type ProTableValueType = 'text' | 'money' | 'date' | 'boolean' | 'tag'
 
@@ -13,12 +13,27 @@ export interface ProTableEditableConfig {
   max?: number
   step?: number
   dateType?: DatePickerType
+  required?: boolean
+  rules?: FormRule | FormRule[]
 }
 
 export type ProTableSaveHandler = (
   values: TableRow,
   original: TableRow,
 ) => boolean | void | Promise<boolean | void>
+
+export interface ProTableBatchAction {
+  key: string
+  label: string
+  type?: ButtonType
+  disabled?: boolean | ((selectedKeys: string[], rows: TableRow[]) => boolean)
+  clearOnSuccess?: boolean
+  onClick?: (
+    selectedKeys: string[],
+    rows: TableRow[],
+    clear: () => void,
+  ) => boolean | void | Promise<boolean | void>
+}
 
 export interface ProTableSearchConfig {
   type?: 'input' | 'select'

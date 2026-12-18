@@ -1,5 +1,6 @@
 export { default as ProTable } from './ProTable.vue'
 export type {
+  ProTableBatchAction,
   ProTableColumn,
   ProTableEditableConfig,
   ProTableEditableType,

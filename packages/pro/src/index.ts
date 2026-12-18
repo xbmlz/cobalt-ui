@@ -36,6 +36,7 @@ export { ProSkeleton } from './pro-skeleton'
 export type { ProSkeletonType } from './pro-skeleton'
 export { ProTable } from './pro-table'
 export type {
+  ProTableBatchAction,
   ProTableColumn,
   ProTableEditableConfig,
   ProTableEditableType,

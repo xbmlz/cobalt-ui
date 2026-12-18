@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DatePickerValue, SelectOption, TableColumn, TableRow, TableSize } from '@universe-ui/vue'
 import type {
+  ProTableBatchAction,
   ProTableColumn,
   ProTableEditableConfig,
   ProTableOptions,
@@ -14,6 +15,7 @@ import type {
 } from './types'
 import { Button, Checkbox, DatePicker, Input, InputNumber, Pagination, Popover, Select, Spin, Switch, Table, Tag } from '@universe-ui/vue'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useSlots, useTemplateRef, watch } from 'vue'
+import { normalizeRules, validateEditRules } from './validation'
 
 const props = withDefaults(defineProps<{
   columns: ProTableColumn[]
@@ -47,6 +49,7 @@ const props = withDefaults(defineProps<{
   searchCollapseLimit?: number
   persistKey?: string
   save?: ProTableSaveHandler
+  batchActions?: ProTableBatchAction[]
 }>(), {
   rowKey: 'id',
   pagination: true,
@@ -74,6 +77,7 @@ const props = withDefaults(defineProps<{
   searchDefaultCollapsed: true,
   searchCollapseLimit: 3,
   persistKey: '',
+  batchActions: () => [],
 })
 
 const emit = defineEmits<{
@@ -85,6 +89,7 @@ const emit = defineEmits<{
   'edit': [row: TableRow]
   'cancel': [row: TableRow]
   'save': [values: TableRow, original: TableRow]
+  'batchAction': [key: string, selectedKeys: string[], rows: TableRow[]]
   'update:data': [data: TableRow[]]
 }>()
 
@@ -126,6 +131,8 @@ const editingKey = ref<string | null>(null)
 const draft = ref<TableRow>({})
 const saving = ref(false)
 const rowOverrides = ref<Record<string, TableRow>>({})
+const editErrors = ref<Record<string, string>>({})
+const batchLoadingKey = ref<string | null>(null)
 
 const size = ref<TableSize>(props.size)
 const densityOptions: SelectOption[] = [
@@ -283,6 +290,57 @@ function applyRowOverrides(rows: TableRow[]): TableRow[] {
 }
 
 const localSource = computed(() => applyRowOverrides(props.data ?? []))
+
+function collectRowsByKeys(rows: TableRow[], keys: string[], result: TableRow[]) {
+  for (const row of rows) {
+    if (keys.includes(rowKeyOf(row)))
+      result.push(row)
+    if (Array.isArray(row.children))
+      collectRowsByKeys(row.children as TableRow[], keys, result)
+  }
+}
+
+const selectedRows = computed(() => {
+  const result: TableRow[] = []
+  const rows = props.request
+    ? applyRowOverrides(remoteData.value)
+    : localSource.value
+  collectRowsByKeys(rows, selected.value, result)
+  return result
+})
+
+function batchActionDisabled(action: ProTableBatchAction, keys: string[]) {
+  const disabled = action.disabled
+  return typeof disabled === 'function'
+    ? disabled(keys, selectedRows.value)
+    : Boolean(disabled)
+}
+
+async function runBatchAction(action: ProTableBatchAction, keys: string[], clear: () => void) {
+  if (batchLoadingKey.value || batchActionDisabled(action, keys))
+    return
+  const selectedKeys = [...keys]
+  const rows = selectedRows.value
+  batchLoadingKey.value = action.key
+  try {
+    if (action.onClick) {
+      const result = await action.onClick(selectedKeys, rows, clear)
+      if (result === false)
+        return
+    }
+    if (action.clearOnSuccess)
+      clear()
+    emit('batchAction', action.key, selectedKeys, rows)
+  }
+  catch (cause) {
+    emit('error', cause)
+  }
+  finally {
+    if (batchLoadingKey.value === action.key)
+      batchLoadingKey.value = null
+  }
+}
+
 const localFiltered = computed(() => {
   const filters = Object.entries(activeFilters.value)
   if (!filters.length)
@@ -517,6 +575,29 @@ function setDraft(key: string, value: unknown) {
     ...draft.value,
     [key]: value,
   }
+  if (editErrors.value[key]) {
+    const next = { ...editErrors.value }
+    delete next[key]
+    editErrors.value = next
+  }
+}
+
+async function validateDraft() {
+  const errors: Record<string, string> = {}
+  for (const column of flattenColumns(visibleColumns(props.columns))) {
+    const config = editableConfig(column)
+    if (!config)
+      continue
+    const rules = normalizeRules(config.rules)
+    if (config.required && !rules.some(rule => rule.required))
+      rules.unshift({ required: true })
+    if (!rules.length)
+      continue
+    const message = await validateEditRules(rules, draft.value[column.key], column.label || column.key)
+    if (message)
+      errors[column.key] = message
+  }
+  return errors
 }
 
 function draftText(key: string) {
@@ -587,6 +668,7 @@ function startEdit(row: TableRow) {
     return
   editingKey.value = rowKeyOf(row)
   draft.value = { ...row }
+  editErrors.value = {}
   emit('edit', row)
 }
 
@@ -595,6 +677,7 @@ function cancelEdit(row: TableRow) {
     return
   editingKey.value = null
   draft.value = {}
+  editErrors.value = {}
   emit('cancel', row)
 }
 
@@ -608,6 +691,12 @@ async function saveEdit(row: TableRow) {
   const values = { ...draft.value }
   saving.value = true
   try {
+    const errors = await validateDraft()
+    if (Object.keys(errors).length) {
+      editErrors.value = errors
+      return
+    }
+    editErrors.value = {}
     if (props.save) {
       const result = await props.save(values, original)
       if (result === false)
@@ -921,11 +1010,13 @@ defineExpose({
           <div
             v-else-if="isEditingRow(row) && editableConfig(column)"
             class="ud-pro-table__edit-cell"
+            :class="{ 'is-error': Boolean(editErrors[column.key]) }"
           >
             <Input
               v-if="editTypeOf(column) === 'input'"
               :model-value="draftText(column.key)"
               :placeholder="editPlaceholder(column)"
+              :error="Boolean(editErrors[column.key])"
               size="sm"
               @update:model-value="value => setDraft(column.key, value)"
             />
@@ -936,6 +1027,7 @@ defineExpose({
               :max="editableConfig(column)?.max"
               :step="editableConfig(column)?.step"
               :placeholder="editPlaceholder(column)"
+              :error="Boolean(editErrors[column.key])"
               size="sm"
               @update:model-value="value => setDraft(column.key, value)"
             />
@@ -945,12 +1037,14 @@ defineExpose({
               :options="editableConfig(column)?.options ?? []"
               :multiple="editableConfig(column)?.multiple"
               :placeholder="editPlaceholder(column)"
+              :error="Boolean(editErrors[column.key])"
               size="sm"
               @update:model-value="value => setDraft(column.key, value)"
             />
             <Switch
               v-else-if="editTypeOf(column) === 'switch'"
               :model-value="Boolean(draft[column.key])"
+              :error="Boolean(editErrors[column.key])"
               @update:model-value="value => setDraft(column.key, value)"
             />
             <DatePicker
@@ -958,9 +1052,15 @@ defineExpose({
               :model-value="draftDate(column.key)"
               :type="editableConfig(column)?.dateType ?? 'date'"
               :placeholder="editPlaceholder(column)"
+              :error="Boolean(editErrors[column.key])"
               size="sm"
               @update:model-value="value => setDraft(column.key, value)"
             />
+            <span
+              v-if="editErrors[column.key]"
+              class="ud-pro-table__edit-error"
+              role="alert"
+            >{{ editErrors[column.key] }}</span>
           </div>
           <Tag
             v-else-if="isTag(column)"
@@ -1004,14 +1104,27 @@ defineExpose({
           />
         </template>
         <template
-          v-if="slots.batch"
+          v-if="slots.batch || batchActions.length"
           #batch="{ selected: keys, clear }"
         >
-          <slot
-            name="batch"
-            :selected="keys"
-            :clear="clear"
-          />
+          <div class="ud-pro-table__batch-actions">
+            <Button
+              v-for="action in batchActions"
+              :key="action.key"
+              :type="action.type ?? 'secondary'"
+              size="sm"
+              :loading="batchLoadingKey === action.key"
+              :disabled="batchLoadingKey !== null || batchActionDisabled(action, keys)"
+              @click="runBatchAction(action, keys, clear)"
+            >
+              {{ action.label }}
+            </Button>
+            <slot
+              name="batch"
+              :selected="keys"
+              :clear="clear"
+            />
+          </div>
         </template>
       </Table>
     </Spin>
