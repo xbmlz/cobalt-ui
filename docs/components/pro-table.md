@@ -79,7 +79,7 @@ const columns: ProTableColumn[] = [
 />
 ```
 
-列设置面板只影响当前表格实例的显隐状态；`hideInTable` 控制某一列是否默认隐藏，`hideInSearch` 单独控制搜索区。序号列由 `show-index` 打开，会跟随分页计算当前页的起始序号。
+列设置面板只影响当前表格实例的显隐状态；`hideInTable` 控制某一列是否默认隐藏，`hideInSearch` 单独控制搜索区。按钮括号中的数字表示当前可见列数（包含序号列）。序号列由 `show-index` 打开，会跟随分页计算当前页的起始序号。
 
 传入 `persist-key` 后，列显隐会写入 `localStorage` 并在挂载时恢复；也可以用 `v-model:column-state` 完全受控列状态。`resetColumns()` 不会直接暴露，但“恢复默认”按钮会清空当前覆盖值。
 

@@ -299,6 +299,7 @@ describe('pro-table', () => {
     expect(wrapper.findAll('.ud-table__row')[0]!.findAll('.ud-table__td')[3]!.text()).toBe('¥10.00')
     expect(wrapper.find('.ud-tag').text()).toBe('启用')
     expect(wrapper.find('.ud-tag').classes()).toContain('ud-tag--green')
+    expect(wrapper.findAll('button').find(button => button.text().startsWith('列设置'))!.text()).toBe('列设置（5）')
   })
 
   it('aborts the previous request when a new one starts', async () => {
@@ -387,6 +388,6 @@ describe('pro-table', () => {
     await nextTick()
 
     expect(wrapper.findAll('.ud-table__th').map(header => header.text())).not.toContain('姓名')
-    expect(wrapper.findAll('button').find(button => button.text().startsWith('列设置'))!.text()).toBe('列设置（2）')
+    expect(wrapper.findAll('button').find(button => button.text().startsWith('列设置'))!.text()).toBe('列设置（3）')
   })
 })

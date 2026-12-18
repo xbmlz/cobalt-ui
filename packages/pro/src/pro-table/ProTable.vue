@@ -202,8 +202,6 @@ const columnVisibility = computed<Record<string, boolean>>(() => {
     result[column.key] = columnState.value[column.key] ?? !column.hideInTable
   return result
 })
-const hiddenColumns = computed(() => settingsColumns.value.filter(column => columnVisibility.value[column.key] === false).length)
-
 function visibleColumns(list: ProTableColumn[]): ProTableColumn[] {
   return list.flatMap((column) => {
     if (columnVisibility.value[column.key] === false)
@@ -233,6 +231,7 @@ const tableColumns = computed(() => {
     ? [indexColumn, ...columns]
     : columns
 })
+const visibleColumnCount = computed(() => tableColumns.value.length)
 
 const localSource = computed(() => props.data ?? [])
 const localFiltered = computed(() => {
@@ -605,7 +604,7 @@ defineExpose({
             type="text"
             size="sm"
           >
-            列设置（{{ hiddenColumns }}）
+            列设置（{{ visibleColumnCount }}）
           </Button>
           <template #content>
             <div class="ud-pro-table__columns">
