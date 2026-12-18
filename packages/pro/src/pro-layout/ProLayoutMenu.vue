@@ -93,6 +93,11 @@ function containsSelected(item: ProLayoutMenuItem): boolean {
             aria-hidden="true"
           />
           <span
+            v-else-if="isCollapsed"
+            class="ud-pro-layout-menu__fallback"
+            aria-hidden="true"
+          >{{ item.label.slice(0, 1) }}</span>
+          <span
             v-if="!isCollapsed"
             class="ud-pro-layout-menu__label"
           >{{ item.label }}</span>
@@ -175,6 +180,11 @@ function containsSelected(item: ProLayoutMenuItem): boolean {
           class="ud-pro-layout-menu__icon"
           aria-hidden="true"
         />
+        <span
+          v-else-if="isCollapsed"
+          class="ud-pro-layout-menu__fallback"
+          aria-hidden="true"
+        >{{ item.label.slice(0, 1) }}</span>
         <span
           v-if="!isCollapsed"
           class="ud-pro-layout-menu__label"

@@ -66,6 +66,7 @@ describe('pro-layout', () => {
     expect(wrapper.emitted('update:collapsed')?.at(-1)).toEqual([true])
     expect(wrapper.emitted('collapse')?.at(-1)).toEqual([true])
     expect(wrapper.classes()).toContain('ud-pro-layout--collapsed')
+    expect(wrapper.findAll('.ud-pro-layout-menu__fallback').map(item => item.text())).toEqual(['工', '成', '系'])
   })
 
   it('does not select disabled items', async () => {
