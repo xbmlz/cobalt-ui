@@ -68,10 +68,8 @@
   white-space: nowrap;
 }
 
-.ud-table--bordered .ud-table__th + .ud-table__th,
-.ud-table--bordered .ud-table__td + .ud-table__td {
-  border-left: var(--ud-border-width) solid var(--ud-table-border-color);
-}
+/* The reference design has horizontal row dividers only; header and body
+ * columns do not draw vertical separators. */
 
 /* The outer table already draws the final bottom edge; keep the last row from
  * stacking a second border against it. A tfoot keeps its own border-top. */
