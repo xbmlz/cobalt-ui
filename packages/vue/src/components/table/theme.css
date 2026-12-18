@@ -90,6 +90,18 @@
   box-shadow: inset 0 var(--ud-border-width) 0 var(--ud-table-border-color);
 }
 
+.ud-table--scroll.ud-table--bordered .ud-table__head tr:first-child > .ud-table__th.is-fixed-left-edge {
+  box-shadow:
+    inset 0 var(--ud-border-width) 0 var(--ud-table-border-color),
+    var(--ud-shadow-right-s4);
+}
+
+.ud-table--scroll.ud-table--bordered .ud-table__head tr:first-child > .ud-table__th.is-fixed-right-edge {
+  box-shadow:
+    inset 0 var(--ud-border-width) 0 var(--ud-table-border-color),
+    var(--ud-shadow-left-s4);
+}
+
 .ud-table--scroll .ud-table__th {
   position: sticky;
   top: 0;
@@ -118,6 +130,17 @@
 .ud-table .ud-table__table .ud-table__row.is-expanded > .ud-table__td.is-fixed-left,
 .ud-table .ud-table__table .ud-table__row.is-expanded > .ud-table__td.is-fixed-right {
   background: var(--ud-color-bg-1);
+}
+
+/* Only the fixed column touching the scrollable region carries the lateral shadow. */
+.ud-table .ud-table__td.is-fixed-left-edge,
+.ud-table .ud-table__th.is-fixed-left-edge {
+  box-shadow: var(--ud-shadow-right-s4);
+}
+
+.ud-table .ud-table__td.is-fixed-right-edge,
+.ud-table .ud-table__th.is-fixed-right-edge {
+  box-shadow: var(--ud-shadow-left-s4);
 }
 
 .ud-table .ud-table__th.is-fixed-left,

@@ -347,6 +347,15 @@ const fixedOffsets = computed(() => {
   return { left, right }
 })
 
+/** The rightmost fixed-left / leftmost fixed-right cells get the lateral shadow. */
+const fixedLeftEdgeKey = computed(() => flattenColumns(columns)
+  .filter(column => column.fixed === 'left')
+  .at(-1)
+  ?.key)
+const fixedRightEdgeKey = computed(() => flattenColumns(columns)
+  .find(column => column.fixed === 'right')
+  ?.key)
+
 function fixedStyle(meta: TableColumn | undefined) {
   if (!meta)
     return {}
@@ -457,6 +466,8 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
               'is-sorted': header.column.getIsSorted(),
               'is-fixed-left': metaOf(header)?.fixed === 'left',
               'is-fixed-right': metaOf(header)?.fixed === 'right',
+              'is-fixed-left-edge': metaOf(header)?.key === fixedLeftEdgeKey,
+              'is-fixed-right-edge': metaOf(header)?.key === fixedRightEdgeKey,
               'is-dragging': draggingColumnKey === metaOf(header)?.key,
             }"
             :colspan="header.colSpan"
@@ -588,6 +599,8 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
               :class="{
                 'is-fixed-left': metaOf(cell)?.fixed === 'left',
                 'is-fixed-right': metaOf(cell)?.fixed === 'right',
+                'is-fixed-left-edge': metaOf(cell)?.key === fixedLeftEdgeKey,
+                'is-fixed-right-edge': metaOf(cell)?.key === fixedRightEdgeKey,
               }"
               :style="cellStyle(cell)"
             >
