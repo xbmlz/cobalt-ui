@@ -16,6 +16,9 @@ ProTable 在 `Table` 之上补齐请求驱动的工作流：搜索条件、分�
 :::demo pro-table/editable 行内编辑
 :::
 
+:::demo pro-table/selection 勾选与批量操作
+:::
+
 ## 两种数据模式
 
 | 模式 | 用法 | 分页与排序 |

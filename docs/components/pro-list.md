@@ -10,6 +10,9 @@ ProList 面向卡片式列表和项目动态等场景：`metas` 负责标题、�
 :::demo pro-list/basic 项目动态列表
 :::
 
+:::demo pro-list/request 请求模式、分类切换与分页
+:::
+
 ## metas 字段映射
 
 ```ts

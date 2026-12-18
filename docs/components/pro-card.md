@@ -10,6 +10,9 @@ ProCard 基于 `Card` 扩展，提供更完整的卡片头部结构和交互能�
 :::demo pro-card/basic 基础卡片与加载态
 :::
 
+:::demo pro-card/cover 封面、操作区与选中状态
+:::
+
 ## 卡片头部
 
 ```vue

@@ -10,6 +10,9 @@ ProForm 基于 `Form` / `FormItem` 构建，用字段 schema 统一声明标签�
 :::demo pro-form/basic 基础配置表单
 :::
 
+:::demo pro-form/horizontal 水平布局、自定义字段与操作区
+:::
+
 ## 字段 schema
 
 ```ts

@@ -10,6 +10,12 @@ ProDescriptions 用字段 schema 声明详情项，按栅格排列展示标签�
 :::demo pro-descriptions/basic 成员详情
 :::
 
+:::demo pro-descriptions/request request 异步加载与切换成员
+:::
+
+:::demo pro-descriptions/vertical 纵向布局与自定义标签插槽
+:::
+
 ## 字段 schema
 
 ```ts

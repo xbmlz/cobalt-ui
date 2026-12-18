@@ -10,6 +10,9 @@ ProLayout 提供页面级布局壳：侧边 / 顶部导航、嵌套菜单、品�
 :::demo pro-layout/basic 后台布局示例
 :::
 
+:::demo pro-layout/top 顶部导航布局
+:::
+
 ## 菜单
 
 菜单项通过 `menuItems` 声明，支持图标组件、禁用态和任意层级的 `children`：
