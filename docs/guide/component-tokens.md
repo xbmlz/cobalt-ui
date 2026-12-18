@@ -580,8 +580,10 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-table-border-color` | `var(--ud-color-text-a15)` |
 | `--ud-table-header-color` | `var(--ud-color-text-secondary)` |
 | `--ud-table-text-color` | `var(--ud-color-text)` |
-| `--ud-table-hover-bg` | `var(--ud-color-bg-1)` |
-| `--ud-table-striped-bg` | `var(--ud-color-bg-1)` |
+| `--ud-table-hover-bg` | `var(--ud-color-bg-2)` |
+| `--ud-table-striped-bg` | `var(--ud-color-bg-2)` |
+| `--ud-table-group-hover-bg` | `var(--ud-color-fill-secondary)` |
+| `--ud-table-nested-bg` | `var(--ud-color-bg-2)` |
 | `--ud-table-font-size` | `var(--ud-font-size-body)` |
 
 ## Tabs

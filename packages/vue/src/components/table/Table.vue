@@ -533,7 +533,8 @@ function toggleSort(header: { column: { getCanSort: () => boolean, getToggleSort
             v-else
             class="ud-table__row"
             :class="{
-              'is-expanded': tree && isExpanded(keyOf(item.row.original)),
+              'is-expanded': (tree && isExpanded(keyOf(item.row.original)))
+                || (expandable && isRowExpanded(keyOf(item.row.original))),
               'is-dragging': draggingKey === keyOf(item.row.original),
             }"
             @dragover.prevent

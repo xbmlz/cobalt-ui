@@ -2,6 +2,11 @@
  * Specified in table.md: header text 14px Medium N600, body text 14px Regular,
  * row padding 8 / 12 / 16px by size, optional 1px N900*15% borders and stripes,
  * and a centered group header row above the leaf headers.
+ *
+ * Measured from the design figures: default / compact / loose body rows are
+ * 47px / 39px / 55px, the header is the same height as a default row, body text
+ * starts 12px inside the cell, hover and striped rows are Background 2
+ * (#F5F6F7), and a hovered group row is Fill Secondary (#E9E9EA).
  */
 .ud-table {
   --ud-table-padding-y: 12px;
@@ -9,8 +14,10 @@
   --ud-table-border-color: var(--ud-color-text-a15);
   --ud-table-header-color: var(--ud-color-text-secondary);
   --ud-table-text-color: var(--ud-color-text);
-  --ud-table-hover-bg: var(--ud-color-bg-1);
-  --ud-table-striped-bg: var(--ud-color-bg-1);
+  --ud-table-hover-bg: var(--ud-color-bg-2);
+  --ud-table-striped-bg: var(--ud-color-bg-2);
+  --ud-table-group-hover-bg: var(--ud-color-fill-secondary);
+  --ud-table-nested-bg: var(--ud-color-bg-2);
   --ud-table-font-size: var(--ud-font-size-body);
 
   display: block;
@@ -30,24 +37,34 @@
   --ud-table-padding-y: 16px;
 }
 
-.ud-table__table {
+/* Reset host-page table rules; docs render components inside markdown .vp-doc. */
+.ud-table .ud-table__table {
+  display: table;
   box-sizing: border-box;
   width: 100%;
+  margin: 0;
+  border: 0;
   border-collapse: separate;
   border-spacing: 0;
+  background: transparent;
+  table-layout: auto;
 }
 
 .ud-table--bordered .ud-table__table {
   border: var(--ud-border-width) solid var(--ud-table-border-color);
 }
 
-.ud-table__th {
+.ud-table .ud-table__th {
+  box-sizing: border-box;
+  margin: 0;
   padding: var(--ud-table-padding-y) var(--ud-table-padding-x);
+  border: 0;
   border-bottom: var(--ud-border-width) solid var(--ud-table-border-color);
   background: var(--ud-color-bg-surface);
   color: var(--ud-table-header-color);
   font-weight: var(--ud-font-weight-medium);
   text-align: left;
+  vertical-align: middle;
   white-space: nowrap;
 }
 
@@ -64,22 +81,22 @@
 }
 
 /* Fixed columns stay at the edge while the rest scrolls horizontally. */
-.ud-table__td.is-fixed-left,
-.ud-table__td.is-fixed-right {
+.ud-table .ud-table__td.is-fixed-left,
+.ud-table .ud-table__td.is-fixed-right {
   position: sticky;
   z-index: 2;
   background: inherit;
 }
 
-.ud-table__th.is-fixed-left,
-.ud-table__th.is-fixed-right {
+.ud-table .ud-table__th.is-fixed-left,
+.ud-table .ud-table__th.is-fixed-right {
   position: sticky;
   z-index: 3;
   background: var(--ud-color-bg-surface);
 }
 
-.ud-table__th.is-fixed-left.is-sorted,
-.ud-table__th.is-fixed-right.is-sorted {
+.ud-table .ud-table__th.is-fixed-left.is-sorted,
+.ud-table .ud-table__th.is-fixed-right.is-sorted {
   background: var(--ud-color-bg-surface);
 }
 
@@ -109,21 +126,36 @@
   color: var(--ud-color-brand-text);
 }
 
-.ud-table__td {
+.ud-table .ud-table__td {
+  box-sizing: border-box;
+  margin: 0;
   padding: var(--ud-table-padding-y) var(--ud-table-padding-x);
+  border: 0;
   border-bottom: var(--ud-border-width) solid var(--ud-table-border-color);
+  background: transparent;
   vertical-align: middle;
 }
 
-.ud-table__row:hover {
+/* Reset host-page row borders and hover/zebra backgrounds before applying the table's own states. */
+.ud-table .ud-table__table thead tr,
+.ud-table .ud-table__table tbody tr,
+.ud-table .ud-table__table tfoot tr {
+  border: 0;
+}
+
+.ud-table .ud-table__table .ud-table__row {
+  background: transparent;
+}
+
+.ud-table .ud-table__table .ud-table__row:hover {
   background: var(--ud-table-hover-bg);
 }
 
-.ud-table--striped .ud-table__row:nth-child(even) {
+.ud-table--striped .ud-table__table .ud-table__row:nth-child(even):not(:hover) {
   background: var(--ud-table-striped-bg);
 }
 
-.ud-table__empty {
+.ud-table .ud-table__empty {
   padding: 48px var(--ud-table-padding-x);
   color: var(--ud-color-text-secondary);
   text-align: center;
@@ -151,7 +183,7 @@
 }
 
 /* table.md: the drag handle appears on row hover; the dragged row fades to 50%. */
-.ud-table__drag-cell {
+.ud-table .ud-table__drag-cell {
   box-sizing: border-box;
   width: 24px;
   min-width: 24px;
@@ -181,17 +213,25 @@
 }
 
 /* table.md: a group row spans the table, takes N100 and toggles on any click. */
-.ud-table__group > td {
+.ud-table .ud-table__group > td {
+  box-sizing: border-box;
+  height: calc(var(--ud-table-padding-y) * 2 + var(--ud-line-body) + var(--ud-border-width));
   padding: var(--ud-table-padding-y) var(--ud-table-padding-x);
+  border: 0;
   border-bottom: var(--ud-border-width) solid var(--ud-table-border-color);
   background: var(--ud-color-bg-1);
   cursor: pointer;
 }
 
+.ud-table .ud-table__group:hover > td {
+  background: var(--ud-table-group-hover-bg);
+}
+
 .ud-table__group-toggle {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 6px;
+  width: fit-content;
   color: var(--ud-color-text);
   font-weight: var(--ud-font-weight-medium);
 }
@@ -202,15 +242,16 @@
 }
 
 /* table.md: the summary row can sit at the top or bottom and stays put while scrolling. */
-.ud-table__summary-row > td {
+.ud-table .ud-table__summary-row > td {
   padding: var(--ud-table-padding-y) var(--ud-table-padding-x);
+  border: 0;
   border-bottom: var(--ud-border-width) solid var(--ud-table-border-color);
   background: var(--ud-color-bg-1);
   color: var(--ud-color-text);
   font-weight: var(--ud-font-weight-medium);
 }
 
-tfoot .ud-table__summary-row > td {
+.ud-table tfoot .ud-table__summary-row > td {
   border-top: var(--ud-border-width) solid var(--ud-table-border-color);
   border-bottom: 0;
 }
@@ -222,7 +263,7 @@ tfoot .ud-table__summary-row > td {
 }
 
 /* table.md: the expand column is 28px; the nested row uses N50 and aligns with the first cell. */
-.ud-table__expand {
+.ud-table .ud-table__expand {
   box-sizing: border-box;
   width: 28px;
   min-width: 28px;
@@ -249,9 +290,10 @@ tfoot .ud-table__summary-row > td {
   color: var(--ud-color-text);
 }
 
-.ud-table__nested > td {
+.ud-table .ud-table__nested > td {
   padding: var(--ud-table-padding-y) var(--ud-table-padding-x) calc(var(--ud-table-padding-y) + 4px);
-  background: var(--ud-color-bg-1);
+  border-top: 0;
+  background: var(--ud-table-nested-bg);
 }
 
 /* table.md: the tree toggle lives in the first column; an expanded row is highlighted. */
@@ -286,12 +328,12 @@ tfoot .ud-table__summary-row > td {
   margin-right: 4px;
 }
 
-.ud-table__row.is-expanded {
+.ud-table .ud-table__table .ud-table__row.is-expanded {
   background: var(--ud-color-bg-1);
 }
 
 /* table.md: the selection column is fixed at 40px. */
-.ud-table__selection {
+.ud-table .ud-table__selection {
   box-sizing: border-box;
   width: 40px;
   min-width: 40px;
