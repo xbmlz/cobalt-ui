@@ -39,7 +39,7 @@ export default defineConfig({
       dedupe: ['vue'],
     },
     ssr: {
-      noExternal: ['@universe-ui/vue'],
+      noExternal: ['@universe-ui/vue', '@universe-ui/pro'],
     },
   },
 })

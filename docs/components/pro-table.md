@@ -1,0 +1,181 @@
+---
+title: ProTable
+description: 通过 request 驱动的表格，内置搜索、工具栏、服务端分页排序、列设置与全屏。
+---
+
+# ProTable 高级表格
+
+ProTable 在 `Table` 之上补齐请求驱动的工作流：搜索条件、分页、排序、刷新、密度、列显隐和全屏统一收口在一个组件里。它在 `request` 模式下把 `current`、`pageSize`、搜索字段和排序器合并成一个参数对象交给请求函数，并负责加载态、错误态、请求竞态和分页总数。
+
+:::demo pro-table/basic 请求驱动的成员列表
+:::
+
+## 两种数据模式
+
+| 模式 | 用法 | 分页与排序 |
+| --- | --- | --- |
+| 请求模式 | 传 `request` | 由请求返回的 `total` 决定分页；排序和搜索通过参数交给服务端 |
+| 本地模式 | 传 `data`，不传 `request` | 本地完成搜索过滤、排序和分页切片 |
+
+请求函数接收同一个参数对象，返回 `{ data, total }`：
+
+```ts
+const request: ProTableRequest = async (params) => {
+  // params.current、params.pageSize
+  // 搜索字段、params.sorter，以及传入的 params
+  const response = await api.list(params)
+  return { data: response.list, total: response.total }
+}
+```
+
+## 搜索字段
+
+优先使用 `search-fields` 显式声明搜索项：
+
+```ts
+const searchFields = [
+  { name: 'keyword', label: '关键词', placeholder: '姓名或手机号' },
+  {
+    name: 'department',
+    label: '部门',
+    type: 'select',
+    options: [
+      { value: 'design', label: '设计' },
+      { value: 'engineer', label: '研发' },
+    ],
+  },
+]
+```
+
+也可以直接在列上写 `searchable`，ProTable 会为这些列自动生成搜索项：
+
+```ts
+const columns: ProTableColumn[] = [
+  { key: 'name', label: '姓名', searchable: true },
+  {
+    key: 'department',
+    label: '部门',
+    searchable: { type: 'select', options: departmentOptions },
+  },
+]
+```
+
+搜索值只有在点击“查询”或回车时才会进入请求，不会随每次输入触发请求。`resetSearch()` 会恢复默认值并回到第一页，`hideInSearch` 可阻止某一列进入自动生成的搜索区。
+
+## 工具栏与列设置
+
+工具栏默认包含刷新、密度、列设置和全屏。`options` 可逐项关闭：
+
+```vue
+<ProTable
+  :options="{ density: false, fullscreen: false }"
+  :columns="columns"
+  :request="request"
+/>
+```
+
+列设置面板只影响当前表格实例的显隐状态；`hideInTable` 控制某一列是否默认隐藏，`hideInSearch` 单独控制搜索区。序号列由 `show-index` 打开，会跟随分页计算当前页的起始序号。
+
+## 错误与竞态
+
+`request` 抛错或返回 `success: false` 时，表格会清空数据并把错误文案显示在空状态中，同时触发 `error` 事件。发起新请求会作废之前的响应，较晚返回的旧请求不会覆盖新数据。
+
+## 单元格展示
+
+- `valueType: 'money'` 使用 `Intl.NumberFormat` 输出人民币金额。
+- `valueType: 'date'` 使用 `Intl.DateTimeFormat` 输出日期。
+- `valueType: 'boolean'` 输出“是 / 否”。
+- `valueType: 'tag'` 使用 `Tag` 渲染，颜色由 `tagColor` 指定。
+- `formatter(value, row, index)` 优先级最高，可完全接管展示。
+- `cell` 插槽可接管所有非序号、非 Tag 单元格。
+
+## 当前范围
+
+P0 已覆盖请求模式、本地模式、搜索、服务端分页与排序、刷新、密度、列显隐、全屏、加载 / 错误 / 竞态处理、序号列与基础值类型格式化。树形数据、分组、拖拽排序、可编辑单元格和批量工具栏属于后续版本；这些能力仍可直接使用底层 `Table` 的对应 props 和插槽。
+
+## API
+
+### ProTable Attributes
+
+| 属性 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| `columns` | 列定义，兼容 `TableColumn` 并扩展 `searchable`、`valueType` 等字段 | `ProTableColumn[]` | - |
+| `request` | 请求函数，接收分页、搜索、排序和外部参数 | `(params: ProTableRequestParams) => Promise<ProTableResponse>` | - |
+| `data` | 本地数据；不传 `request` 时启用本地模式 | `TableRow[]` | `[]` |
+| `params` | 合并进每次请求的额外参数，变化后自动回到第一页并重新请求 | `Record<string, unknown>` | - |
+| `searchFields` | 显式搜索项；不传时从 `columns` 的 `searchable` 推导 | `ProTableSearchField[]` | - |
+| `rowKey` | 行键字段 | `string` | `'id'` |
+| `pagination` | 关闭分页，或配置默认页大小、可选页大小与总数文案 | `boolean \| ProTablePagination` | `true` |
+| `initialPageSize` | 初始页大小，`pagination.defaultPageSize` 优先 | `number` | `10` |
+| `pageSizeOptions` | 页大小选项，`pagination.pageSizes` 优先 | `number[]` | `[10, 20, 50, 100]` |
+| `toolbar` | 是否显示工具栏 | `boolean` | `true` |
+| `options` | 刷新、密度、列设置、全屏的开关 | `ProTableOptions` | 全部开启 |
+| `title` | 表格标题 | `string` | - |
+| `description` | 标题下方的说明 | `string` | - |
+| `size` | 表格密度，工具栏密度选择器会同步修改 | `'compact' \| 'default' \| 'loose'` | `'default'` |
+| `bordered` | 是否显示外边框 | `boolean` | `true` |
+| `striped` | 是否使用斑马纹 | `boolean` | `false` |
+| `height` | 表格主体高度，超出时内部滚动并固定表头 | `number \| string` | - |
+| `emptyText` | 空状态文案；请求错误时显示错误信息 | `string` | `'暂无数据'` |
+| `showIndex` | 是否显示序号列 | `boolean` | `false` |
+| `selectable` | 是否启用勾选列与批量栏 | `boolean` | `false` |
+
+### ProTable Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `load` | 请求即将发出 | `params: ProTableRequestParams` |
+| `success` | 请求成功 | `response: ProTableResponse` |
+| `error` | 请求失败或被 `success: false` 拒绝 | `error: unknown` |
+
+### ProTable Slots
+
+| 名称 | 说明 |
+| --- | --- |
+| `toolbar` | 工具栏左侧的附加内容 |
+| `cell` | 自定义单元格，作用域参数 `column`、`value`、`row`、`index` |
+| `expand` | 嵌套行内容，配合底层 `Table` 的 `expandable` 使用 |
+| `summary` | 总结行内容 |
+| `batch` | 批量操作栏，作用域参数 `selected`、`clear` |
+
+### ProTable Exposes
+
+| 名称 | 说明 |
+| --- | --- |
+| `load` / `refresh` | 使用当前参数重新请求 |
+| `submitSearch` | 提交当前搜索条件并回到第一页 |
+| `resetSearch` | 恢复搜索默认值并重新请求 |
+| `page` / `pageSize` | 当前分页状态 |
+| `loading` / `error` | 当前加载与错误状态 |
+| `search` | 当前搜索值 |
+
+### ProTableColumn
+
+| 字段 | 说明 | 类型 |
+| --- | --- | --- |
+| `searchable` | `true` 或搜索项配置，自动生成搜索字段 | `boolean \| ProTableSearchConfig` |
+| `hideInSearch` | 不进入自动搜索区 | `boolean` |
+| `hideInTable` | 默认在表格中隐藏，可在列设置中重新打开 | `boolean` |
+| `valueType` | 基础值类型格式化 | `'text' \| 'money' \| 'date' \| 'boolean' \| 'tag'` |
+| `formatter` | 自定义展示，优先于 `valueType` | `(value, row, index) => string \| number` |
+| `tagColor` | `valueType="tag"` 时的标签颜色，可按行计算 | `TagColor \| ((value, row, index) => TagColor)` |
+| `ellipsis` | 单元格省略并显示悬停标题 | `boolean` |
+| `tooltip` | 覆盖单元格的悬停标题 | `string` |
+
+### ProTableRequestParams / ProTableResponse
+
+```ts
+interface ProTableRequestParams {
+  current: number
+  pageSize: number
+  sorter?: { field: string, order: 'asc' | 'desc' }
+  [key: string]: unknown
+}
+
+interface ProTableResponse<T extends TableRow = TableRow> {
+  data: T[]
+  total: number
+  success?: boolean
+  message?: string
+}
+```

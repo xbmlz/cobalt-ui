@@ -94,6 +94,12 @@ export const sidebar: DefaultTheme.Sidebar = {
       ],
     },
     {
+      text: 'Pro 组件',
+      items: [
+        { text: 'ProTable 高级表格', link: '/components/pro-table' },
+      ],
+    },
+    {
       text: '导航',
       items: [
         { text: 'Anchor 锚点', link: '/components/anchor' },

@@ -56,6 +56,18 @@ describe('table', () => {
     expect(amounts(wrapper)).toEqual(['30', '10', '20'])
   })
 
+  it('keeps row order but updates the sort indicator when manualSorting is on', async () => {
+    const wrapper = mount(Table, {
+      props: { columns, data, manualSorting: true },
+    })
+    await wrapper.findAll('.ud-table__th')[1]!.trigger('click')
+    await nextTick()
+
+    expect(amounts(wrapper)).toEqual(['30', '10', '20'])
+    expect(wrapper.findAll('.ud-table__th')[1]!.classes()).toContain('is-sorted')
+    expect(wrapper.emitted('sortChange')?.at(-1)).toEqual(['amount', 'asc'])
+  })
+
   it('emits sortChange with the active column', async () => {
     const wrapper = mountTable()
     await wrapper.findAll('.ud-table__th')[1]!.trigger('click')

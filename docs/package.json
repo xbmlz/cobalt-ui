@@ -10,6 +10,7 @@
   "dependencies": {
     "@icon-park/vue-next": "1.4.2",
     "@universe-ui/tokens": "workspace:*",
+    "@universe-ui/pro": "workspace:*",
     "@universe-ui/vue": "workspace:*",
     "markdown-it-container": "^4.0.0",
     "shiki": "^2.1.0",

@@ -30,6 +30,7 @@ const {
   summaryPosition = 'bottom',
   height,
   emptyText = 'No data',
+  manualSorting = false,
 } = defineProps<{
   data: TableRow[]
   columns: TableColumn[]
@@ -55,6 +56,8 @@ const {
   /** Caps the table height; the body scrolls inside and the header stays pinned. */
   height?: number | string
   emptyText?: string
+  /** Keep the sort indicator but let the parent fetch already-sorted rows. */
+  manualSorting?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -232,6 +235,7 @@ const table = useTable({
   },
   data: computed(() => flatRows.value.map(item => item.row)),
   columns: columnDefs,
+  manualSorting,
   state: computed(() => ({ sorting: sorting.value })),
   onSortingChange,
 } as any)

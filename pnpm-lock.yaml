@@ -202,6 +202,9 @@ importers:
       '@icon-park/vue-next':
         specifier: 1.4.2
         version: 1.4.2(vue@3.6.0-rc.14(typescript@6.0.3))
+      '@universe-ui/pro':
+        specifier: workspace:*
+        version: link:../packages/pro
       '@universe-ui/tokens':
         specifier: workspace:*
         version: link:../packages/tokens
@@ -224,6 +227,16 @@ importers:
       '@types/markdown-it':
         specifier: ^14.1.2
         version: 14.2.0
+
+  packages/pro:
+    dependencies:
+      '@universe-ui/vue':
+        specifier: workspace:*
+        version: link:../vue
+    devDependencies:
+      vue:
+        specifier: 3.6.0-rc.14
+        version: 3.6.0-rc.14(typescript@6.0.3)
 
   packages/tokens: {}
 

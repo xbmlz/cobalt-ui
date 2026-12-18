@@ -7,11 +7,11 @@ export default defineConfig({
   ],
   test: {
     environment: 'node',
-    include: ['packages/vue/src/**/*.test.ts'],
+    include: ['packages/vue/src/**/*.test.ts', 'packages/pro/src/**/*.test.ts'],
     coverage: {
       provider: 'v8',
-      include: ['packages/vue/src/**/*.{ts,vue}'],
-      exclude: ['packages/vue/src/**/*.test.ts', 'packages/vue/src/**/*.d.ts'],
+      include: ['packages/vue/src/**/*.{ts,vue}', 'packages/pro/src/**/*.{ts,vue}'],
+      exclude: ['**/*.test.ts', '**/*.d.ts'],
     },
   },
 })
