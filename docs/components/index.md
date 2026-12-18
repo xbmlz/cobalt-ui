@@ -7,6 +7,8 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 
 组件按设计规范的分类组织：基础、数据录入、数据显示、导航和反馈。文档按页面逐个补齐，每个页面都包含实时示例、源码和手写 API 表。
 
+高级业务组件独立收录在 [Pro 组件](/pro/)，包含 ProTable、ProForm、ProDescriptions、ProLayout、ProList 和 ProCard。
+
 ## 基础
 
 | 组件 | 说明 |

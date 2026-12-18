@@ -3,6 +3,7 @@ import type { DefaultTheme } from 'vitepress'
 export const nav: DefaultTheme.NavItem[] = [
   { text: '指南', link: '/guide/' },
   { text: '组件', link: '/components/' },
+  { text: 'Pro', link: '/pro/' },
 ]
 
 export const sidebar: DefaultTheme.Sidebar = {
@@ -94,17 +95,6 @@ export const sidebar: DefaultTheme.Sidebar = {
       ],
     },
     {
-      text: 'Pro 组件',
-      items: [
-        { text: 'ProCard 高级卡片', link: '/components/pro-card' },
-        { text: 'ProDescriptions 高级描述列表', link: '/components/pro-descriptions' },
-        { text: 'ProForm 高级表单', link: '/components/pro-form' },
-        { text: 'ProLayout 高级布局', link: '/components/pro-layout' },
-        { text: 'ProList 高级列表', link: '/components/pro-list' },
-        { text: 'ProTable 高级表格', link: '/components/pro-table' },
-      ],
-    },
-    {
       text: '导航',
       items: [
         { text: 'Anchor 锚点', link: '/components/anchor' },
@@ -133,6 +123,26 @@ export const sidebar: DefaultTheme.Sidebar = {
         { text: 'Spin 加载中', link: '/components/spin' },
         { text: 'Skeleton 骨架屏', link: '/components/skeleton' },
         { text: 'Tour 漫游式引导', link: '/components/tour' },
+      ],
+    },
+  ],
+  '/pro/': [
+    {
+      text: '开始',
+      items: [
+        { text: 'Pro 总览', link: '/pro/' },
+        { text: '安装与使用', link: '/pro/installation' },
+      ],
+    },
+    {
+      text: 'Pro 组件',
+      items: [
+        { text: 'ProCard 高级卡片', link: '/pro/card' },
+        { text: 'ProDescriptions 高级描述列表', link: '/pro/descriptions' },
+        { text: 'ProForm 高级表单', link: '/pro/form' },
+        { text: 'ProLayout 高级布局', link: '/pro/layout' },
+        { text: 'ProList 高级列表', link: '/pro/list' },
+        { text: 'ProTable 高级表格', link: '/pro/table' },
       ],
     },
   ],
