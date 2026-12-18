@@ -14,6 +14,12 @@ export type {
   ProFormFieldType,
   ProFormSubmitHandler,
 } from './pro-form'
+export { ProLayout } from './pro-layout'
+export type {
+  ProLayoutBreadcrumbItem,
+  ProLayoutMenuItem,
+  ProLayoutMode,
+} from './pro-layout'
 export { ProTable } from './pro-table'
 export type {
   ProTableColumn,
