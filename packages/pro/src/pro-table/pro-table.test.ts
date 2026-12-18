@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import type { TableRow } from '@universe-ui/vue'
-import type { ProTableColumn, ProTableRequest, ProTableResponse, ProTableSearchField } from './types'
+import type { ProTableColumn, ProTableRequest, ProTableResponse, ProTableSaveHandler, ProTableSearchField } from './types'
 import { Table } from '@universe-ui/vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -389,5 +389,118 @@ describe('pro-table', () => {
 
     expect(wrapper.findAll('.ud-table__th').map(header => header.text())).not.toContain('姓名')
     expect(wrapper.findAll('button').find(button => button.text().startsWith('列设置'))!.text()).toBe('列设置（3）')
+  })
+
+  it('edits a row inline, emits save and updates local data', async () => {
+    const save = vi.fn<ProTableSaveHandler>(() => true)
+    const editableColumns: ProTableColumn[] = [
+      { key: 'name', label: '姓名', editable: true },
+      {
+        key: 'department',
+        label: '部门',
+        editable: {
+          type: 'select',
+          options: [
+            { value: 'design', label: '设计' },
+            { value: 'engineer', label: '研发' },
+          ],
+        },
+      },
+      {
+        key: 'amount',
+        label: '金额',
+        valueType: 'money',
+        editable: { type: 'number', min: 0 },
+      },
+      {
+        key: 'active',
+        label: '启用',
+        valueType: 'boolean',
+        editable: { type: 'switch' },
+      },
+    ]
+    const wrapper = mount(ProTable, {
+      props: {
+        columns: editableColumns,
+        data: [
+          {
+            id: 1,
+            name: '林安',
+            department: 'design',
+            amount: 100,
+            active: true,
+          },
+        ],
+        pagination: false,
+        save,
+      },
+    })
+
+    expect(wrapper.findAll('.ud-table__th').map(header => header.text())).toContain('操作')
+    await wrapper.findAll('button').find(button => button.text() === '编辑')!.trigger('click')
+    await nextTick()
+    expect(wrapper.findAll('.ud-pro-table__edit-cell')).toHaveLength(4)
+    expect(wrapper.find('.ud-pro-table__edit-cell .ud-select').exists()).toBe(true)
+    expect(wrapper.find('.ud-pro-table__edit-cell .ud-switch').exists()).toBe(true)
+
+    await wrapper.find('.ud-pro-table__edit-cell .ud-input input').setValue('周舟')
+    await wrapper.findAll('button').find(button => button.text() === '保存')!.trigger('click')
+    await flushPromises()
+
+    expect(save).toHaveBeenCalledTimes(1)
+    expect(save.mock.calls[0]![0]).toMatchObject({
+      name: '周舟',
+      department: 'design',
+      amount: 100,
+      active: true,
+    })
+    expect(save.mock.calls[0]![1]).toMatchObject({ name: '林安' })
+    expect(wrapper.emitted('save')?.[0]?.[0]).toMatchObject({ name: '周舟' })
+    expect((wrapper.emitted('update:data')?.[0]?.[0] as TableRow[])[0]).toMatchObject({ id: 1, name: '周舟' })
+    expect(wrapper.findAll('.ud-table__row')[0]!.findAll('.ud-pro-table__cell')[0]!.text()).toBe('周舟')
+  })
+
+  it('cancels editing and keeps edit mode when saving is rejected or fails', async () => {
+    const columnsWithEdit: ProTableColumn[] = [
+      { key: 'name', label: '姓名', editable: true },
+    ]
+    const row = { id: 1, name: '林安' }
+    const cancelWrapper = mount(ProTable, {
+      props: {
+        columns: columnsWithEdit,
+        data: [row],
+        pagination: false,
+      },
+    })
+    await cancelWrapper.findAll('button').find(button => button.text() === '编辑')!.trigger('click')
+    await cancelWrapper.find('.ud-pro-table__edit-cell .ud-input input').setValue('周舟')
+    await cancelWrapper.findAll('button').find(button => button.text() === '取消')!.trigger('click')
+    await nextTick()
+    expect(cancelWrapper.emitted('cancel')).toHaveLength(1)
+    expect(cancelWrapper.emitted('save')).toBeUndefined()
+    expect(cancelWrapper.findAll('.ud-table__row')[0]!.findAll('.ud-pro-table__cell')[0]!.text()).toBe('林安')
+
+    const save = vi.fn<ProTableSaveHandler>()
+      .mockReturnValueOnce(false)
+      .mockRejectedValueOnce(new Error('保存失败'))
+    const saveWrapper = mount(ProTable, {
+      props: {
+        columns: columnsWithEdit,
+        data: [row],
+        pagination: false,
+        save,
+      },
+    })
+    await saveWrapper.findAll('button').find(button => button.text() === '编辑')!.trigger('click')
+    await saveWrapper.findAll('button').find(button => button.text() === '保存')!.trigger('click')
+    await flushPromises()
+    expect(saveWrapper.emitted('save')).toBeUndefined()
+    expect(saveWrapper.find('.ud-pro-table__edit-cell').exists()).toBe(true)
+
+    await saveWrapper.findAll('button').find(button => button.text() === '保存')!.trigger('click')
+    await flushPromises()
+    expect(saveWrapper.emitted('error')).toHaveLength(1)
+    expect(saveWrapper.emitted('save')).toBeUndefined()
+    expect(saveWrapper.find('.ud-pro-table__edit-cell').exists()).toBe(true)
   })
 })

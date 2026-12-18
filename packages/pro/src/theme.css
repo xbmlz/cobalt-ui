@@ -1106,3 +1106,22 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.ud-pro-table__edit-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.ud-pro-table__edit-cell {
+  display: block;
+  min-width: 96px;
+}
+
+.ud-pro-table__edit-cell .ud-input,
+.ud-pro-table__edit-cell .ud-select,
+.ud-pro-table__edit-cell .ud-input-number,
+.ud-pro-table__edit-cell .ud-date-picker {
+  width: 100%;
+}

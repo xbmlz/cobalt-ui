@@ -35,11 +35,14 @@ export type {
 export { ProTable } from './pro-table'
 export type {
   ProTableColumn,
+  ProTableEditableConfig,
+  ProTableEditableType,
   ProTableOptions,
   ProTablePagination,
   ProTableRequest,
   ProTableRequestParams,
   ProTableResponse,
+  ProTableSaveHandler,
   ProTableSearchConfig,
   ProTableSearchField,
   ProTableSorter,

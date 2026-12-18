@@ -13,6 +13,9 @@ ProTable 在 `Table` 之上补齐请求驱动的工作流：搜索条件、分�
 :::demo pro-table/tree 树形数据的本地模式
 :::
 
+:::demo pro-table/editable 行内编辑
+:::
+
 ## 两种数据模式
 
 | 模式 | 用法 | 分页与排序 |
@@ -106,6 +109,25 @@ ProTable 直接透传 `Table` 的树形、分组、拖拽和总结行能力：
 
 拖拽事件只负责报告 `from` / `to` 行键或列键，排序后的 `data` / `columns` 由调用方写回，和底层 `Table` 的契约一致。
 
+## 行内编辑
+
+在列的 `editable` 上开启编辑后，ProTable 会自动追加“操作”列。编辑态支持 `input`、`number`、`select`、`switch`、`date` 控件；点击保存会触发 `save` 事件（本地模式同时触发 `update:data`），点击取消会恢复原值。
+
+```ts
+const columns: ProTableColumn[] = [
+  { key: 'name', label: '姓名', editable: true },
+  {
+    key: 'department',
+    label: '部门',
+    editable: { type: 'select', options: departmentOptions },
+  },
+  { key: 'amount', label: '预算', valueType: 'money', editable: { type: 'number', min: 0 } },
+  { key: 'active', label: '启用', valueType: 'boolean', editable: { type: 'switch' } },
+]
+```
+
+`save(values, original)` 可以返回 `false` 让表格保持编辑态；返回 Promise 时保存按钮显示 loading，抛错时触发 `error` 事件并保持编辑态。请求模式下保存后可以调用 ProTable 实例的 `refresh()` 重新拉取数据。
+
 ## 错误与竞态
 
 `request` 抛错或返回 `success: false` 时，表格会清空数据并把错误文案显示在空状态中，同时触发 `error` 事件。发起新请求会作废之前的响应，较晚返回的旧请求不会覆盖新数据。
@@ -123,7 +145,7 @@ ProTable 直接透传 `Table` 的树形、分组、拖拽和总结行能力：
 
 ## 当前范围
 
-当前版本已覆盖请求模式、本地模式、搜索与折叠、服务端分页与排序、刷新、密度、列显隐与持久化、全屏、加载 / 错误 / 竞态处理、请求取消、序号列、基础值类型格式化，以及树形、分组、行 / 列拖拽和总结行。可编辑单元格、schema 表单、ProLayout 和完整的批量操作工具栏仍属于后续版本；当前 ProTable 只负责高级表格本身，不宣称覆盖完整 Ant Design Pro 的所有能力。
+当前版本已覆盖请求模式、本地模式、搜索与折叠、服务端分页与排序、刷新、密度、列显隐与持久化、全屏、加载 / 错误 / 竞态处理、请求取消、序号列、基础值类型格式化、行内编辑，以及树形、分组、行 / 列拖拽和总结行。完整的批量操作工具栏、schema 表单和更复杂的编辑校验仍属于后续版本；当前 ProTable 只负责高级表格本身，不宣称覆盖完整 Ant Design Pro 的所有能力。
 
 ## API
 
@@ -162,6 +184,7 @@ ProTable 直接透传 `Table` 的树形、分组、拖拽和总结行能力：
 | `searchCollapseLimit` | 折叠阈值 | `number` | `3` |
 | `persistKey` | 列显隐持久化键；写入 `localStorage` | `string` | `''` |
 | `columnState` | 受控列显隐状态（`v-model:column-state`） | `Record<string, boolean>` | `{}` |
+| `save` | 行内编辑保存回调；返回 `false` 保持编辑态 | `ProTableSaveHandler` | - |
 
 ### ProTable Events
 
@@ -172,6 +195,10 @@ ProTable 直接透传 `Table` 的树形、分组、拖拽和总结行能力：
 | `error` | 请求失败或被 `success: false` 拒绝 | `error: unknown` |
 | `rowMove` | 行被拖放到另一行 | `(from: string, to: string)` |
 | `columnMove` | 列被拖放到另一列 | `(from: string, to: string)` |
+| `edit` | 开始编辑一行 | `(row: TableRow)` |
+| `cancel` | 取消编辑 | `(row: TableRow)` |
+| `save` | 行内编辑保存成功 | `(values: TableRow, original: TableRow)` |
+| `update:data` | 本地模式保存后生成的新数据 | `(data: TableRow[])` |
 
 ### ProTable Slots
 
@@ -204,6 +231,7 @@ ProTable 直接透传 `Table` 的树形、分组、拖拽和总结行能力：
 | `valueType` | 基础值类型格式化 | `'text' \| 'money' \| 'date' \| 'boolean' \| 'tag'` |
 | `formatter` | 自定义展示，优先于 `valueType` | `(value, row, index) => string \| number` |
 | `tagColor` | `valueType="tag"` 时的标签颜色，可按行计算 | `TagColor \| ((value, row, index) => TagColor)` |
+| `editable` | 开启该列行内编辑，可配置控件类型和选项 | `boolean \| ProTableEditableConfig` |
 | `ellipsis` | 单元格省略并显示悬停标题 | `boolean` |
 | `tooltip` | 覆盖单元格的悬停标题 | `string` |
 

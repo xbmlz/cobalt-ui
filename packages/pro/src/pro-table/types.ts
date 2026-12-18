@@ -1,6 +1,24 @@
-import type { SelectOption, TableColumn, TableRow, TagColor } from '@universe-ui/vue'
+import type { DatePickerType, SelectOption, TableColumn, TableRow, TagColor } from '@universe-ui/vue'
 
 export type ProTableValueType = 'text' | 'money' | 'date' | 'boolean' | 'tag'
+
+export type ProTableEditableType = 'input' | 'number' | 'select' | 'switch' | 'date'
+
+export interface ProTableEditableConfig {
+  type?: ProTableEditableType
+  options?: SelectOption[]
+  multiple?: boolean
+  placeholder?: string
+  min?: number
+  max?: number
+  step?: number
+  dateType?: DatePickerType
+}
+
+export type ProTableSaveHandler = (
+  values: TableRow,
+  original: TableRow,
+) => boolean | void | Promise<boolean | void>
 
 export interface ProTableSearchConfig {
   type?: 'input' | 'select'
@@ -24,6 +42,7 @@ export interface ProTableColumn extends TableColumn {
   hideInSearch?: boolean
   searchable?: boolean | ProTableSearchConfig
   tagColor?: TagColor | ((value: unknown, row: TableRow, index: number) => TagColor)
+  editable?: boolean | ProTableEditableConfig
   ellipsis?: boolean
   tooltip?: string
 }

@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import type { SelectOption, TableColumn, TableRow, TableSize } from '@universe-ui/vue'
+import type { DatePickerValue, SelectOption, TableColumn, TableRow, TableSize } from '@universe-ui/vue'
 import type {
   ProTableColumn,
+  ProTableEditableConfig,
   ProTableOptions,
   ProTablePagination,
   ProTableRequest,
   ProTableRequestParams,
   ProTableResponse,
+  ProTableSaveHandler,
   ProTableSearchConfig,
   ProTableSearchField,
 } from './types'
-import { Button, Checkbox, Input, Pagination, Popover, Select, Spin, Table, Tag } from '@universe-ui/vue'
+import { Button, Checkbox, DatePicker, Input, InputNumber, Pagination, Popover, Select, Spin, Switch, Table, Tag } from '@universe-ui/vue'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useSlots, useTemplateRef, watch } from 'vue'
 
 const props = withDefaults(defineProps<{
@@ -44,6 +46,7 @@ const props = withDefaults(defineProps<{
   searchDefaultCollapsed?: boolean
   searchCollapseLimit?: number
   persistKey?: string
+  save?: ProTableSaveHandler
 }>(), {
   rowKey: 'id',
   pagination: true,
@@ -74,11 +77,15 @@ const props = withDefaults(defineProps<{
 })
 
 const emit = defineEmits<{
-  load: [params: ProTableRequestParams]
-  success: [response: ProTableResponse]
-  error: [error: unknown]
-  rowMove: [from: string, to: string]
-  columnMove: [from: string, to: string]
+  'load': [params: ProTableRequestParams]
+  'success': [response: ProTableResponse]
+  'error': [error: unknown]
+  'rowMove': [from: string, to: string]
+  'columnMove': [from: string, to: string]
+  'edit': [row: TableRow]
+  'cancel': [row: TableRow]
+  'save': [values: TableRow, original: TableRow]
+  'update:data': [data: TableRow[]]
 }>()
 
 const selected = defineModel<string[]>('selected', {
@@ -114,6 +121,11 @@ const error = ref('')
 const sorter = shallowRef<{ field: string, order: 'asc' | 'desc' } | null>(null)
 let requestSequence = 0
 let activeController: AbortController | undefined
+
+const editingKey = ref<string | null>(null)
+const draft = ref<TableRow>({})
+const saving = ref(false)
+const rowOverrides = ref<Record<string, TableRow>>({})
 
 const size = ref<TableSize>(props.size)
 const densityOptions: SelectOption[] = [
@@ -225,15 +237,52 @@ const indexColumn: ProTableColumn = {
   align: 'center',
 }
 
+const actionColumn: ProTableColumn = {
+  key: '__actions',
+  label: '操作',
+  width: 112,
+  align: 'center',
+}
+
+const hasEditableColumns = computed(() => flattenColumns(visibleColumns(props.columns)).some(column => Boolean(column.editable)))
+
 const tableColumns = computed(() => {
   const columns = visibleColumns(props.columns)
-  return props.showIndex
+  const result: ProTableColumn[] = props.showIndex
     ? [indexColumn, ...columns]
     : columns
+  return hasEditableColumns.value
+    ? [...result, actionColumn]
+    : result
 })
 const visibleColumnCount = computed(() => tableColumns.value.length)
 
-const localSource = computed(() => props.data ?? [])
+function rowKeyOf(row: TableRow) {
+  const key = row[props.rowKey]
+  return key == null
+    ? ''
+    : String(key)
+}
+
+function applyRowOverrides(rows: TableRow[]): TableRow[] {
+  return rows.map((row) => {
+    const override = rowOverrides.value[rowKeyOf(row)]
+    const children = Array.isArray(row.children)
+      ? applyRowOverrides(row.children as TableRow[])
+      : undefined
+    if (!override && !children)
+      return row
+    return {
+      ...row,
+      ...(override ?? {}),
+      ...(children
+        ? { children }
+        : {}),
+    }
+  })
+}
+
+const localSource = computed(() => applyRowOverrides(props.data ?? []))
 const localFiltered = computed(() => {
   const filters = Object.entries(activeFilters.value)
   if (!filters.length)
@@ -271,7 +320,9 @@ const localPage = computed(() => {
   return rows.slice(start, start + pageSize.value)
 })
 
-const pageData = computed(() => (props.request ? remoteData.value : localPage.value))
+const pageData = computed(() => (props.request
+  ? applyRowOverrides(remoteData.value)
+  : localPage.value))
 
 const rowOffset = computed(() => (paginationEnabled.value
   ? (page.value - 1) * pageSize.value
@@ -296,6 +347,7 @@ async function load() {
       return
     if (response.success === false)
       throw new Error(response.message || '数据加载失败')
+    rowOverrides.value = {}
     remoteData.value = response.data
     remoteTotal.value = response.total
     emit('success', response)
@@ -423,6 +475,168 @@ function formatCell(column: TableColumn | undefined, value: unknown, row: TableR
     : String(value)
 }
 
+function editableConfig(column?: TableColumn): ProTableEditableConfig | null {
+  const editable = (column as ProTableColumn | undefined)?.editable
+  if (!editable)
+    return null
+  return typeof editable === 'object'
+    ? editable
+    : {}
+}
+
+function editTypeOf(column?: TableColumn) {
+  const config = editableConfig(column)
+  if (config?.type)
+    return config.type
+  const valueType = (column as ProTableColumn | undefined)?.valueType
+  if (valueType === 'money')
+    return 'number'
+  if (valueType === 'date')
+    return 'date'
+  if (valueType === 'boolean')
+    return 'switch'
+  return 'input'
+}
+
+function editPlaceholder(column?: TableColumn) {
+  const config = editableConfig(column)
+  if (config?.placeholder)
+    return config.placeholder
+  const label = column?.label ?? ''
+  return editTypeOf(column) === 'select'
+    ? `请选择${label}`
+    : `请输入${label}`
+}
+
+function isEditingRow(row: TableRow) {
+  return editingKey.value !== null && rowKeyOf(row) === editingKey.value
+}
+
+function setDraft(key: string, value: unknown) {
+  draft.value = {
+    ...draft.value,
+    [key]: value,
+  }
+}
+
+function draftText(key: string) {
+  const value = draft.value[key]
+  return value == null
+    ? ''
+    : String(value)
+}
+
+function draftNumber(key: string) {
+  const value = draft.value[key]
+  return typeof value === 'number'
+    ? value
+    : null
+}
+
+function draftSelect(key: string, multiple?: boolean) {
+  const value = draft.value[key]
+  if (multiple) {
+    return Array.isArray(value)
+      ? value as string[]
+      : []
+  }
+  return typeof value === 'string'
+    ? value
+    : null
+}
+
+function draftDate(key: string) {
+  const value = draft.value[key]
+  if (typeof value === 'string' || Array.isArray(value))
+    return value as DatePickerValue
+  return null
+}
+
+function findRowByKey(rows: TableRow[], key: string): TableRow | undefined {
+  for (const row of rows) {
+    if (rowKeyOf(row) === key)
+      return row
+    if (Array.isArray(row.children)) {
+      const found = findRowByKey(row.children as TableRow[], key)
+      if (found)
+        return found
+    }
+  }
+}
+
+function replaceRow(rows: TableRow[], key: string, next: TableRow): TableRow[] {
+  return rows.map((row) => {
+    if (rowKeyOf(row) === key) {
+      return {
+        ...row,
+        ...next,
+      }
+    }
+    if (Array.isArray(row.children)) {
+      return {
+        ...row,
+        children: replaceRow(row.children as TableRow[], key, next),
+      }
+    }
+    return row
+  })
+}
+
+function startEdit(row: TableRow) {
+  if (saving.value)
+    return
+  editingKey.value = rowKeyOf(row)
+  draft.value = { ...row }
+  emit('edit', row)
+}
+
+function cancelEdit(row: TableRow) {
+  if (saving.value)
+    return
+  editingKey.value = null
+  draft.value = {}
+  emit('cancel', row)
+}
+
+async function saveEdit(row: TableRow) {
+  if (saving.value)
+    return
+  const key = rowKeyOf(row)
+  if (!key)
+    return
+  const original = findRowByKey(pageData.value, key) ?? row
+  const values = { ...draft.value }
+  saving.value = true
+  try {
+    if (props.save) {
+      const result = await props.save(values, original)
+      if (result === false)
+        return
+    }
+    if (editingKey.value !== key)
+      return
+    const next = {
+      ...original,
+      ...values,
+    }
+    rowOverrides.value = {
+      ...rowOverrides.value,
+      [key]: next,
+    }
+    editingKey.value = null
+    draft.value = {}
+    if (!props.request)
+      emit('update:data', replaceRow(props.data ?? [], key, next))
+    emit('save', next, original)
+  }
+  catch (cause) {
+    emit('error', cause)
+  }
+  finally {
+    saving.value = false
+  }
+}
+
 function rowNumber(index: number) {
   return rowOffset.value + index + 1
 }
@@ -449,6 +663,10 @@ function resizeDensity(value: unknown) {
 
 watch(() => props.size, (next) => {
   size.value = next
+})
+
+watch(() => props.data, () => {
+  rowOverrides.value = {}
 })
 
 watch(() => props.params, () => {
@@ -669,6 +887,81 @@ defineExpose({
             v-if="column?.key === '__index'"
             class="ud-pro-table__index"
           >{{ rowNumber(index) }}</span>
+          <div
+            v-else-if="column?.key === '__actions'"
+            class="ud-pro-table__edit-actions"
+          >
+            <template v-if="isEditingRow(row)">
+              <Button
+                type="primary"
+                size="sm"
+                :loading="saving"
+                @click="saveEdit(row)"
+              >
+                保存
+              </Button>
+              <Button
+                type="text"
+                size="sm"
+                :disabled="saving"
+                @click="cancelEdit(row)"
+              >
+                取消
+              </Button>
+            </template>
+            <Button
+              v-else
+              type="text"
+              size="sm"
+              @click="startEdit(row)"
+            >
+              编辑
+            </Button>
+          </div>
+          <div
+            v-else-if="isEditingRow(row) && editableConfig(column)"
+            class="ud-pro-table__edit-cell"
+          >
+            <Input
+              v-if="editTypeOf(column) === 'input'"
+              :model-value="draftText(column.key)"
+              :placeholder="editPlaceholder(column)"
+              size="sm"
+              @update:model-value="value => setDraft(column.key, value)"
+            />
+            <InputNumber
+              v-else-if="editTypeOf(column) === 'number'"
+              :model-value="draftNumber(column.key)"
+              :min="editableConfig(column)?.min"
+              :max="editableConfig(column)?.max"
+              :step="editableConfig(column)?.step"
+              :placeholder="editPlaceholder(column)"
+              size="sm"
+              @update:model-value="value => setDraft(column.key, value)"
+            />
+            <Select
+              v-else-if="editTypeOf(column) === 'select'"
+              :model-value="draftSelect(column.key, editableConfig(column)?.multiple)"
+              :options="editableConfig(column)?.options ?? []"
+              :multiple="editableConfig(column)?.multiple"
+              :placeholder="editPlaceholder(column)"
+              size="sm"
+              @update:model-value="value => setDraft(column.key, value)"
+            />
+            <Switch
+              v-else-if="editTypeOf(column) === 'switch'"
+              :model-value="Boolean(draft[column.key])"
+              @update:model-value="value => setDraft(column.key, value)"
+            />
+            <DatePicker
+              v-else-if="editTypeOf(column) === 'date'"
+              :model-value="draftDate(column.key)"
+              :type="editableConfig(column)?.dateType ?? 'date'"
+              :placeholder="editPlaceholder(column)"
+              size="sm"
+              @update:model-value="value => setDraft(column.key, value)"
+            />
+          </div>
           <Tag
             v-else-if="isTag(column)"
             size="sm"
