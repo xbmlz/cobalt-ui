@@ -1,5 +1,7 @@
 import './theme.css'
 
+export { ProCard } from './pro-card'
+export type { ProCardTab } from './pro-card'
 export { ProDescriptions } from './pro-descriptions'
 export type {
   ProDescriptionsItem,
