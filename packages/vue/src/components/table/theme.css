@@ -96,12 +96,28 @@
   z-index: 1;
 }
 
-/* Fixed columns stay at the edge while the rest scrolls horizontally. */
+/* Fixed columns stay at the edge while the rest scrolls horizontally. They need
+ * an opaque surface, otherwise the columns scrolling underneath show through. */
 .ud-table .ud-table__td.is-fixed-left,
 .ud-table .ud-table__td.is-fixed-right {
   position: sticky;
   z-index: 2;
-  background: inherit;
+  background: var(--ud-color-bg-surface);
+}
+
+.ud-table .ud-table__table .ud-table__row:hover > .ud-table__td.is-fixed-left,
+.ud-table .ud-table__table .ud-table__row:hover > .ud-table__td.is-fixed-right {
+  background: var(--ud-table-hover-bg);
+}
+
+.ud-table--striped .ud-table__table .ud-table__row:nth-child(even):not(:hover) > .ud-table__td.is-fixed-left,
+.ud-table--striped .ud-table__table .ud-table__row:nth-child(even):not(:hover) > .ud-table__td.is-fixed-right {
+  background: var(--ud-table-striped-bg);
+}
+
+.ud-table .ud-table__table .ud-table__row.is-expanded > .ud-table__td.is-fixed-left,
+.ud-table .ud-table__table .ud-table__row.is-expanded > .ud-table__td.is-fixed-right {
+  background: var(--ud-color-bg-1);
 }
 
 .ud-table .ud-table__th.is-fixed-left,
