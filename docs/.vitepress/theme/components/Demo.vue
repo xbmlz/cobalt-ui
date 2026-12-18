@@ -15,6 +15,7 @@ const file = `../../../examples/${props.path}.vue`
 const example = computed(() => modules[file]?.default)
 const source = sources[file] ?? ''
 const collapsible = source.split('\n').length > 12
+const wide = computed(() => props.path.startsWith('pro-'))
 
 const expanded = ref(false)
 const copied = ref(false)
@@ -30,7 +31,10 @@ async function copySource() {
 
 <template>
   <div class="ud-demo">
-    <div class="ud-demo__preview">
+    <div
+      class="ud-demo__preview"
+      :class="{ 'ud-demo__preview--wide': wide }"
+    >
       <component :is="example" v-if="example" />
       <p v-else class="ud-demo__missing">
         示例 {{ path }} 未找到

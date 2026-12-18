@@ -113,3 +113,37 @@ html.dark .ud-demo__code .shiki span {
   color: var(--vp-c-danger-1);
   font-size: 13px;
 }
+
+/* Widescreen docs: use available width instead of VitePress' fixed 1440px/688px caps. */
+@media (min-width: 1440px) {
+  :root {
+    --vp-layout-max-width: 100%;
+  }
+
+  #VPContent .VPDoc .container {
+    max-width: none;
+  }
+
+  #VPContent .VPDoc .content {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  #VPContent .VPDoc .aside {
+    flex: 0 0 256px;
+  }
+
+  #VPContent .VPDoc.has-aside .content-container {
+    max-width: 1600px;
+  }
+}
+
+.ud-demo__preview--wide {
+  align-items: stretch;
+}
+
+.ud-demo__preview--wide > * {
+  width: 100%;
+  min-width: 0;
+}
