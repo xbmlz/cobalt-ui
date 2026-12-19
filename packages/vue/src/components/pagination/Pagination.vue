@@ -49,10 +49,15 @@ const totalShown = computed(() => passed('showTotal'))
 const sizesShown = computed(() => passed('showSizes'))
 const jumperShown = computed(() => passed('showJumper'))
 const jumperDisabled = computed(() => props.disabled || pageCount.value <= 1)
-const sizeOptions = computed(() => props.pageSizes.map(size => ({
-  value: String(size),
-  label: locale.value.pagination.perPage(size),
-})))
+const sizeOptions = computed(() => {
+  const sizes = props.pageSizes.includes(pageSize.value)
+    ? props.pageSizes
+    : [...props.pageSizes, pageSize.value].sort((a, b) => a - b)
+  return sizes.map(size => ({
+    value: String(size),
+    label: locale.value.pagination.perPage(size),
+  }))
+})
 const sizeValue = computed({
   get: () => String(pageSize.value),
   set: (value: string | string[] | null) => {

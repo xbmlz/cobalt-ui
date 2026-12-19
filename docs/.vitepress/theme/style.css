@@ -170,7 +170,7 @@ aside.VPSidebar.VPSidebar .curtain {
   line-height: 1.65;
 }
 
-#VPContent .vp-doc h1 {
+#VPContent .vp-doc h1:not(.ud-demo *) {
   margin: 0 0 12px;
   padding: 0;
   border: 0;
@@ -180,7 +180,7 @@ aside.VPSidebar.VPSidebar .curtain {
   line-height: 42px;
 }
 
-#VPContent .vp-doc h2 {
+#VPContent .vp-doc h2:not(.ud-demo *) {
   margin: 40px 0 12px;
   padding: 0;
   border: 0;
@@ -190,7 +190,7 @@ aside.VPSidebar.VPSidebar .curtain {
   line-height: 30px;
 }
 
-#VPContent .vp-doc h3 {
+#VPContent .vp-doc h3:not(.ud-demo *) {
   margin: 32px 0 10px;
   padding: 0;
   border: 0;
@@ -200,7 +200,7 @@ aside.VPSidebar.VPSidebar .curtain {
   line-height: 24px;
 }
 
-#VPContent .vp-doc h4 {
+#VPContent .vp-doc h4:not(.ud-demo *) {
   margin: 24px 0 8px;
   padding: 0;
   border: 0;
@@ -210,27 +210,27 @@ aside.VPSidebar.VPSidebar .curtain {
   line-height: 22px;
 }
 
-#VPContent .vp-doc p {
+#VPContent .vp-doc p:not(.ud-demo *) {
   margin: 12px 0;
   line-height: 1.65;
 }
 
-#VPContent .vp-doc strong {
+#VPContent .vp-doc strong:not(.ud-demo *) {
   color: var(--vp-c-text-1);
   font-weight: 600;
 }
 
-#VPContent .vp-doc a {
+#VPContent .vp-doc a:not(.ud-demo *) {
   color: var(--vp-c-brand-1);
   font-weight: 400;
   text-decoration: none;
 }
 
-#VPContent .vp-doc a:hover {
+#VPContent .vp-doc a:hover:not(.ud-demo *) {
   color: var(--vp-c-brand-2);
 }
 
-#VPContent .vp-doc :not(pre) > code {
+#VPContent .vp-doc :not(pre) > code:not(.ud-demo *) {
   padding: 2px 4px;
   border-radius: 4px;
   background: var(--vp-code-bg);
@@ -238,7 +238,7 @@ aside.VPSidebar.VPSidebar .curtain {
   font-size: 13px;
 }
 
-#VPContent .vp-doc blockquote {
+#VPContent .vp-doc blockquote:not(.ud-demo *) {
   margin: 16px 0;
   padding: 8px 16px;
   border-left: 4px solid var(--vp-c-divider);
@@ -246,29 +246,29 @@ aside.VPSidebar.VPSidebar .curtain {
   color: var(--vp-c-text-2);
 }
 
-#VPContent .vp-doc table {
+#VPContent .vp-doc table:not(.ud-demo *) {
   width: 100%;
   margin: 16px 0;
   border-collapse: collapse;
 }
 
-#VPContent .vp-doc tr {
+#VPContent .vp-doc tr:not(.ud-demo *) {
   border-top: 0;
   background: transparent;
 }
 
-#VPContent .vp-doc tr:nth-child(2n) {
+#VPContent .vp-doc tr:nth-child(2n):not(.ud-demo *) {
   background: transparent;
 }
 
 #VPContent .vp-doc th,
-#VPContent .vp-doc td {
+#VPContent .vp-doc td:not(.ud-demo *) {
   padding: 10px 12px;
   border: 1px solid var(--vp-c-divider);
   text-align: left;
 }
 
-#VPContent .vp-doc th {
+#VPContent .vp-doc th:not(.ud-demo *) {
   background: var(--ud-color-bg-3);
   color: var(--vp-c-text-1);
   font-weight: 500;

@@ -334,7 +334,7 @@
   color: var(--ud-color-brand-text-hover);
 }
 
-.ud-time-picker__message {
+p.ud-time-picker__message {
   margin: var(--ud-time-picker-message-gap) 0 0;
   color: var(--ud-time-picker-message-color);
   font-size: var(--ud-font-size-caption);

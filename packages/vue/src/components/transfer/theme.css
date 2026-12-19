@@ -277,7 +277,7 @@
   outline-offset: 2px;
 }
 
-.ud-transfer__empty {
+p.ud-transfer__empty {
   margin: 0;
   padding: 24px 8px;
   color: var(--ud-color-text-placeholder);

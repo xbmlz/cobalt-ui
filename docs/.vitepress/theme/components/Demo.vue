@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
+import { ConfigProvider } from '@universe-ui/vue'
 import { computed, ref } from 'vue'
 import SourceCode from './SourceCode.vue'
 
@@ -35,7 +36,12 @@ async function copySource() {
       class="ud-demo__preview"
       :class="{ 'ud-demo__preview--wide': wide }"
     >
-      <component :is="example" v-if="example" />
+      <ConfigProvider
+        v-if="example"
+        locale="zh-CN"
+      >
+        <component :is="example" />
+      </ConfigProvider>
       <p v-else class="ud-demo__missing">
         示例 {{ path }} 未找到
       </p>

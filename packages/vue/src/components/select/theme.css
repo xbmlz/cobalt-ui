@@ -502,7 +502,7 @@
   color: var(--ud-color-text-placeholder);
 }
 
-.ud-select__message {
+p.ud-select__message {
   display: -webkit-box;
   margin: var(--ud-select-message-gap) 0 0;
   overflow: hidden;

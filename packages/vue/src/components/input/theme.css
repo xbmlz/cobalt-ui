@@ -519,7 +519,7 @@
   line-height: 0;
 }
 
-.ud-input__message {
+p.ud-input__message {
   display: -webkit-box;
   margin: var(--ud-input-message-gap) 0 0;
   overflow: hidden;

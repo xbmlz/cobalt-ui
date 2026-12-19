@@ -638,7 +638,7 @@
   cursor: not-allowed;
 }
 
-.ud-date-picker__message {
+p.ud-date-picker__message {
   margin: var(--ud-date-picker-message-gap) 0 0;
   color: var(--ud-date-picker-message-color);
   font-size: var(--ud-font-size-caption);

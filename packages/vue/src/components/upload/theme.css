@@ -110,7 +110,7 @@
   display: none;
 }
 
-.ud-upload__tip {
+p.ud-upload__tip {
   margin: 0;
   color: var(--ud-color-text-secondary);
   font-size: var(--ud-font-size-caption);
@@ -313,7 +313,7 @@
   color: var(--ud-color-text-inverse);
 }
 
-.ud-upload__empty {
+p.ud-upload__empty {
   margin: 0;
   color: var(--ud-color-text-placeholder);
   font-size: var(--ud-font-size-caption);

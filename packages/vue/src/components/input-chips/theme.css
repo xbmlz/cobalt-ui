@@ -109,7 +109,7 @@
   color: var(--ud-color-text-disabled);
 }
 
-.ud-input-chips__message {
+p.ud-input-chips__message {
   margin: 0;
   color: var(--ud-color-text-secondary);
   font-size: var(--ud-font-size-caption);
