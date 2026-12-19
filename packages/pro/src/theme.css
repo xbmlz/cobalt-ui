@@ -11,7 +11,7 @@
 .ud-pro-table--fullscreen {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--ud-z-overlay);
   overflow: auto;
   padding: var(--ud-space-6);
   background: var(--ud-color-bg-1);
@@ -347,7 +347,7 @@
   overflow: hidden auto;
   border-right: var(--ud-border-width) solid var(--ud-color-border-card);
   background: var(--ud-color-bg-surface);
-  transition: width 0.2s ease;
+  transition: width var(--ud-motion-duration-base) var(--ud-motion-ease-default);
 }
 
 .ud-pro-layout--collapsed .ud-pro-layout__sider {
@@ -693,7 +693,7 @@
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   transform: rotate(-45deg);
-  transition: transform 0.15s ease;
+  transition: transform var(--ud-motion-duration-fast) var(--ud-motion-ease-default);
 }
 
 .ud-pro-layout-menu__link.is-open .ud-pro-layout-menu__arrow {
@@ -822,7 +822,7 @@
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   transform: rotate(-135deg);
-  transition: transform 0.15s ease;
+  transition: transform var(--ud-motion-duration-fast) var(--ud-motion-ease-default);
 }
 
 .ud-pro-card__chevron.is-collapsed {
@@ -1286,7 +1286,7 @@
 }
 
 .ud-pro-skeleton--active .ud-skeleton {
-  animation: ud-pro-skeleton-pulse 1.4s ease-in-out infinite;
+  animation: ud-pro-skeleton-pulse 1.4s var(--ud-motion-ease-in-out) infinite;
 }
 
 @keyframes ud-pro-skeleton-pulse {

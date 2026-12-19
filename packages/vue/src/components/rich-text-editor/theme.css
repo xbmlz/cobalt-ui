@@ -36,7 +36,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ud-space-1);
-  padding: var(--ud-space-2) var(--ud-space-3);
+  padding: var(--ud-space-3) var(--ud-space-4);
   border-bottom: var(--ud-border-width) solid var(--ud-color-border-card);
   background: var(--ud-color-bg-2);
 }

@@ -28,7 +28,7 @@ const props = withDefaults(defineProps<{
   shadow: 'none',
   radius: 'm',
   surface: 'white',
-  padding: 16,
+  padding: 12,
   hoverable: false,
   clickable: false,
   selected: false,

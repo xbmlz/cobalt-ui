@@ -46,6 +46,11 @@
   background: var(--ud-color-fill-tertiary);
 }
 
+.ud-autocomplete__option:focus-visible {
+  outline: 2px solid var(--ud-color-focus-ring);
+  outline-offset: -2px;
+}
+
 .ud-autocomplete__option.is-selected {
   color: var(--ud-color-brand-text);
   font-weight: var(--ud-font-weight-medium);

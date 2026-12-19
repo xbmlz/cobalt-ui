@@ -36,7 +36,7 @@
 
 .ud-divider--horizontal.ud-divider--left .ud-divider__line:first-child,
 .ud-divider--horizontal.ud-divider--right .ud-divider__line:last-child {
-  flex: 0 0 16px;
+  flex: 0 0 var(--ud-space-5);
 }
 
 .ud-divider__text {
@@ -48,7 +48,7 @@
 
 .ud-divider--vertical {
   display: inline-block;
-  width: 1px;
+  width: var(--ud-border-width);
   height: 1em;
   margin: 0 var(--ud-space-4);
   border-left: var(--ud-border-width) solid var(--ud-divider-color);

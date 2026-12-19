@@ -1,6 +1,6 @@
 .ud-panel-splitter {
   --ud-panel-splitter-ratio: 50%;
-  --ud-panel-splitter-handle-size: var(--ud-space-3);
+  --ud-panel-splitter-handle-size: var(--ud-space-4);
   --ud-panel-splitter-line: var(--ud-color-divider);
   --ud-panel-splitter-line-active: var(--ud-color-brand);
 

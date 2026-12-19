@@ -35,5 +35,5 @@ description: 页面滚动超过阈值后出现，点击平滑返回顶部。
 
 | 变量 | 说明 | 默认值 |
 | --- | --- | --- |
-| `--ud-scroll-top-size` | 按钮尺寸 | `40px` |
+| `--ud-scroll-top-size` | 按钮尺寸 | `var(--ud-control-height-lg)` |
 | `--ud-scroll-top-icon-size` | 图标字号 | `20px` |

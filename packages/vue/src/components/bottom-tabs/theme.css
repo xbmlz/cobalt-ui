@@ -83,15 +83,15 @@
   top: calc(var(--ud-space-2) * -1);
   left: calc(100% - var(--ud-space-2));
   box-sizing: border-box;
-  min-width: 16px;
-  height: 16px;
+  min-width: 14px;
+  height: 14px;
   padding: 0 var(--ud-space-2);
   border-radius: var(--ud-radius-full);
   background: var(--ud-color-danger);
   color: var(--ud-color-text-inverse);
   font-size: var(--ud-font-size-label);
   font-weight: var(--ud-font-weight-medium);
-  line-height: 16px;
+  line-height: 14px;
   text-align: center;
   white-space: nowrap;
 }

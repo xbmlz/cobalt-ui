@@ -48,6 +48,6 @@ PanelSplitter 将两个面板并排或上下排列，中间的分隔条支持鼠
 | 变量 | 说明 | 默认值 |
 | --- | --- | --- |
 | `--ud-panel-splitter-ratio` | 前一个面板占比 | `50%` |
-| `--ud-panel-splitter-handle-size` | 拖拽条尺寸 | `--ud-space-3` |
+| `--ud-panel-splitter-handle-size` | 拖拽条尺寸 | `--ud-space-4` |
 | `--ud-panel-splitter-line` | 分隔线颜色 | `--ud-color-divider` |
 | `--ud-panel-splitter-line-active` | 悬停 / 聚焦 / 拖拽时颜色 | `--ud-color-brand` |

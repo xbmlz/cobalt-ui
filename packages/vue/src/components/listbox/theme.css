@@ -1,6 +1,6 @@
 .ud-listbox {
   --ud-listbox-width: 240px;
-  --ud-listbox-max-height: 280px;
+  --ud-listbox-max-height: 246px;
   --ud-listbox-row-height: var(--ud-control-height-md);
 
   box-sizing: border-box;

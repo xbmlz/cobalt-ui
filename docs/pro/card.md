@@ -71,7 +71,7 @@ const tabs = [
 | `shadow` | 阴影级别 | `'none' \| 's1' \| 's2' \| 's3' \| 's4' \| 's5'` | `'none'` |
 | `radius` | 圆角 | `'xs' \| 's' \| 'm' \| 'l'` | `'m'` |
 | `surface` | 背景 | `'white' \| 'muted'` | `'white'` |
-| `padding` | 内容内边距 | `number \| string` | `16` |
+| `padding` | 内容内边距 | `number \| string` | `12` |
 | `hoverable` | 悬浮时提升阴影 | `boolean` | `false` |
 | `clickable` | 可点击状态 | `boolean` | `false` |
 | `selected` | 选中状态 | `boolean` | `false` |

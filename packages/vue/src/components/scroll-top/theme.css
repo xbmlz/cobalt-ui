@@ -1,5 +1,5 @@
 .ud-scroll-top {
-  --ud-scroll-top-size: 40px;
+  --ud-scroll-top-size: var(--ud-control-height-lg);
   --ud-scroll-top-icon-size: var(--ud-icon-size-sm);
 
   position: fixed;

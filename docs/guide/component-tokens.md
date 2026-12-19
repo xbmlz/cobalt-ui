@@ -87,7 +87,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | Token | 默认值 |
 | --- | --- |
 | `--ud-carousel-height` | `240px` |
-| `--ud-carousel-arrow-size` | `32px` |
+| `--ud-carousel-arrow-size` | `var(--ud-control-height-md)` |
 
 ## Cascader
 
@@ -307,7 +307,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | Token | 默认值 |
 | --- | --- |
 | `--ud-listbox-width` | `240px` |
-| `--ud-listbox-max-height` | `280px` |
+| `--ud-listbox-max-height` | `246px` |
 | `--ud-listbox-row-height` | `var(--ud-control-height-md)` |
 
 ## Mockup
@@ -353,7 +353,7 @@ description: 组件级 CSS 变量的公开覆盖面
 | Token | 默认值 |
 | --- | --- |
 | `--ud-panel-splitter-ratio` | `50%` |
-| `--ud-panel-splitter-handle-size` | `var(--ud-space-3)` |
+| `--ud-panel-splitter-handle-size` | `var(--ud-space-4)` |
 | `--ud-panel-splitter-line` | `var(--ud-color-divider)` |
 | `--ud-panel-splitter-line-active` | `var(--ud-color-brand)` |
 
@@ -429,7 +429,7 @@ description: 组件级 CSS 变量的公开覆盖面
 
 | Token | 默认值 |
 | --- | --- |
-| `--ud-scroll-top-size` | `40px` |
+| `--ud-scroll-top-size` | `var(--ud-control-height-lg)` |
 | `--ud-scroll-top-icon-size` | `var(--ud-icon-size-sm)` |
 
 ## Select

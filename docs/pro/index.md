@@ -55,4 +55,8 @@ const columns: ProTableColumn[] = [
 - Pro 组件使用同一套 `--ud-*` Token，主题与暗色模式无需单独配置。
 - 每个 Pro 组件都导出对应的 TypeScript 类型，便于在项目中声明 schema。
 
+## 设计规范
+
+Pro 组件没有独立的原始设计稿，视觉规则按基础组件规范、`design/design-language/` 与派生规范组合。工程基线见仓库根目录 `design/pro-derived-specs.md`；与原始设计规范冲突时以原始规范为准。
+
 下一步：[安装与使用](/pro/installation)。

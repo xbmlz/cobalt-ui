@@ -1,6 +1,6 @@
 .ud-carousel {
   --ud-carousel-height: 240px;
-  --ud-carousel-arrow-size: 32px;
+  --ud-carousel-arrow-size: var(--ud-control-height-md);
 
   position: relative;
   width: 100%;

@@ -45,5 +45,5 @@ Listbox 以 `role="listbox"` 呈现一组选项，支持单选、多选、禁用
 | 变量 | 说明 | 默认值 |
 | --- | --- | --- |
 | `--ud-listbox-width` | 列表宽度 | `240px` |
-| `--ud-listbox-max-height` | 最大高度 | `280px` |
+| `--ud-listbox-max-height` | 最大高度 | `246px` |
 | `--ud-listbox-row-height` | 行高 | `--ud-control-height-md` |
