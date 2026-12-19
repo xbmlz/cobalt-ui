@@ -34,7 +34,7 @@ const side = computed<'left' | 'right'>(() => {
 const first = computed(() => index.value === 0)
 const hidden = computed(() => timeline.collapseTail.value > 0
   && !timeline.expanded.value
-  && index.value >= timeline.ids.value.length - timeline.collapseTail.value)
+  && index.value >= timeline.total.value - timeline.collapseTail.value)
 
 const customIcon = computed(() => !!slots.icon)
 const badge = computed(() => {

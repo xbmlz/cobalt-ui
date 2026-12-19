@@ -1137,6 +1137,7 @@
 }
 
 .ud-pro-layout .ud-pro-layout-menu__item {
+  margin: 0;
   list-style: none;
 }
 

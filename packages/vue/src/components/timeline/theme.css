@@ -37,6 +37,7 @@
 }
 
 .ud-timeline__item {
+  margin: 0;
   display: grid;
   grid-template-columns: var(--ud-timeline-rail) minmax(0, 1fr);
   column-gap: var(--ud-timeline-content-gap);

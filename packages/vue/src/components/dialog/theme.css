@@ -122,7 +122,7 @@
 }
 
 /* Measured: 16/24 medium, #1F2329. */
-.ud-dialog__title {
+.ud-dialog .ud-dialog__title {
   margin: 0;
   font-size: var(--ud-font-size-h4);
   font-weight: var(--ud-font-weight-medium);

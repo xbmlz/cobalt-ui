@@ -158,7 +158,7 @@
   gap: 4px;
 }
 
-.ud-drawer__title {
+.ud-drawer .ud-drawer__title {
   margin: 0;
   font-size: var(--ud-font-size-h4);
   font-weight: var(--ud-font-weight-medium);

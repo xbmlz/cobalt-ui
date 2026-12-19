@@ -279,6 +279,42 @@ aside.VPSidebar.VPSidebar .curtain {
   font-size: 13px;
 }
 
+/* Live component demos are component contexts, not article typography. */
+#VPContent .vp-doc .ud-demo__preview {
+  font-size: var(--ud-font-size-body);
+  line-height: var(--ud-line-body);
+}
+
+:where(.vp-doc) .ud-demo__preview :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+:where(.vp-doc) .ud-demo__preview p {
+  margin: 0;
+  line-height: inherit;
+}
+
+:where(.vp-doc) .ud-demo__preview ul,
+:where(.vp-doc) .ud-demo__preview ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.vp-doc) .ud-demo__preview li + li {
+  margin-top: 0;
+}
+
+:where(.vp-doc) .ud-demo__preview table {
+  margin: 0;
+}
+
 /* Right-hand outline */
 .VPDocAsideOutline .outline-title {
   color: var(--vp-c-text-2);

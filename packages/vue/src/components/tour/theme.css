@@ -84,7 +84,7 @@
   outline-offset: -2px;
 }
 
-.ud-tour__title {
+.ud-tour__root .ud-tour__title {
   margin: 0 0 var(--ud-space-2);
   color: var(--ud-color-text);
   font-size: var(--ud-font-size-h4);

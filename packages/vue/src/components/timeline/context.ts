@@ -11,6 +11,7 @@ export interface TimelineContext {
   direction: ComputedRef<TimelineDirection>
   spacing: ComputedRef<TimelineSpacing>
   ids: Ref<number[]>
+  total: Ref<number>
   expanded: Ref<boolean>
   collapseTail: ComputedRef<number>
   register: () => TimelineRegistration
