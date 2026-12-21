@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { QrCode } from '@universe-ui/vue'
+import { QrCode } from '@cobalt-ui/vue'
 </script>
 
 <template>
   <div class="qr-code-demo">
     <QrCode
-      value="https://example.com/universe-ui"
+      value="https://example.com/cobalt-ui"
       :size="140"
     />
     <QrCode

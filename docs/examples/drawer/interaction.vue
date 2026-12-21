@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { DrawerCloseReason } from '@universe-ui/vue'
-import { Button, Drawer } from '@universe-ui/vue'
+import type { DrawerCloseReason } from '@cobalt-ui/vue'
+import { Button, Drawer } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const REASONS: Record<DrawerCloseReason, string> = {

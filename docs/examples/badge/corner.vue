@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, Badge } from '@universe-ui/vue'
+import { Avatar, Badge } from '@cobalt-ui/vue'
 </script>
 
 <template>

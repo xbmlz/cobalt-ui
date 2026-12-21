@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ProLayoutMenuItem } from '@universe-ui/pro'
-import { ProLayout } from '@universe-ui/pro'
+import type { ProLayoutMenuItem } from '@cobalt-ui/pro'
+import { ProLayout } from '@cobalt-ui/pro'
 import { computed, h, ref } from 'vue'
 
 const DashboardIcon = () => h('svg', {

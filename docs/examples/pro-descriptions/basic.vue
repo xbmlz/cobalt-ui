@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ProDescriptionsItem } from '@universe-ui/pro'
-import { ProDescriptions } from '@universe-ui/pro'
+import type { ProDescriptionsItem } from '@cobalt-ui/pro'
+import { ProDescriptions } from '@cobalt-ui/pro'
 
 const data = {
   name: '林安',

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollBar } from '@universe-ui/vue'
+import { ScrollBar } from '@cobalt-ui/vue'
 
 const rows = [
   '项目启动会纪要',

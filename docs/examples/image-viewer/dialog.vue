@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { ImageViewer } from '@universe-ui/vue'
-import type { ImageViewerImage } from '@universe-ui/vue'
+import { ImageViewer } from '@cobalt-ui/vue'
+import type { ImageViewerImage } from '@cobalt-ui/vue'
 
 const images: ImageViewerImage[] = [
   { src: '/photos/photo-1.svg', alt: '渐变山峰' },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, Skeleton } from '@universe-ui/vue'
+import { Avatar, Skeleton } from '@cobalt-ui/vue'
 </script>
 
 <template>

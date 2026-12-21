@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Dayjs } from 'dayjs'
-import { TimePicker } from '@universe-ui/vue'
+import { TimePicker } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const value = ref<string | null>('16:30')

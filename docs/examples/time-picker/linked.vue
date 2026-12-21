@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TimePicker } from '@universe-ui/vue'
+import { TimePicker } from '@cobalt-ui/vue'
 import { computed, ref } from 'vue'
 
 const start = ref('09:00')

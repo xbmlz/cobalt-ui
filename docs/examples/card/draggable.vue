@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Card } from '@universe-ui/vue'
+import { Card } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const items = ref([

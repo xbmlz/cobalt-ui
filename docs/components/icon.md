@@ -5,7 +5,7 @@ description: 使用 IconPark 图标，并在组件中统一控制尺寸与颜色
 
 # Icon 图标
 
-Universe UI 不单独封装图标组件。图标直接使用 [IconPark](https://iconpark.oceanengine.com/) 的 Vue 3 组件；`Button`、`MenuButton`、`Tag`、`Badge` 等组件的 `icon` 属性接收任意图标组件。
+Cobalt UI 不单独封装图标组件。图标直接使用 [IconPark](https://iconpark.oceanengine.com/) 的 Vue 3 组件；`Button`、`MenuButton`、`Tag`、`Badge` 等组件的 `icon` 属性接收任意图标组件。
 
 ## 基础用法
 

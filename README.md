@@ -11,13 +11,13 @@ pnpm docs:dev
 ## 安装
 
 ```bash
-pnpm add @universe-ui/vue@beta @universe-ui/pro@beta @universe-ui/tokens@beta
+pnpm add @cobalt-ui/vue@beta @cobalt-ui/pro@beta @cobalt-ui/tokens@beta
 ```
 
 ```ts
-import '@universe-ui/tokens'
-import '@universe-ui/vue/style.css'
-import '@universe-ui/pro/style.css'
+import '@cobalt-ui/tokens'
+import '@cobalt-ui/vue/style.css'
+import '@cobalt-ui/pro/style.css'
 ```
 
 Vue 钉在 `3.6.0-rc.14`。当前 beta 包用于验证，正式依赖建议等 `3.6.0` 稳定后再接入。

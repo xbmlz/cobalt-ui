@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ProTableColumn } from '@universe-ui/pro'
-import { ProTable } from '@universe-ui/pro'
+import type { ProTableColumn } from '@cobalt-ui/pro'
+import { ProTable } from '@cobalt-ui/pro'
 import { ref } from 'vue'
 
 const data = ref([

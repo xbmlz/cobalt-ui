@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { VolumeSmall } from '@icon-park/vue-next'
-import { Slider } from '@universe-ui/vue'
+import { Slider } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const value = ref(60)

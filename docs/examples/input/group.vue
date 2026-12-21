@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Input, InputGroup, InputNumber, Select } from '@universe-ui/vue'
+import { Input, InputGroup, InputNumber, Select } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const name = ref('陈晓')

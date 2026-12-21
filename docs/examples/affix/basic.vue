@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Affix, Button } from '@universe-ui/vue'
+import { Affix, Button } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const scroller = ref<HTMLElement | null>(null)

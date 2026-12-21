@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Local, PayCodeOne, Success, Truck } from '@icon-park/vue-next'
-import { Steps, StepsItem } from '@universe-ui/vue'
+import { Steps, StepsItem } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const active = ref(1)

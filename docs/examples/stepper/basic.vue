@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Stepper } from '@universe-ui/vue'
+import { Stepper } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const count = ref(5)

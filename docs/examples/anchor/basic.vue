@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { AnchorItem } from '@universe-ui/vue'
-import { Anchor, Switch } from '@universe-ui/vue'
+import type { AnchorItem } from '@cobalt-ui/vue'
+import { Anchor, Switch } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const items: AnchorItem[] = [

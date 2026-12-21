@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Watermark } from '@universe-ui/vue'
+import { Watermark } from '@cobalt-ui/vue'
 </script>
 
 <template>

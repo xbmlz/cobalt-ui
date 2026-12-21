@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Dialog } from '@universe-ui/vue'
+import { Button, Dialog } from '@cobalt-ui/vue'
 
 const open = ref(false)
 const level = ref<1 | 2>(1)

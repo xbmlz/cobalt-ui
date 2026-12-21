@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Select } from '@universe-ui/vue'
+import { Select } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const underline = ref<string | null>('design')

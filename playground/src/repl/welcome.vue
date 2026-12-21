@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Button, Input, Tag } from '@universe-ui/vue'
+import { Button, Input, Tag } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
-const message = ref('Hello universe-ui')
+const message = ref('Hello cobalt-ui')
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Checkbox, Drawer } from '@universe-ui/vue'
+import { Button, Checkbox, Drawer } from '@cobalt-ui/vue'
 
 const leftOpen = ref(false)
 const rightOpen = ref(false)

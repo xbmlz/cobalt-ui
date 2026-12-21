@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TableRow, TagColor } from '@universe-ui/vue'
+import type { TableRow, TagColor } from '@cobalt-ui/vue'
 import type {
   ProListField,
   ProListMetas,
@@ -9,7 +9,7 @@ import type {
   ProListResponse,
   ProListTag,
 } from './types'
-import { Pagination, Spin, Tag } from '@universe-ui/vue'
+import { Pagination, Spin, Tag } from '@cobalt-ui/vue'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useSlots, watch } from 'vue'
 
 const props = withDefaults(defineProps<{

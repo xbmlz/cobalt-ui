@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ProList } from '@universe-ui/pro'
-import { Avatar, Button, Tag } from '@universe-ui/vue'
+import { ProList } from '@cobalt-ui/pro'
+import { Avatar, Button, Tag } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 interface ListItem {

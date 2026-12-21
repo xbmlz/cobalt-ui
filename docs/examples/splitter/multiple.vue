@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Splitter, SplitterPanel } from '@universe-ui/vue'
+import { Splitter, SplitterPanel } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const sizes = ref([30, 45, 25])

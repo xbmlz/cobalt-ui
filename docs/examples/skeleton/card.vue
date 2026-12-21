@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Avatar, Button, Skeleton } from '@universe-ui/vue'
+import { Avatar, Button, Skeleton } from '@cobalt-ui/vue'
 
 const loading = ref(true)
 

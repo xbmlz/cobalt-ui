@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Tab, Tabs } from '@universe-ui/vue'
+import { Tab, Tabs } from '@cobalt-ui/vue'
 
 const limited = ref('a')
 const stretched = ref('a')

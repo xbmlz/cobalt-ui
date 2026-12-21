@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Cascader } from '@universe-ui/vue'
+import { Cascader } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const options = [

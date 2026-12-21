@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Star } from '@icon-park/vue-next'
-import { Notice } from '@universe-ui/vue'
+import { Notice } from '@cobalt-ui/vue'
 </script>
 
 <template>
@@ -14,7 +14,7 @@ import { Notice } from '@universe-ui/vue'
       <Star />
     </template>
     等待对方接受邀请，可在<a
-      href="https://github.com/xbmlz/universe-ui"
+      href="https://github.com/xbmlz/cobalt-ui"
       target="_blank"
       rel="noreferrer"
     >协作者列表</a>中查看状态。

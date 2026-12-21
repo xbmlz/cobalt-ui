@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProTableColumn, ProTableRequest, ProTableSorter } from '@universe-ui/pro'
-import type { TableRow } from '@universe-ui/vue'
-import { ProTable } from '@universe-ui/pro'
+import type { ProTableColumn, ProTableRequest, ProTableSorter } from '@cobalt-ui/pro'
+import type { TableRow } from '@cobalt-ui/vue'
+import { ProTable } from '@cobalt-ui/pro'
 
 const people = ['林安', '周舟', '陈默', '许宁', '沈知', '顾言']
 const departments = ['设计', '研发', '市场']

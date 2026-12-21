@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Check, Search } from '@icon-park/vue-next'
-import { Button, Tag, Tooltip } from '@universe-ui/vue'
+import { Button, Tag, Tooltip } from '@cobalt-ui/vue'
 </script>
 
 <template>

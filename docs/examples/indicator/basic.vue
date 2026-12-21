@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Indicator } from '@universe-ui/vue'
+import { Indicator } from '@cobalt-ui/vue'
 </script>
 
 <template>

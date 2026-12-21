@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Timeline, TimelineItem } from '@universe-ui/vue'
+import { Timeline, TimelineItem } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const loading = ref(false)

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ProSkeleton } from '@universe-ui/pro'
-import { Checkbox } from '@universe-ui/vue'
+import { ProSkeleton } from '@cobalt-ui/pro'
+import { Checkbox } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const active = ref(false)

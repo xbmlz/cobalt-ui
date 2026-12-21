@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Listbox } from '@universe-ui/vue'
+import { Listbox } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const value = ref('email')

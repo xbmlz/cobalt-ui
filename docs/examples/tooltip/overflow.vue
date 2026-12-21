@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tooltip } from '@universe-ui/vue'
+import { Tooltip } from '@cobalt-ui/vue'
 
 const longTitle = 'This is a long tab title to show how the label is clipped'
 </script>

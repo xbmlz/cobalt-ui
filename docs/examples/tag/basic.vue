@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tag } from '@universe-ui/vue'
+import { Tag } from '@cobalt-ui/vue'
 
 const colors = ['neutral', 'blue', 'turquoise', 'green', 'lime', 'yellow', 'orange', 'red', 'carmine', 'indigo', 'purple', 'cyan'] as const
 </script>

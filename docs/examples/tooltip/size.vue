@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tooltip } from '@universe-ui/vue'
+import { Tooltip } from '@cobalt-ui/vue'
 </script>
 
 <template>

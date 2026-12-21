@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Input, Popover } from '@universe-ui/vue'
+import { Button, Input, Popover } from '@cobalt-ui/vue'
 
 const open = ref(false)
 const note = ref('')

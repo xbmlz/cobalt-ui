@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ProTableBatchAction, ProTableColumn } from '@universe-ui/pro'
-import { ProTable } from '@universe-ui/pro'
+import type { ProTableBatchAction, ProTableColumn } from '@cobalt-ui/pro'
+import { ProTable } from '@cobalt-ui/pro'
 import { ref } from 'vue'
 
 const columns: ProTableColumn[] = [

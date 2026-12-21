@@ -12,11 +12,11 @@ for (const name of names) {
     readFileSync(resolve(root, 'packages', name, 'package.json'), 'utf8'),
   )
   if (manifest.version !== version)
-    throw new Error(`@universe-ui/${name} is ${manifest.version}, expected ${version}`)
+    throw new Error(`@cobalt-ui/${name} is ${manifest.version}, expected ${version}`)
 }
 
 for (const name of names) {
-  process.stdout.write(`\nPublishing @universe-ui/${name}@${version} (beta)...\n`)
+  process.stdout.write(`\nPublishing @cobalt-ui/${name}@${version} (beta)...\n`)
   execFileSync(
     'pnpm',
     [

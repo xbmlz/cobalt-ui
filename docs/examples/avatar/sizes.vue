@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar } from '@universe-ui/vue'
+import { Avatar } from '@cobalt-ui/vue'
 
 const sizes = [20, 24, 32, 40] as const
 </script>

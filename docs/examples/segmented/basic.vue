@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Segmented } from '@universe-ui/vue'
+import { Segmented } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const value = ref('week')

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { NavMenuItem } from '@universe-ui/vue'
+import type { NavMenuItem } from '@cobalt-ui/vue'
 import { Home, ListTwo, Mail, SettingTwo } from '@icon-park/vue-next'
-import { Button, NavigationMenu } from '@universe-ui/vue'
+import { Button, NavigationMenu } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const topItems: NavMenuItem[] = [

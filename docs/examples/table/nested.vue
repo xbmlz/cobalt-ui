@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table } from '@universe-ui/vue'
+import { Table } from '@cobalt-ui/vue'
 
 const columns = [
   { key: 'order', label: '订单号', minWidth: 160 },

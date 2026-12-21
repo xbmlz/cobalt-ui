@@ -1,4 +1,4 @@
-import type { FormRule } from '@universe-ui/vue'
+import type { FormRule } from '@cobalt-ui/vue'
 
 export function normalizeRules(rules?: FormRule | FormRule[]): FormRule[] {
   if (!rules)

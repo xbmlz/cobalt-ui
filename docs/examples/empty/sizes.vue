@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Empty } from '@universe-ui/vue'
+import { Empty } from '@cobalt-ui/vue'
 
 const SIZES = [
   { size: 'sm', label: 'sm · 60px' },

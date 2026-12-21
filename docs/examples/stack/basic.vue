@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Stack } from '@universe-ui/vue'
+import { Stack } from '@cobalt-ui/vue'
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ProCard } from '@universe-ui/pro'
-import { Avatar, Tag } from '@universe-ui/vue'
+import { ProCard } from '@cobalt-ui/pro'
+import { Avatar, Tag } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const collapsed = ref(false)

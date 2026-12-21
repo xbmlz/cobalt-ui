@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Mockup } from '@universe-ui/vue'
+import { Mockup } from '@cobalt-ui/vue'
 </script>
 
 <template>

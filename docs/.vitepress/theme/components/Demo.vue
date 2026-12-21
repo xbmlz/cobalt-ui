@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
-import { ConfigProvider } from '@universe-ui/vue'
+import { ConfigProvider } from '@cobalt-ui/vue'
 import { computed, ref } from 'vue'
 import SourceCode from './SourceCode.vue'
 

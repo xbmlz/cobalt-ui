@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { DrawerSize } from '@universe-ui/vue'
+import type { DrawerSize } from '@cobalt-ui/vue'
 import { ref } from 'vue'
-import { Button, Drawer } from '@universe-ui/vue'
+import { Button, Drawer } from '@cobalt-ui/vue'
 
 const SIZES: { size: DrawerSize, label: string, width: number }[] = [
   { size: 'sm', label: '小尺寸', width: 350 },

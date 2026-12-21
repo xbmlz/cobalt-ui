@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Plus } from '@icon-park/vue-next'
-import { Avatar, Dropdown, DropdownItem, Tag } from '@universe-ui/vue'
+import { Avatar, Dropdown, DropdownItem, Tag } from '@cobalt-ui/vue'
 
 const people = [
   { name: 'Julatte', src: 'https://randomuser.me/api/portraits/women/44.jpg' },

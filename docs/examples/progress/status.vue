@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Progress } from '@universe-ui/vue'
+import { Progress } from '@cobalt-ui/vue'
 </script>
 
 <template>

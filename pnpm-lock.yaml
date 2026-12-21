@@ -202,18 +202,18 @@ importers:
 
   docs:
     dependencies:
+      '@cobalt-ui/pro':
+        specifier: workspace:*
+        version: link:../packages/pro
+      '@cobalt-ui/tokens':
+        specifier: workspace:*
+        version: link:../packages/tokens
+      '@cobalt-ui/vue':
+        specifier: workspace:*
+        version: link:../packages/vue
       '@icon-park/vue-next':
         specifier: 1.4.2
         version: 1.4.2(vue@3.6.0-rc.14(typescript@6.0.3))
-      '@universe-ui/pro':
-        specifier: workspace:*
-        version: link:../packages/pro
-      '@universe-ui/tokens':
-        specifier: workspace:*
-        version: link:../packages/tokens
-      '@universe-ui/vue':
-        specifier: workspace:*
-        version: link:../packages/vue
       markdown-it-container:
         specifier: ^4.0.0
         version: 4.0.0
@@ -233,7 +233,7 @@ importers:
 
   packages/pro:
     dependencies:
-      '@universe-ui/vue':
+      '@cobalt-ui/vue':
         specifier: workspace:*
         version: link:../vue
     devDependencies:
@@ -264,15 +264,15 @@ importers:
 
   playground:
     dependencies:
+      '@cobalt-ui/tokens':
+        specifier: workspace:*
+        version: link:../packages/tokens
+      '@cobalt-ui/vue':
+        specifier: workspace:*
+        version: link:../packages/vue
       '@icon-park/vue-next':
         specifier: 1.4.2
         version: 1.4.2(vue@3.6.0-rc.14(typescript@6.0.3))
-      '@universe-ui/tokens':
-        specifier: workspace:*
-        version: link:../packages/tokens
-      '@universe-ui/vue':
-        specifier: workspace:*
-        version: link:../packages/vue
       '@vue/repl':
         specifier: 4.7.2
         version: 4.7.2

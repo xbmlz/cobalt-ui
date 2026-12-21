@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ProDescriptionsItem, ProDescriptionsRequest } from './types'
-import { Spin, Tag } from '@universe-ui/vue'
+import { Spin, Tag } from '@cobalt-ui/vue'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useSlots, watch } from 'vue'
 
 const props = withDefaults(defineProps<{

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Collapse, CollapseItem } from '@universe-ui/vue'
+import { Collapse, CollapseItem } from '@cobalt-ui/vue'
 
 const basic = ref(['a'])
 const bordered = ref(['a'])

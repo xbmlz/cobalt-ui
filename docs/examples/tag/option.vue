@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tag } from '@universe-ui/vue'
+import { Tag } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const tags = ref(['前端', '后端', '设计'])

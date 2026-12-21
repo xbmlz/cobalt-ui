@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Mentions } from '@universe-ui/vue'
+import { Mentions } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const value = ref('')

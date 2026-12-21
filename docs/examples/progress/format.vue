@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Progress } from '@universe-ui/vue'
+import { Progress } from '@cobalt-ui/vue'
 
 function format(percent: number) {
   return `${Math.round(percent / 100 * 8)}/8 项`

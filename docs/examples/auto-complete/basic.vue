@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AutoComplete } from '@universe-ui/vue'
+import { AutoComplete } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const keyword = ref('')

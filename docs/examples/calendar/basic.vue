@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Calendar } from '@universe-ui/vue'
+import { Calendar } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const value = ref('2026/03/15')

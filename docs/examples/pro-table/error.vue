@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { ProTableColumn, ProTableRequest } from '@universe-ui/pro'
-import type { TableRow } from '@universe-ui/vue'
-import { ProTable } from '@universe-ui/pro'
-import { Button } from '@universe-ui/vue'
+import type { ProTableColumn, ProTableRequest } from '@cobalt-ui/pro'
+import type { TableRow } from '@cobalt-ui/vue'
+import { ProTable } from '@cobalt-ui/pro'
+import { Button } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const columns: ProTableColumn[] = [

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import type { ProCardTab } from './types'
-import { Card } from '@universe-ui/vue'
+import { Card } from '@cobalt-ui/vue'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { CommandPaletteItem } from '@universe-ui/vue'
-import { Button, CommandPalette } from '@universe-ui/vue'
+import type { CommandPaletteItem } from '@cobalt-ui/vue'
+import { Button, CommandPalette } from '@cobalt-ui/vue'
 import { Copy, Delete, Search, SettingTwo, Share } from '@icon-park/vue-next'
 import { ref } from 'vue'
 

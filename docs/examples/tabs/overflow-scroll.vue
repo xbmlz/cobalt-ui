@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Tab, Tabs } from '@universe-ui/vue'
+import { Tab, Tabs } from '@cobalt-ui/vue'
 
 const active = ref('tab1')
 const labels = Array.from({ length: 12 }, (_, index) => `Tab ${index + 1}`)

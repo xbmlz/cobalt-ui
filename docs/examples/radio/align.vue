@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Radio } from '@universe-ui/vue'
+import { Radio } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const first = ref<string | number | null>('first')

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { OrderList } from '@universe-ui/vue'
+import { OrderList } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const order = ref(['review', 'api', 'release'])

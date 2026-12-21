@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Card } from '@universe-ui/vue'
+import { Card } from '@cobalt-ui/vue'
 
 const pairs = [
   { page: 'n00', card: 'white', label: '页面 N00 · 卡片 N00', note: '不推荐', bad: true },

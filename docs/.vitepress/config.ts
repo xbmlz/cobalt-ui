@@ -3,10 +3,10 @@ import { defineConfig } from 'vitepress'
 import { demoPlugin } from './plugins/demo'
 import { nav, sidebar } from './sidebar'
 
-const repo = 'https://github.com/xbmlz/universe-ui'
+const repo = 'https://github.com/xbmlz/cobalt-ui'
 
 export default defineConfig({
-  title: 'Universe UI',
+  title: 'Cobalt UI',
   description: '飞书 Universe Design 的 Vue 组件库。',
   lang: 'zh-CN',
   cleanUrls: true,
@@ -39,12 +39,12 @@ export default defineConfig({
     resolve: {
       dedupe: ['vue'],
       alias: {
-        '@universe-ui/vue': fileURLToPath(new URL('../../packages/vue/src/index.ts', import.meta.url)),
-        '@universe-ui/pro': fileURLToPath(new URL('../../packages/pro/src/index.ts', import.meta.url)),
+        '@cobalt-ui/vue': fileURLToPath(new URL('../../packages/vue/src/index.ts', import.meta.url)),
+        '@cobalt-ui/pro': fileURLToPath(new URL('../../packages/pro/src/index.ts', import.meta.url)),
       },
     },
     ssr: {
-      noExternal: ['@universe-ui/vue', '@universe-ui/pro'],
+      noExternal: ['@cobalt-ui/vue', '@cobalt-ui/pro'],
     },
   },
 })

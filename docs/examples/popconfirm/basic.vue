@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Popconfirm } from '@universe-ui/vue'
+import { Button, Popconfirm } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const result = ref('尚未操作')

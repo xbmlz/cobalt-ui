@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Timeline, TimelineItem } from '@universe-ui/vue'
+import { Button, Timeline, TimelineItem } from '@cobalt-ui/vue'
 import { computed, ref } from 'vue'
 
 const reversed = ref(false)

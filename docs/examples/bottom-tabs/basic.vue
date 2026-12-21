@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BottomTabs } from '@universe-ui/vue'
+import { BottomTabs } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const active = ref('home')

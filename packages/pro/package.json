@@ -1,5 +1,5 @@
 {
-  "name": "@universe-ui/pro",
+  "name": "@cobalt-ui/pro",
   "type": "module",
   "version": "0.1.0-beta.0",
   "sideEffects": [
@@ -25,7 +25,7 @@
     "vue": "3.6.0-rc.14"
   },
   "dependencies": {
-    "@universe-ui/vue": "workspace:*"
+    "@cobalt-ui/vue": "workspace:*"
   },
   "devDependencies": {
     "vue": "3.6.0-rc.14"

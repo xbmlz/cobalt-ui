@@ -1,4 +1,4 @@
-# Universe UI — contributor guide
+# Cobalt UI — contributor guide
 
 Vue component library for Feishu Universe Design. Components are normal SFCs.
 Vue 3.6 is pinned so the same components run in a Vapor app and in a normal app.
@@ -16,14 +16,14 @@ Visual specification: `design`. Implemented colours and metrics:
 - `packages/vue/` — components. Public API is `src/index.ts`. One component per
   `src/components/<name>/` (`*.vue`, `theme.css`, `types.ts`, `index.ts`).
   Shared internals live in `src/internal/` (`park-icon.vue` renders IconPark).
-- `docs/` — VitePress documentation site (`@universe-ui/docs`), modelled on
+- `docs/` — VitePress documentation site (`@cobalt-ui/docs`), modelled on
   Element Plus docs. Pages live in `guide/` and `components/`; component pages
   are added one at a time. Examples live in `docs/examples/<component>/` and are
   pulled into pages with `:::demo <component>/<example>`, rendered by
   `Demo.vue` with a live preview and highlighted source. Sidebar data is
   `docs/.vitepress/sidebar.ts`. Run it with `pnpm docs:dev`.
 - `playground/` — Vite app for visual checks. `pnpm dev` runs it. It imports
-  `@universe-ui/tokens`, not `tailwind.css`. `src/App.vue` is the shell plus the
+  `@cobalt-ui/tokens`, not `tailwind.css`. `src/App.vue` is the shell plus the
   page CSS; one SFC per component group lives in `src/sections/`, and `src/demo.ts`
   exports the demo state factory each section calls once.
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from '@universe-ui/vue'
+import { Button } from '@cobalt-ui/vue'
 
 const sizes = ['xl', 'lg', 'md', 'sm', 'xs'] as const
 </script>

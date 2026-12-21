@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { FormRules } from '@universe-ui/vue'
-import { Button, Form, FormItem, Input, InputArea, Select } from '@universe-ui/vue'
+import type { FormRules } from '@cobalt-ui/vue'
+import { Button, Form, FormItem, Input, InputArea, Select } from '@cobalt-ui/vue'
 import { reactive, ref } from 'vue'
 import { departments } from './rules'
 

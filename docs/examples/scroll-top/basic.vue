@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollTop } from '@universe-ui/vue'
+import { ScrollTop } from '@cobalt-ui/vue'
 </script>
 
 <template>

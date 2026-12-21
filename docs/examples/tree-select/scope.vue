@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TreeSelect } from '@universe-ui/vue'
+import { TreeSelect } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const options = [

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Timeline, TimelineItem } from '@universe-ui/vue'
+import { Timeline, TimelineItem } from '@cobalt-ui/vue'
 </script>
 
 <template>
@@ -9,7 +9,7 @@ import { Timeline, TimelineItem } from '@universe-ui/vue'
       time="今天 16:28"
       status="finish"
     >
-      由「Universe」改为「Universe UI」
+      由「Universe」改为「Cobalt UI」
     </TimelineItem>
     <TimelineItem
       title="添加了协作者"

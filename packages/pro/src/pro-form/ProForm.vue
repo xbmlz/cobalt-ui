@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { DatePickerValue, FormErrors, FormGap, FormLayout, FormValidateTrigger, InputSize } from '@universe-ui/vue'
+import type { DatePickerValue, FormErrors, FormGap, FormLayout, FormValidateTrigger, InputSize } from '@cobalt-ui/vue'
 import type { ProFormField, ProFormSubmitHandler } from './types'
-import { Button, DatePicker, Form, FormItem, Input, InputArea, InputNumber, Select, Switch } from '@universe-ui/vue'
+import { Button, DatePicker, Form, FormItem, Input, InputArea, InputNumber, Select, Switch } from '@cobalt-ui/vue'
 import { computed, ref, useSlots, useTemplateRef, watch } from 'vue'
 
 interface FormInstance {

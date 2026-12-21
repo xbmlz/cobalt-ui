@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { InputNumber, Slider } from '@universe-ui/vue'
+import { InputNumber, Slider } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const value = ref(40)

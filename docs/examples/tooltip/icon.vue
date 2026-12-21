@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { EmotionHappy, Help } from '@icon-park/vue-next'
-import { Button, Tooltip } from '@universe-ui/vue'
+import { Button, Tooltip } from '@cobalt-ui/vue'
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Radio, RadioGroup } from '@universe-ui/vue'
+import { Radio, RadioGroup } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const value = ref<string | number | null>('long')

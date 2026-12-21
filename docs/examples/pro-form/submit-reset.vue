@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProFormField, ProFormSubmitHandler } from '@universe-ui/pro'
-import { ProForm } from '@universe-ui/pro'
-import { Button } from '@universe-ui/vue'
+import type { ProFormField, ProFormSubmitHandler } from '@cobalt-ui/pro'
+import { ProForm } from '@cobalt-ui/pro'
+import { Button } from '@cobalt-ui/vue'
 import { reactive, ref } from 'vue'
 
 const model = reactive<Record<string, unknown>>({

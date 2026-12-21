@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ColorPicker } from '@universe-ui/vue'
+import { ColorPicker } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const swatches = [

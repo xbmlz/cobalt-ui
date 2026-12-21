@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tag } from '@universe-ui/vue'
+import { Tag } from '@cobalt-ui/vue'
 
 const statuses = [
   { value: 'pending', label: '待处理' },

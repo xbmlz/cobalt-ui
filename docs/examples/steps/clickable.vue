@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Steps, StepsItem } from '@universe-ui/vue'
+import { Button, Steps, StepsItem } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const active = ref(1)

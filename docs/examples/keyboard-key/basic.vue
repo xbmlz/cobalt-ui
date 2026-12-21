@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { KeyboardKey } from '@universe-ui/vue'
+import { KeyboardKey } from '@cobalt-ui/vue'
 </script>
 
 <template>

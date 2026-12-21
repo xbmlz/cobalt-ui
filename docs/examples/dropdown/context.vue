@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dropdown, DropdownItem } from '@universe-ui/vue'
+import { Dropdown, DropdownItem } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const last = ref('—')

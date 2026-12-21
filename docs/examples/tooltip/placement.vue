@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { TooltipPlacement } from '@universe-ui/vue'
-import { Tooltip } from '@universe-ui/vue'
+import type { TooltipPlacement } from '@cobalt-ui/vue'
+import { Tooltip } from '@cobalt-ui/vue'
 
 const placements: TooltipPlacement[] = [
   'topLeft',

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Tag, Tooltip } from '@universe-ui/vue'
+import { Button, Tag, Tooltip } from '@cobalt-ui/vue'
 </script>
 
 <template>

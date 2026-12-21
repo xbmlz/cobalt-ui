@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tab, Tabs } from '@universe-ui/vue'
+import { Tab, Tabs } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const active = ref('overview')

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Popover } from '@universe-ui/vue'
+import { Button, Popover } from '@cobalt-ui/vue'
 </script>
 
 <template>

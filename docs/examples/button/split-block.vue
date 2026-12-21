@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DropdownItem, SplitButton } from '@universe-ui/vue'
+import { DropdownItem, SplitButton } from '@cobalt-ui/vue'
 </script>
 
 <template>

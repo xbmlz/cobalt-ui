@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Switch } from '@universe-ui/vue'
+import { Switch } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const large = ref(true)

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Carousel } from '@universe-ui/vue'
+import { Carousel } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const active = ref(0)

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Plus, Search } from '@icon-park/vue-next'
-import { Button } from '@universe-ui/vue'
+import { Button } from '@cobalt-ui/vue'
 </script>
 
 <template>

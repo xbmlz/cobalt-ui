@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Copy, Plus, Search, SettingTwo, Share } from '@icon-park/vue-next'
-import { Badge, Button, DropdownItem, MenuButton, Tag } from '@universe-ui/vue'
+import { Badge, Button, DropdownItem, MenuButton, Tag } from '@cobalt-ui/vue'
 </script>
 
 <template>

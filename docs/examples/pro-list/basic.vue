@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProListMetas } from '@universe-ui/pro'
-import { ProList } from '@universe-ui/pro'
-import { Button } from '@universe-ui/vue'
+import type { ProListMetas } from '@cobalt-ui/pro'
+import { ProList } from '@cobalt-ui/pro'
+import { Button } from '@cobalt-ui/vue'
 
 const metas: ProListMetas = {
   title: 'name',

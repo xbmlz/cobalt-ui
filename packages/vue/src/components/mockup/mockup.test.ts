@@ -6,13 +6,13 @@ import Mockup from './Mockup.vue'
 describe('mockup', () => {
   it('renders a browser frame with title and slot content', () => {
     const wrapper = mount(Mockup, {
-      props: { device: 'browser', title: 'Universe UI' },
+      props: { device: 'browser', title: 'Cobalt UI' },
       slots: { default: '<p>Preview</p>' },
     })
     expect(wrapper.classes()).toContain('ud-mockup--browser')
-    expect(wrapper.attributes('aria-label')).toBe('Universe UI')
+    expect(wrapper.attributes('aria-label')).toBe('Cobalt UI')
     expect(wrapper.findAll('.ud-mockup__dot')).toHaveLength(3)
-    expect(wrapper.text()).toContain('Universe UI')
+    expect(wrapper.text()).toContain('Cobalt UI')
     expect(wrapper.text()).toContain('Preview')
   })
 

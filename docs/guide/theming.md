@@ -1,10 +1,10 @@
 # 主题与 Token
 
-Universe UI 的颜色、字体、圆角和阴影都通过 CSS 变量提供。light 值在 `:root`，dark 值在 `.dark`。组件只引用语义 token，不直接写颜色。
+Cobalt UI 的颜色、字体、圆角和阴影都通过 CSS 变量提供。light 值在 `:root`，dark 值在 `.dark`。组件只引用语义 token，不直接写颜色。
 
 ## Token 分层
 
-Token 源码在 `packages/tokens/src/`，通过 `@universe-ui/tokens` 导入：
+Token 源码在 `packages/tokens/src/`，通过 `@cobalt-ui/tokens` 导入：
 
 | 文件 | 内容 |
 | --- | --- |
@@ -81,7 +81,7 @@ Token 源码在 `packages/tokens/src/`，通过 `@universe-ui/tokens` 导入：
 Token 同时提供 TypeScript 映射，避免消费者靠字符串记忆变量名：
 
 ```ts
-import { cssVar, tokens } from '@universe-ui/tokens/tokens'
+import { cssVar, tokens } from '@cobalt-ui/tokens/tokens'
 
 cssVar('color-brand') // 'var(--ud-color-brand)'
 tokens['radius-m'] // 'var(--ud-radius-m)'
@@ -89,7 +89,7 @@ tokens['radius-m'] // 'var(--ud-radius-m)'
 
 该映射由 `pnpm tokens:types` 生成，导出所有公开 token（内部的 shadow rgb / alpha 变量除外）。
 
-Tailwind v4 可以直接导入 `@universe-ui/tokens/tailwind.css`，获得 `bg-ud-bg-surface`、`text-ud-text-secondary`、`rounded-ud-m`、`shadow-ud-down-s3`、`p-ud-4`、`text-ud-body`、`duration-ud-base`、`ease-ud-standard` 等基础映射。组件主题不依赖 Tailwind。
+Tailwind v4 可以直接导入 `@cobalt-ui/tokens/tailwind.css`，获得 `bg-ud-bg-surface`、`text-ud-text-secondary`、`rounded-ud-m`、`shadow-ud-down-s3`、`p-ud-4`、`text-ud-body`、`duration-ud-base`、`ease-ud-standard` 等基础映射。组件主题不依赖 Tailwind。
 
 ## 切换主题
 
@@ -104,7 +104,7 @@ document.documentElement.classList.remove('dark')
 
 ```vue
 <script setup lang="ts">
-import { useTheme } from '@universe-ui/vue'
+import { useTheme } from '@cobalt-ui/vue'
 
 const { mode, setMode } = useTheme({
   storageKey: 'app-theme', // 默认 vitepress-theme-appearance

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Search, SettingTwo } from '@icon-park/vue-next'
-import { Input } from '@universe-ui/vue'
+import { Input } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const keyword = ref('')

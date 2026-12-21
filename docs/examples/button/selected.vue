@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from '@universe-ui/vue'
+import { Button } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const view = ref('list')

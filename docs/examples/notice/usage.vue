@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Notice } from '@universe-ui/vue'
+import { Button, Notice } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const open = ref(true)

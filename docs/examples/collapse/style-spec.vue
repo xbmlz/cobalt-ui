@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Collapse, CollapseItem } from '@universe-ui/vue'
+import { Collapse, CollapseItem } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const lineOpen = ref(['line-a'])

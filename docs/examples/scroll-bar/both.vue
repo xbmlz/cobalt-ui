@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollBar } from '@universe-ui/vue'
+import { ScrollBar } from '@cobalt-ui/vue'
 
 const columns = ['模块', '负责人', '状态', '更新时间']
 const rows = Array.from({ length: 12 }, (_, index) => [

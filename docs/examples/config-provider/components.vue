@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, ConfigProvider, Input } from '@universe-ui/vue'
+import { Button, ConfigProvider, Input } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const text = ref('')

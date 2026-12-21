@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tag } from '@universe-ui/vue'
+import { Tag } from '@cobalt-ui/vue'
 
 const sizes = ['xs', 'sm', 'md', 'lg'] as const
 </script>

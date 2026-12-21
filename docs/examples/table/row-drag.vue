@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table } from '@universe-ui/vue'
+import { Table } from '@cobalt-ui/vue'
 import { ref } from 'vue'
 
 const columns = [
