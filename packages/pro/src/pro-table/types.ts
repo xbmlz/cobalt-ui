@@ -62,6 +62,16 @@ export interface ProTableColumn extends TableColumn {
   tooltip?: string
 }
 
+export interface ProTableColumnState {
+  show?: boolean
+  order?: number
+}
+
+/** A legacy boolean toggles visibility; an object can also carry `order`. */
+export type ProTableColumnStateValue = boolean | ProTableColumnState
+
+export type ProTableColumnStateMap = Record<string, ProTableColumnStateValue>
+
 export interface ProTableRequestParams {
   current: number
   pageSize: number

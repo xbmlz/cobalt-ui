@@ -1,0 +1,171 @@
+.ud-typography {
+  margin: 0;
+  padding: 0;
+  color: var(--ud-color-text);
+  font-family: var(--ud-font-family);
+  font-size: var(--ud-font-size-body);
+  line-height: var(--ud-line-body);
+  overflow-wrap: anywhere;
+}
+
+.ud-typography--secondary {
+  color: var(--ud-color-text-secondary);
+}
+
+.ud-typography--success {
+  color: var(--ud-color-success-text);
+}
+
+.ud-typography--warning {
+  color: var(--ud-color-warning-text);
+}
+
+.ud-typography--danger {
+  color: var(--ud-color-danger-text);
+}
+
+.ud-typography--disabled {
+  color: var(--ud-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ud-typography--strong {
+  font-weight: var(--ud-font-weight-semibold);
+}
+
+.ud-typography--italic {
+  font-style: italic;
+}
+
+.ud-typography--underline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ud-typography--delete {
+  text-decoration: line-through;
+}
+
+.ud-typography--title {
+  font-weight: var(--ud-font-weight-medium);
+}
+
+.ud-typography--h1 {
+  font-size: var(--ud-font-size-h1);
+  font-weight: var(--ud-font-weight-h1);
+  line-height: var(--ud-line-h1);
+}
+
+.ud-typography--h2 {
+  font-size: var(--ud-font-size-h2);
+  font-weight: var(--ud-font-weight-h2);
+  line-height: var(--ud-line-h2);
+}
+
+.ud-typography--h3 {
+  font-size: var(--ud-font-size-h3);
+  font-weight: var(--ud-font-weight-h3);
+  line-height: var(--ud-line-h3);
+}
+
+.ud-typography--h4 {
+  font-size: var(--ud-font-size-h4);
+  font-weight: var(--ud-font-weight-h4);
+  line-height: var(--ud-line-h4);
+}
+
+.ud-typography--h5 {
+  font-size: var(--ud-font-size-h5);
+  font-weight: var(--ud-font-weight-h5);
+  line-height: var(--ud-line-h5);
+}
+
+.ud-typography--paragraph {
+  margin-bottom: var(--ud-space-3);
+}
+
+.ud-typography--paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.ud-typography--link {
+  color: var(--ud-color-brand-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ud-typography--link:hover:not([aria-disabled='true']) {
+  color: var(--ud-color-brand-text-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ud-typography--link[aria-disabled='true'] {
+  color: var(--ud-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ud-typography--code {
+  padding: 2px var(--ud-space-1);
+  border-radius: var(--ud-radius-xs);
+  background: var(--ud-color-bg-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.ud-typography--mark {
+  padding: 0 2px;
+  background: var(--ud-tag-yellow-bg);
+  color: inherit;
+}
+
+.ud-typography--keyboard {
+  display: inline-block;
+  padding: 1px var(--ud-space-1);
+  border: var(--ud-border-width) solid var(--ud-color-border);
+  border-bottom-width: 2px;
+  border-radius: var(--ud-radius-xs);
+  background: var(--ud-color-bg-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+.ud-typography--ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ud-typography--ellipsis-multi {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--ud-typography-clamp, 2);
+}
+
+.ud-typography__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: var(--ud-space-1);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ud-color-text-secondary);
+  cursor: pointer;
+  vertical-align: baseline;
+  opacity: 0;
+  transition: opacity var(--ud-motion-duration-fast) var(--ud-motion-ease-default);
+}
+
+.ud-typography:hover .ud-typography__copy,
+.ud-typography:focus-visible .ud-typography__copy,
+.ud-typography__copy:focus-visible {
+  opacity: 1;
+}
+
+.ud-typography__copy:focus-visible {
+  outline: 2px solid var(--ud-color-focus-ring);
+  outline-offset: 1px;
+}

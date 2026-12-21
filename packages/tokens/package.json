@@ -1,11 +1,21 @@
 {
   "name": "@universe-ui/tokens",
   "type": "module",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0-beta.0",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": "./src/index.css",
     "./tailwind.css": "./src/tailwind.css",
-    "./tokens": "./src/tokens.ts"
-  }
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src"
+  ]
 }

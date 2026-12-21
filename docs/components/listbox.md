@@ -14,6 +14,9 @@ Listbox 以 `role="listbox"` 呈现一组选项，支持单选、多选、禁用
 
 根节点使用 `role="listbox"`，选项使用 `role="option"` 与 `aria-selected`；可选时设置 `aria-activedescendant`。聚焦根节点后可使用 `ArrowUp`、`ArrowDown`、`Home`、`End`、`Enter` 和空格。
 
+:::demo listbox/a11y 列表语义、键盘导航与禁用态
+:::
+
 ## API
 
 ### Listbox Attributes

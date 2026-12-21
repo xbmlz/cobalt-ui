@@ -30,6 +30,9 @@ const items: ProDescriptionsItem[] = [
 
 `span` 可以指定一个字段跨几列；`formatter(value, data, index)` 优先于 `valueType`。空值（`null`、`undefined`、空字符串、空数组）显示 `emptyText`，字段也可以单独配置 `emptyText`。
 
+:::demo pro-descriptions/schema span 跨列、formatter 与空值占位
+:::
+
 ## 异步详情
 
 传入 `request` 后，组件会在挂载和 `params` 变化时请求数据；新请求会取消旧请求，过期响应不会覆盖新数据：
@@ -51,6 +54,9 @@ const request: ProDescriptionsRequest = async (params) => {
 
 请求错误会显示在详情区域内，并触发 `error` 事件。通过组件实例的 `refresh()` / `load()` 可以手动重新加载。
 
+:::demo pro-descriptions/async 异步请求、错误处理与 refresh 刷新
+:::
+
 ## 自定义内容
 
 任意字段都可以用 `#item-{key}` 插槽替换默认内容，作用域参数为 `item`、`value`、`data`、`index`；`extra` 插槽可用于放置操作按钮。
@@ -63,6 +69,9 @@ const request: ProDescriptionsRequest = async (params) => {
   </template>
 </ProDescriptions>
 ```
+
+:::demo pro-descriptions/custom 自定义字段插槽与 extra 操作区
+:::
 
 ## API
 

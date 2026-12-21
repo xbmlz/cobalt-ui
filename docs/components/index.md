@@ -16,13 +16,14 @@ description: 按飞书 Universe Design 规范实现的 Universe UI 组件。
 | [Icon 图标](/components/icon) | IconPark 图标与尺寸 |
 | [Divider 分割线](/components/divider) | 横向 / 纵向分割线与文案 |
 | [Container 容器](/components/container) | 限制最大宽度并居中 |
+| [Grid 栅格](/components/grid) | 24 列响应式栅格、间距与弹性布局 |
 | [Stack 堆叠](/components/stack) | 将多个元素叠加在同一区域 |
 | [KeyboardKey 键盘按键](/components/keyboard-key) | 展示按键与快捷键组合 |
 | [ScrollTop 回到顶部](/components/scroll-top) | 滚动后出现的返回顶部按钮 |
 | [QrCode 二维码](/components/qr-code) | SVG 二维码生成与展示 |
 | [Watermark 水印](/components/watermark) | 内容上方的重复文字水印 |
 | [Mockup 窗口容器](/components/mockup) | 浏览器、代码、手机与窗口外框 |
-| [PanelSplitter 面板分割](/components/panel-splitter) | 拖拽调整两个面板比例 |
+| [Splitter 面板分割](/components/splitter) | 多面板、嵌套、折叠与受控尺寸 |
 | [Swap 切换显示](/components/swap) | 按状态切换两个元素的可见性 |
 | [Indicator 指示标记](/components/indicator) | 在元素角落放置圆点、数字或自定义标记 |
 

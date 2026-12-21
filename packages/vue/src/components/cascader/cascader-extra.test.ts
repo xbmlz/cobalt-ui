@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { mount } from '@vue/test-utils'
-import { afterEach, describe, expect, it } from 'vitest'
-import { nextTick } from 'vue'
+import { flushPromises, mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { nextTick, reactive } from 'vue'
 import Cascader from './Cascader.vue'
 
 const mounted: Array<{ unmount: () => void }> = []
@@ -134,6 +134,54 @@ describe('cascader extras', () => {
     optionByText('浙江省').dispatchEvent(new PointerEvent('pointerenter'))
     await nextTick()
     expect(document.body.querySelectorAll('.ud-cascader__column')).toHaveLength(2)
+  })
+
+  it('loads children asynchronously with loadData and shows a loading state', async () => {
+    const data = reactive([
+      { value: 'zhejiang', label: '浙江省', isLeaf: false },
+      { value: 'jiangsu', label: '江苏省', isLeaf: true },
+    ])
+    let finish!: () => void
+    const loadData = vi.fn((path: Array<{ value: string }>) => new Promise<void>((resolve) => {
+      expect(path.map(option => option.value)).toEqual(['zhejiang'])
+      finish = () => {
+        data[0]!.children = [
+          { value: 'hangzhou', label: '杭州市' },
+        ]
+        resolve()
+      }
+    }))
+    const wrapper = mount(Cascader, {
+      props: {
+        options: data,
+        modelValue: null,
+        loadData,
+      },
+    })
+    mounted.push(wrapper)
+    await openPanel(wrapper)
+
+    expect(optionByText('浙江省').querySelector('.ud-cascader__next')).toBeTruthy()
+    expect(optionByText('江苏省').querySelector('.ud-cascader__next')).toBeNull()
+    optionByText('浙江省').click()
+    await nextTick()
+
+    expect(loadData).toHaveBeenCalledTimes(1)
+    expect(optionByText('浙江省').classList.contains('is-loading')).toBe(true)
+    expect(optionByText('浙江省').getAttribute('aria-busy')).toBe('true')
+    expect(optionByText('浙江省').querySelector('.ud-cascader__spinner')).toBeTruthy()
+
+    finish()
+    await flushPromises()
+    await nextTick()
+
+    expect(optionByText('浙江省').classList.contains('is-loading')).toBe(false)
+    expect(document.body.querySelectorAll('.ud-cascader__column')).toHaveLength(2)
+    expect(optionByText('杭州市')).toBeTruthy()
+    optionByText('杭州市').click()
+    await nextTick()
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['hangzhou'])
+    expect(document.body.querySelector('.ud-cascader__panel')).toBeNull()
   })
 
   it('renders showPath/separator and disabled/error/required state', async () => {

@@ -8,4 +8,16 @@ pnpm docs:dev
 
 `pnpm docs:dev` starts the Nuxt-based component documentation site; the default address is http://localhost:3000/.
 
-Vue 钉在 `3.6.0-rc.14`。`3.6.0` 正式版出来之前，不要把这套包给别人当依赖。
+## 安装
+
+```bash
+pnpm add @universe-ui/vue@beta @universe-ui/pro@beta @universe-ui/tokens@beta
+```
+
+```ts
+import '@universe-ui/tokens'
+import '@universe-ui/vue/style.css'
+import '@universe-ui/pro/style.css'
+```
+
+Vue 钉在 `3.6.0-rc.14`。当前 beta 包用于验证，正式依赖建议等 `3.6.0` 稳定后再接入。

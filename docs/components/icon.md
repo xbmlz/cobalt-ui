@@ -25,8 +25,14 @@ Universe UI 不单独封装图标组件。图标直接使用 [IconPark](https://
 
 `Button`、`MenuButton`、`Tag`、`Badge` 等组件通过 `icon` 属性接收 IconPark 组件。图标按钮的各种形态和交互要求统一见 [Button 图标按钮](/components/button)。
 
+:::demo icon/in-components 在按钮、标签与徽标中使用图标
+:::
+
 ## 无障碍
 
 - 纯装饰图标不额外提供文字，避免重复朗读。
 - 图标按钮必须提供 `aria-label`，`Tooltip` 只能作为补充提示。
 - 不要只用颜色或图标表达状态；关键状态应同时提供文字。
+
+:::demo icon/a11y 装饰图标、图标按钮与状态图标
+:::

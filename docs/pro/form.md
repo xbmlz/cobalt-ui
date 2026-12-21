@@ -31,6 +31,9 @@ const fields: ProFormField[] = [
 
 支持 `input`、`textarea`、`number`、`select`、`switch`、`date`、`slot` 七种字段类型。字段的 `rules` 会传给 `FormItem`，提交时由底层 `Form` 统一校验；`defaultValue` 只在模型缺少该字段时生效。
 
+:::demo pro-form/schema schema 字段类型、默认值与校验规则
+:::
+
 ## 字段联动与动态显隐
 
 `visible`、`disabled` 支持布尔值或 `(values) => boolean`；`options` 支持数组或 `(values) => SelectOption[]`，可用于根据其他字段动态切换下拉选项。
@@ -55,6 +58,9 @@ const fields: ProFormField[] = [
 
 字段因 `visible` 变为隐藏时，默认会在下一个更新周期清空为默认值；设置 `clearOnHide: false` 可保留模型值。隐藏字段不会渲染，也不会参与 `Form` 校验。`fields` 本身也可以由 `computed` 生成，从而按业务状态动态增删字段。
 
+:::demo pro-form/dynamic 动态显隐、动态选项、clearOnHide 与 computed 字段
+:::
+
 ## 提交与重置
 
 ```vue
@@ -71,9 +77,15 @@ const fields: ProFormField[] = [
 - `submit` 抛出的错误会触发 `error` 事件，不会触发 `submit`。
 - 点击重置会恢复挂载时的值并清除校验结果；也可以调用组件实例方法 `submit()`、`reset()`、`validate()`。
 
+:::demo pro-form/submit-reset 异步提交 loading、错误处理、重置与实例方法
+:::
+
 ## 布局
 
 `columns`（1–4）、`layout`（`vertical` / `horizontal`）、`gap`、`label-width` 和 `responsive` 会透传给底层 `Form`。字段的 `span` 决定在栅格中占据几列；窄屏下响应式表单会自动折叠为单列。
+
+:::demo pro-form/layout 布局模式、栅格列数、紧凑间距与字段跨度
+:::
 
 ## 自定义字段
 
@@ -88,6 +100,9 @@ const fields: ProFormField[] = [
 ```
 
 `type: 'slot'` 的字段不渲染默认控件，适合完全由插槽接管的内容。`actions` 插槽可以替换默认提交 / 重置按钮，参数包括 `loading`、`submit`、`reset`。
+
+:::demo pro-form/custom-field 自定义字段插槽与 actions 操作区
+:::
 
 ## API
 

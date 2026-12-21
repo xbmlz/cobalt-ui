@@ -14,6 +14,9 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 - 页面级表单建议使用 28px 间距；对话框、Popover 等紧凑场景使用 20px 间距。
 - 局部校验和提交校验结合：输入、失焦或提交时都可以触发校验。
 
+:::demo form/usage 简洁字段标题与校验规则
+:::
+
 ## 组成要素
 
 1. **字段标题**：说明字段名称，最多展示两行。
@@ -23,6 +26,9 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 5. **必填标识**：位于字段标题后的红色星号。
 6. **信息提示**：标题后的 info 图标，悬停显示补充说明。
 7. **操作区**：通过 `actions` 插槽放置按钮，默认左对齐。
+
+:::demo form/anatomy 字段标题、提示、错误与操作区
+:::
 
 ## 基础表单
 
@@ -126,15 +132,24 @@ description: 规则驱动的表单布局、字段注册、校验与错误展示�
 - 字段尺寸与 Input / Select 对齐：`sm` 28px、`md` 32px、`lg` 40px。
 - 错误文案原位展示并撑开当前栅格行；当前没有单独预留报错行位的“原位”模式，也没有“挤压”开关。
 
+:::demo form/style-size 字段尺寸与标题列宽
+:::
+
 ## 无障碍
 
 `FormItem` 用 `<label>` 关联字段标题，必填星号对辅助技术隐藏；错误文案在错误状态下使用 `role="alert"`。控件自身的 `aria-invalid` 由控件接收 `error` 后处理；当前没有自动建立 `aria-describedby` 关联，也没有校验失败后的自动聚焦。
+
+:::demo form/a11y 标签关联与错误提示
+:::
 
 ## 实现范围
 
 已实现：纵向 / 横向布局、1–4 列栅格、字段跨度、字段尺寸、20 / 28px 间距、必填标识、帮助文本、info 提示、规则校验（required / min / max / len / pattern / whitespace / validator）、同步与异步自定义校验、输入 / 失焦 / 提交触发、按规则配置触发时机、嵌套路径错误、提交与 invalid 事件、`validate` / `validateField` / `clearValidate` / `resetFields` 暴露方法、`dirty` / `touched` 状态、表单级禁用、提交失败滚动定位、预留错误行、字段数组（`FormList`）。
 
 尚未实现：独立的 FormSection / StepForm 组件；内置的跨字段组合校验（可通过 `validator` 自行实现）。
+
+:::demo form/scope 布局、规则与暴露方法
+:::
 
 ## API
 

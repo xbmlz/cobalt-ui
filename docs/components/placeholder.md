@@ -12,6 +12,9 @@ description: 无内容可显示时的局部占位图标。
 - **默认图片占位符**：偶现的无图片场景。
 - **加载失败占位符**：无法预览的状态，例如预览图加载失败、上传文件失败。
 
+:::demo placeholder/types 默认图片占位与加载失败占位
+:::
+
 ## 基础用法
 
 `type="failure"` 会在图形上叠加裂纹，表示加载失败：
@@ -37,9 +40,15 @@ description: 无内容可显示时的局部占位图标。
 
 默认色值为 N400（`--ud-color-text-disabled`）。图形使用 `currentColor`，在组件或容器上设置 `color` 即可适配常规背景或品牌色。
 
+:::demo placeholder/colors 默认色、自定义颜色与容器继承
+:::
+
 ## 无障碍
 
 占位符是装饰性图形，设置了 `aria-hidden="true"`；需要说明失败原因时，请在旁边补充文字。
+
+:::demo placeholder/a11y 装饰性占位符与补充说明文字
+:::
 
 ## API
 

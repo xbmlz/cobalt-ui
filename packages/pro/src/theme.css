@@ -100,8 +100,12 @@
 }
 
 .ud-pro-table .ud-pro-table__density {
+  --ud-select-min-width: 0;
+  --ud-select-max-width: none;
+
   flex: none;
   width: 96px;
+  min-width: 0;
 }
 
 .ud-pro-table .ud-tag {
@@ -111,13 +115,80 @@
 .ud-pro-table__columns {
   display: flex;
   flex-direction: column;
-  gap: var(--ud-space-3);
-  padding: var(--ud-space-1) 0;
+  gap: 4px;
+  padding: 0;
+  color: var(--ud-color-text);
+  font-family: var(--ud-font-family);
+  font-size: var(--ud-font-size-body);
+  line-height: var(--ud-line-body);
+}
+
+.ud-pro-table__columns-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.ud-pro-table__column-item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 32px;
+  padding: 0 6px 0 2px;
+  border-radius: var(--ud-radius-xs);
+  transition: background var(--ud-motion-duration-fast) var(--ud-motion-ease-default);
+}
+
+.ud-pro-table__column-item:hover {
+  background: var(--ud-color-fill-hover);
+}
+
+.ud-pro-table__column-item.is-dragging {
+  background: var(--ud-color-fill-secondary);
+  opacity: 0.6;
+}
+
+.ud-pro-table__column-item.is-over {
+  background: var(--ud-color-brand-subtle);
+}
+
+.ud-pro-table__column-grip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 32px;
+  color: var(--ud-color-text-placeholder);
+  cursor: grab;
+  user-select: none;
+}
+
+.ud-pro-table__column-item:active .ud-pro-table__column-grip {
+  cursor: grabbing;
+}
+
+.ud-pro-table__columns .ud-pro-table__column-item .ud-checkbox {
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  min-height: 32px;
+}
+
+.ud-pro-table__columns .ud-pro-table__column-item .ud-checkbox .ud-checkbox__box {
+  margin-top: 0;
 }
 
 .ud-pro-table__reset-columns {
   align-self: flex-start;
-  margin-top: var(--ud-space-1);
+  margin-top: 0;
+  padding-inline: 6px;
+  color: var(--ud-color-text-secondary);
+}
+
+.ud-pro-table__reset-columns:hover {
+  color: var(--ud-color-brand-text);
 }
 
 .ud-pro-table__spin {
@@ -145,11 +216,6 @@
   color: var(--ud-color-text-secondary);
   font-variant-numeric: tabular-nums;
 }
-
-.ud-pro-table__columns .ud-checkbox {
-  min-height: 28px;
-}
-
 .ud-pro-form {
   display: flex;
   flex-direction: column;

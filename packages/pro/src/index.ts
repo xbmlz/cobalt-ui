@@ -39,6 +39,9 @@ export { ProTable } from './pro-table'
 export type {
   ProTableBatchAction,
   ProTableColumn,
+  ProTableColumnState,
+  ProTableColumnStateMap,
+  ProTableColumnStateValue,
   ProTableEditableConfig,
   ProTableEditableType,
   ProTableOptions,

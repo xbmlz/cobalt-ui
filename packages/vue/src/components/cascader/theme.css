@@ -322,6 +322,23 @@
   font-size: 12px;
 }
 
+.ud-cascader__spinner {
+  flex: none;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: var(--ud-border-width) solid var(--ud-color-border);
+  border-top-color: var(--ud-color-brand);
+  border-radius: var(--ud-radius-full);
+  animation: ud-cascader-spin 0.7s linear infinite;
+}
+
+@keyframes ud-cascader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .ud-cascader__mark {
   flex: none;
   color: var(--ud-color-brand-text);

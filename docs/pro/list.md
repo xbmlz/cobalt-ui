@@ -28,6 +28,9 @@ const metas: ProListMetas = {
 
 每个字段都可以是数据键，或返回值的函数 `(item, index) => value`。`tags` 支持字符串、字符串数组，或 `{ label, color }` 对象数组。
 
+:::demo pro-list/metas 字符串键与函数映射及多种 tags 写法
+:::
+
 ## 本地与请求数据
 
 - 本地模式：传 `data`，组件负责切片分页。
@@ -42,6 +45,9 @@ const request: ProListRequest = async (params) => {
 
 新请求会 abort 上一个请求；即使请求方忽略 `AbortSignal`，过期响应也会被丢弃。
 
+:::demo pro-list/data-source 本地切片分页与 request 请求模式
+:::
+
 ## 插槽
 
 - `toolbar`：头部右侧操作区
@@ -49,6 +55,9 @@ const request: ProListRequest = async (params) => {
 - `avatar`、`title`、`subtitle`、`description`、`tags`、`extra`、`content`：按区域自定义，作用域参数 `item`、`index`
 - `actions`：列表项右侧操作区
 - `empty`：空状态内容
+
+:::demo pro-list/slots 区域插槽、toolbar、actions 与 empty 空状态
+:::
 
 ## API
 

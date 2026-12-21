@@ -2,7 +2,7 @@
 
 > 状态：**derived（由已有规范推导）**，不是 Universe Design 的原始规范。
 > 当本文与 `design/` 下 44 份独立组件规范或设计图冲突时，以原始规范与图面为准。
-> 本文只覆盖没有独立规范的 34 个基础组件；Pro 组件不在此范围内。
+> 本文只覆盖没有独立规范的 42 个基础组件；Pro 组件不在此范围内。
 
 ## 推导原则
 
@@ -51,7 +51,7 @@
 | Mockup | Card + Typography | 外框与阴影继承 Card，标题使用 14px Medium | D |
 | OrderList | Table + Card | 行高/拖拽透明规则继承 Table，表面继承 Card | B |
 | OtpInput | Input | 格子高度、边框、焦点、错误、禁用态继承 Input | A |
-| PanelSplitter | ScrollBar + Layout | 分隔线使用 1px 边框色，悬停/聚焦切品牌色 | D |
+| Splitter | ScrollBar + Layout | 分隔线使用 1px 边框色，悬停/聚焦/拖拽切品牌色；折叠按钮继承 Button Icon 交互 | D |
 | PasswordIndicator | Progress + Input + Notice | 强度条继承 Progress（4px 高、2px 圆角），颜色映射语义色 | B |
 | QrCode | Placeholder + Card | 白底高对比、圆角继承 Card，失败态继承 Placeholder | C |
 | RichTextEditor | Input + Form + Button + Tooltip | 编辑区继承 Input，工具栏按钮继承 Button Icon | B |
@@ -177,11 +177,11 @@
 - **来源**：`design/component---data-entry/input.md`
 - **派生规则**：输入格高度 28/32/40px、圆角 6px；边框、焦点、错误、禁用态继承 Input；格子间距 8px。
 
-### panel-splitter
+### splitter
 
-- **来源**：`design/component---navigation/scroll-bar.md`、`design/design-language/layout.md`
-- **派生规则**：分隔线使用 `--ud-border-width` 与分割色；悬停/聚焦/拖拽时使用品牌色；热区不影响可视线宽。
-- **confirmed（2026-12-19）**：拖拽热区 12px、激活线宽 2px。
+- **来源**：`design/component---navigation/scroll-bar.md`、`design/design-language/layout.md`、`design/component---data-entry/button/button_icon.md`
+- **派生规则**：只负责布局与拖拽交互，不新增面板表面；分隔线使用 `--ud-border-width` 与分割色，悬停/聚焦/拖拽时使用品牌色；热区不影响可视线宽；折叠按钮继承图标按钮的圆形表面与焦点态。
+- **confirmed（2026-12-19）**：拖拽热区 12px、激活线宽 2px；支持多面板、嵌套、折叠、最小/最大尺寸与键盘调整。
 
 ### password-indicator
 
@@ -263,6 +263,54 @@
 - **派生规则**：中性色文字叠加，字号使用辅助档；不参与交互、不接收焦点；内容密度遵循 4N 间距。
 - **confirmed（2026-12-19）**：透明度 10%、旋转 -22°、重复间距 120px。
 
+### popconfirm
+
+- **来源**：`design/component---data-display/popover.md`、`design/component----feedback/dialog.md`、`design/component---data-entry/button/button_basic.md`
+- **派生规则**：确认气泡继承 Popover 的表面、圆角、箭头与浮层层级；判断图标使用预警色；标题 14/22 Medium、说明 12/20 Secondary；操作区复用 Button，按钮右对齐；默认点击触发。
+- **inferred**：气泡宽度沿用 Popover 推荐宽度，确认/取消文案默认使用全局 locale 的“确定/取消”。
+
+### result
+
+- **来源**：`design/component---data-display/empty.md`、`design/design-language/font.md`、`design/design-language/color.md`
+- **派生规则**：居中结果布局，状态图标使用语义色；标题使用 H1 24/36 Medium，副标题 14/22 Secondary，正文最大宽度 560px；状态码使用 56px 数字图标；内容区最大宽度 720px，操作区顶部间距 24px。
+- **inferred**：状态图标 64px 容器、56px 图形，结果状态码 404/403/500。
+
+### segmented
+
+- **来源**：`design/component---data-entry/radio.md`、`design/component---data-entry/button/button_basic.md`、`design/design-language/style.md`
+- **派生规则**：分段控件使用填充次级背景作为轨道，选中项使用 surface 背景与 S1 阴影；圆角继承控件 S 档；选中文字使用主文字色与 Medium 字重；禁用态继承控件禁用规则；支持键盘方向键与 Home/End 切换。
+- **inferred**：轨道内边距 2px、项间距 2px，控件高度 28/32/40px 对应 SM/MD/LG。
+
+### statistic
+
+- **来源**：`design/design-language/font.md`、`design/design-language/color.md`、`design/component---data-display/card.md`
+- **派生规则**：标题使用 14/22 Secondary；数值使用 H1 24/36 Semibold 与等宽数字；前缀/后缀使用 14/22 Secondary；组件间距使用 4N Token；数值支持千分位、精度和自定义格式化。
+- **inferred**：标题与数值间距 4px，前缀/数值/后缀基线对齐。
+
+### affix
+
+- **来源**：`design/design-language/layout.md`、`design/component---data-display/container.md`、`design/design-language/style.md`
+- **派生规则**：不定义独立视觉；固定态使用 `position: fixed` 并保持原占位高度，宽度继承原元素；层级默认使用 `--ud-z-sticky` 的 100；支持 `offsetTop`、`offsetBottom`、自定义目标容器与 `zIndex`。
+- **inferred**：占位高度取固定前元素高度，滚动/窗口尺寸变化时重新计算位置。
+
+### typography
+
+- **来源**：`design/design-language/font.md`、`design/design-language/color.md`、`design/component---data-display/card.md`
+- **派生规则**：标题使用 H1–H5 字号/行高/字重 Token；正文继承 `body` 14/22；标题、正文、链接共享语义色、禁用态、强调、斜体、下划线、删除线、代码、标记与键盘样式；复制按钮继承次级图标交互。
+- **inferred**：Title 使用对应 H1–H5 字重 Token；段落底部间距 12px（`--ud-space-3`）；单行省略使用 ellipsis，多行省略使用 `--ud-typography-clamp` 变量。
+
+### mentions
+
+- **来源**：`design/component---data-entry/input.md`、`design/component---data-entry/select.md`、`design/component---data-entry/auto-complete.md`
+- **派生规则**：多行输入继承 InputArea 的边框、圆角、焦点、错误和禁用态；候选列表继承 Select 菜单的表面、圆角、阴影和最大高度；触发前缀默认 `@`，支持自定义前缀与分隔符；候选支持过滤、禁用项、键盘上下移动/Enter 选择/Escape 关闭。
+- **inferred**：候选菜单宽度跟随输入框宽度，最大高度 246px；菜单项高度由 4N 行高推导。
+
+### grid
+
+- **来源**：`design/responsive-design/responsive-design-guidelines.md`、`design/design-language/layout.md`
+- **派生规则**：只负责布局，不引入颜色、边框或背景；采用 antd 兼容的 24 列栅格与 `xs/sm/md/lg/xl/xxl` 断点（576/768/992/1200/1600px）；间距以 `gutter` 控制，列内边距由行间距变量推导；响应式规则由纯 CSS 媒体查询表达。
+- **confirmed（2026-12-20）**：数字 `gutter` 仅设置水平间距，数组为 `[水平, 垂直]`；`xs` 仅在小于 576px 生效，其余断点向上级联；`span: 0` 隐藏列。
+
 ## 已确认的推导项（confirmed，2026-12-19）
 
 以下项目已于 2026-12-19 通过选项确认；它们仍属于推导基线，不是 Universe Design 的原始规范。
@@ -281,7 +329,7 @@
 | Listbox | 默认宽度 240px、最大高度 246px |
 | Mockup | 默认宽度 280px、屏幕高度 240/480px、保留控制点 |
 | OrderList | 最小行高 48px，拖拽经过使用品牌描边 + 浅品牌背景 |
-| PanelSplitter | 拖拽热区 12px、激活线宽 2px |
+| Splitter | 拖拽热区 12px、激活线宽 2px；支持多面板、嵌套、折叠与受控尺寸 |
 | QrCode | 默认尺寸 160px、静区 margin 4 模块 |
 | RichTextEditor | 默认最小高度 160px、工具栏内边距 8/12px |
 | ScrollTop | 距视口右侧/底部默认偏移 32px |

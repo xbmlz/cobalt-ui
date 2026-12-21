@@ -33,6 +33,9 @@ const menuItems: ProLayoutMenuItem[] = [
 
 点击叶子菜单会更新 `selectedKey` 并触发 `menuClick(key, item)`。子菜单所在分支会自动展开；也可以主动点击父级展开或收起。侧边栏折叠后，含子项的菜单改为浮层展开，叶子项保留图标标题提示。
 
+:::demo pro-layout/menu 嵌套菜单、图标、禁用项与 menuClick 事件
+:::
+
 ## 侧栏与顶部布局
 
 ```vue
@@ -49,6 +52,9 @@ const menuItems: ProLayoutMenuItem[] = [
 
 设置 `layout="top"` 会切换为顶部水平导航，隐藏侧栏，并在内容顶部显示面包屑。`fixedHeader` / `fixedSider` 可开启吸顶页头与固定侧栏。
 
+:::demo pro-layout/layout-mode 侧栏与顶部布局切换及固定页头 / 侧栏
+:::
+
 ## 面包屑
 
 未传 `breadcrumb` 时，会根据 `selectedKey` 在菜单树中的路径自动生成面包屑；传入 `breadcrumb` 数组可手动覆盖，`showBreadcrumb: false` 可隐藏。
@@ -61,6 +67,9 @@ const breadcrumb = [
 ]
 ```
 
+:::demo pro-layout/breadcrumb 自动面包屑、手动覆盖与隐藏
+:::
+
 ## 插槽
 
 - `logo`：品牌图标，作用域包含 `collapsed`
@@ -69,6 +78,9 @@ const breadcrumb = [
 - `sider-footer`：侧栏底部，作用域包含 `collapsed`
 - `footer`：页脚内容
 - `default`：主内容区
+
+:::demo pro-layout/slots logo、title、header-extra、sider-footer、footer 与默认插槽
+:::
 
 ## API
 

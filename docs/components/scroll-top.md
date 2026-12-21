@@ -14,6 +14,9 @@ description: 页面滚动超过阈值后出现，点击平滑返回顶部。
 
 按钮带有 `type="button"` 和可读的 `aria-label`，支持键盘聚焦与 `focus-visible` 样式；默认文案来自当前 locale。
 
+:::demo scroll-top/a11y 按钮名称、键盘聚焦与触发
+:::
+
 ## API
 
 ### ScrollTop Attributes

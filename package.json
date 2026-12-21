@@ -16,6 +16,11 @@
     "docs:preview": "pnpm --filter @universe-ui/docs preview",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots",
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:vue": "vite build --config packages/vue/vite.config.ts",
+    "build:pro": "vite build --config packages/pro/vite.config.ts",
+    "build:packages": "pnpm build:tokens && pnpm build:vue && pnpm build:pro && node scripts/write-package-types.mjs",
+    "release:beta": "pnpm build:packages && node scripts/publish-beta.mjs",
     "tokens:docs": "node scripts/generate-component-tokens.mjs",
     "tokens:types": "node scripts/generate-token-types.mjs"
   },
@@ -29,6 +34,7 @@
     "eslint-plugin-format": "^2.0.1",
     "jsdom": "^31.3.0",
     "typescript": "6.0.3",
+    "vite": "^8.3.6",
     "vitest": "5.1.0"
   }
 }

@@ -2,6 +2,9 @@ export { default as ProTable } from './ProTable.vue'
 export type {
   ProTableBatchAction,
   ProTableColumn,
+  ProTableColumnState,
+  ProTableColumnStateMap,
+  ProTableColumnStateValue,
   ProTableEditableConfig,
   ProTableEditableType,
   ProTableOptions,

@@ -17,6 +17,9 @@ CommandPalette 以模态浮层展示可搜索的命令列表，支持分组、�
 - `Enter`：执行当前命令。
 - `Escape`：关闭面板。
 
+:::demo command-palette/keyboard 键盘导航与执行
+:::
+
 ## API
 
 ### CommandPalette Attributes

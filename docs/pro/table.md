@@ -7,19 +7,10 @@ description: 通过 request 驱动的表格，内置搜索、工具栏、服务�
 
 ProTable 在 `Table` 之上补齐请求驱动的工作流：搜索条件、分页、排序、刷新、密度、列显隐、全屏以及树形 / 分组 / 拖拽等高级表格能力统一收口在一个组件里。它在 `request` 模式下把 `current`、`pageSize`、搜索字段和排序器合并成一个参数对象交给请求函数，并负责加载态、错误态、请求竞态和分页总数。
 
-:::demo pro-table/basic 请求驱动的成员列表
-:::
-
-:::demo pro-table/tree 树形数据的本地模式
-:::
-
-:::demo pro-table/editable 行内编辑
-:::
-
-:::demo pro-table/selection 勾选与批量操作
-:::
-
 ## 两种数据模式
+
+:::demo pro-table/data-modes 本地模式与请求模式切换
+:::
 
 | 模式 | 用法 | 分页与排序 |
 | --- | --- | --- |
@@ -73,6 +64,9 @@ const columns: ProTableColumn[] = [
 
 搜索项超过 `searchCollapseLimit`（默认 3）时会折叠，并显示“展开 / 收起”。`searchDefaultCollapsed` 控制初始状态，`searchCollapsible: false` 可关闭折叠。
 
+:::demo pro-table/search 显式搜索字段与折叠
+:::
+
 ## 工具栏与列设置
 
 工具栏默认包含刷新、密度、列设置和全屏。`options` 可逐项关闭：
@@ -85,9 +79,11 @@ const columns: ProTableColumn[] = [
 />
 ```
 
-列设置面板只影响当前表格实例的显隐状态；`hideInTable` 控制某一列是否默认隐藏，`hideInSearch` 单独控制搜索区。按钮括号中的数字表示当前可见列数（包含序号列）。序号列由 `show-index` 打开，会跟随分页计算当前页的起始序号。
+列设置面板只影响当前表格实例的显隐与顺序状态；`hideInTable` 控制某一列是否默认隐藏，`hideInSearch` 单独控制搜索区。按钮括号中的数字表示当前可见列数（包含序号列）。序号列由 `show-index` 打开，会跟随分页计算当前页的起始序号。
 
-传入 `persist-key` 后，列显隐会写入 `localStorage` 并在挂载时恢复；也可以用 `v-model:column-state` 完全受控列状态。`resetColumns()` 不会直接暴露，但“恢复默认”按钮会清空当前覆盖值。
+列设置中的每一行都可以通过左侧拖拽手柄调整顺序：拖拽后会更新该列的 `order` 并立即作用于表头顺序；勾选 / 取消勾选只改变该列的 `show` 状态，不会丢失已调整的顺序。点击“恢复默认”会同时恢复默认显隐和原始列顺序。
+
+传入 `persist-key` 后，列显隐与顺序都会写入 `localStorage` 并在挂载时恢复；也可以用 `v-model:column-state` 完全受控列状态。`columnState` 的值既兼容布尔值（仅表示显隐），也支持对象 `{ show?: boolean; order?: number }`（`order` 越小越靠前，对应 Ant Design ProTable 的列状态语义）。
 
 ```vue
 <ProTable
@@ -97,7 +93,16 @@ const columns: ProTableColumn[] = [
 />
 ```
 
+:::demo pro-table/toolbar 工具栏、列设置与自定义操作
+:::
+
 ## 高级表格能力
+
+:::demo pro-table/tree 树形数据的本地模式
+:::
+
+:::demo pro-table/advanced 展开行与总结行
+:::
 
 ProTable 直接透传 `Table` 的树形、分组、拖拽和总结行能力：
 
@@ -140,7 +145,13 @@ const columns: ProTableColumn[] = [
 
 `save(values, original)` 可以返回 `false` 让表格保持编辑态；返回 Promise 时保存按钮显示 loading，抛错时触发 `error` 事件并保持编辑态。请求模式下保存后可以调用 ProTable 实例的 `refresh()` 重新拉取数据。
 
+:::demo pro-table/editable 行内编辑与校验
+:::
+
 ## 批量操作
+
+:::demo pro-table/selection 勾选与批量操作
+:::
 
 开启 `selectable` 后，勾选行会显示批量操作栏。通过 `batchActions` 可以声明内置按钮：
 
@@ -170,7 +181,16 @@ const batchActions: ProTableBatchAction[] = [
 
 每次请求都会收到一个 `AbortSignal`：新请求开始或 ProTable 卸载时，上一个请求的 signal 会被 abort。请求函数可以把 signal 传给 `fetch` 或取消令牌；即使请求方忽略 signal，ProTable 也会通过请求序号丢弃过期响应。
 
+:::demo pro-table/error 请求失败与重试
+:::
+
 ## 单元格展示
+
+:::demo pro-table/cell-display 值类型与格式化
+:::
+
+:::demo pro-table/cell-slot cell 插槽自定义
+:::
 
 - `valueType: 'money'` 使用 `Intl.NumberFormat` 输出人民币金额。
 - `valueType: 'date'` 使用 `Intl.DateTimeFormat` 输出日期。
@@ -182,6 +202,9 @@ const batchActions: ProTableBatchAction[] = [
 ## 当前范围
 
 当前版本已覆盖请求模式、本地模式、搜索与折叠、服务端分页与排序、刷新、密度、列显隐与持久化、全屏、加载 / 错误 / 竞态处理、请求取消、序号列、基础值类型格式化、行内编辑与校验、内置批量操作，以及树形、分组、行 / 列拖拽和总结行。schema 表单、跨字段联动校验和更复杂的批量确认流程仍属于后续版本；当前 ProTable 只负责高级表格本身，不宣称覆盖完整 Ant Design Pro 的所有能力。
+
+:::demo pro-table/basic 请求驱动的成员列表完整示例
+:::
 
 ## API
 
@@ -218,8 +241,8 @@ const batchActions: ProTableBatchAction[] = [
 | `searchCollapsible` | 搜索项过多时是否允许折叠 | `boolean` | `true` |
 | `searchDefaultCollapsed` | 搜索区初始是否折叠 | `boolean` | `true` |
 | `searchCollapseLimit` | 折叠阈值 | `number` | `3` |
-| `persistKey` | 列显隐持久化键；写入 `localStorage` | `string` | `''` |
-| `columnState` | 受控列显隐状态（`v-model:column-state`） | `Record<string, boolean>` | `{}` |
+| `persistKey` | 列显隐与顺序的持久化键；写入 `localStorage` | `string` | `''` |
+| `columnState` | 受控列状态（`v-model:column-state`）；支持布尔值或 `{ show, order }` | `Record<string, boolean \| ProTableColumnState>` | `{}` |
 | `save` | 行内编辑保存回调；返回 `false` 保持编辑态 | `ProTableSaveHandler` | - |
 | `batchActions` | 勾选后显示的内置批量操作按钮 | `ProTableBatchAction[]` | `[]` |
 
@@ -272,6 +295,15 @@ const batchActions: ProTableBatchAction[] = [
 | `editable` | 开启该列行内编辑，可配置控件类型、选项和校验规则 | `boolean \| ProTableEditableConfig` |
 | `ellipsis` | 单元格省略并显示悬停标题 | `boolean` |
 | `tooltip` | 覆盖单元格的悬停标题 | `string` |
+
+### ProTableColumnState
+
+`columnState` 中每列的配置对象；`order` 越小越靠前，未设置的列按原始 `columns` 顺序排在已设置 `order` 的列之后。
+
+| 字段 | 说明 | 类型 |
+| --- | --- | --- |
+| `show` | 是否显示该列 | `boolean` |
+| `order` | 列的排序位置 | `number` |
 
 ### ProTableEditableConfig
 

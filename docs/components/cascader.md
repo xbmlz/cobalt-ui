@@ -11,6 +11,9 @@ description: 层级数据逐级选择，支持基础 / 任意级、单选 / 多�
 
 当操作选项之间存在较复杂的层级关系时，用级联下拉收纳选项，减少重复展开和页面占用。父级分类较多、单组选项较多时，级联选择比带分组标题的普通选择器更能让用户预期完整结构。
 
+:::demo cascader/usage 层级数据的典型逐级选择
+:::
+
 ## 组成要素
 
 1. **触发区域**：通常是下拉筛选框，也可以放在文本按钮中。
@@ -20,6 +23,9 @@ description: 层级数据逐级选择，支持基础 / 任意级、单选 / 多�
 5. **父级菜单项**：文本加下级展开箭头。
 6. **子级菜单项**：文本加勾选样式。
 7. **其他**：多选时包含复选框；选项过长时每列独立滚动。
+
+:::demo cascader/anatomy 触发区域、回显、清除按钮与多选复选框
+:::
 
 ## 基础单选
 
@@ -64,6 +70,9 @@ description: 层级数据逐级选择，支持基础 / 任意级、单选 / 多�
 - `clearable` 时悬停显示清除按钮；多选标签也可单独移除。
 - 单选在选择末级后立即收起；基础多选、任意级单选与任意级多选在点击外部时收起。
 
+:::demo cascader/show-path 末级回显与全路径回显
+:::
+
 ## 尺寸与状态
 
 与 Select 对齐，提供 `sm`、`md`、`lg` 三种高度；支持 `disabled`、`readonly`、`error`、`required` 和底部 `message`。
@@ -78,6 +87,13 @@ description: 层级数据逐级选择，支持基础 / 任意级、单选 / 多�
 :::demo cascader/column-scroll 单列滚动与面板高度限制
 :::
 
+## 异步加载
+
+当选项标记 `isLeaf: false` 且尚未提供 `children` 时，点击展开会调用 `loadData` 异步加载下级选项；加载期间显示加载图标并标记 `aria-busy`，完成后展开新列。`isLeaf: true` 的选项不会触发加载。
+
+:::demo cascader/lazy 异步加载下级选项
+:::
+
 ## 下拉选框
 
 - 单列默认宽 **160px**，按选项内容伸缩，单列最大 **320px**；整体不超过 **720px**。
@@ -86,15 +102,24 @@ description: 层级数据逐级选择，支持基础 / 任意级、单选 / 多�
 - 默认在触发框下方左对齐展开；底部空间不足时向上翻，右侧空间不足时整体左移。
 - 面板带 1px 描边和 `--ud-shadow-down-s2` 投影，形成层级。
 
+:::demo cascader/panel 下拉选框列宽与单列滚动
+:::
+
 ## 无障碍
 
 触发框使用 `combobox` 语义和 `aria-expanded`，支持 Enter / Space 展开、Escape 收起。选项是原生按钮，可通过 Tab 逐个聚焦，但没有 `role="listbox"` / `role="option"`，也没有方向键在列内移动或面板焦点陷阱；多选复选框尚未暴露完整 ARIA 状态。
 
+:::demo cascader/a11y 键盘展开、aria-expanded 与禁用状态
+:::
+
 ## 实现范围
 
-已实现四种选择模式、全路径回显、清除、标签移除、父子级联勾选、三种尺寸、禁用 / 只读 / 错误 / 必填、面板翻转与左移、每列独立原生滚动。
+已实现四种选择模式、全路径回显、清除、标签移除、父子级联勾选、异步懒加载（`loadData` / `isLeaf`）、三种尺寸、禁用 / 只读 / 错误 / 必填、面板翻转与左移、每列独立原生滚动。
 
-尚未实现搜索 / 过滤、远程加载、懒加载、虚拟滚动、自定义选项内容（图标、描述、自定义复选区域）和列底部操作区。选项类型包含 `value`、`label`、`children`、`disabled`、`selectable`；没有自定义插槽。键盘只覆盖触发框的展开 / 收起，列内导航仍需补齐。
+尚未实现搜索 / 过滤、虚拟滚动、自定义选项内容（图标、描述、自定义复选区域）和列底部操作区。选项类型包含 `value`、`label`、`children`、`disabled`、`selectable`、`isLeaf`；没有自定义插槽。键盘只覆盖触发框的展开 / 收起，列内导航仍需补齐。
+
+:::demo cascader/scope 选择模式、全路径、异步加载与状态
+:::
 
 ## API
 
@@ -122,6 +147,7 @@ description: 层级数据逐级选择，支持基础 / 任意级、单选 / 多�
 | `label` | 字段标签 | `string` | - |
 | `placeholder` | 未选择时的文案 | `string` | `'Select'` |
 | `message` | 底部提示或错误信息 | `string` | - |
+| `loadData` | 展开未加载选项时异步加载下级，参数为当前选项路径 | `(selectedOptions: CascaderOption[]) => void \| Promise<void>` | - |
 
 ### Cascader Events
 
@@ -140,3 +166,4 @@ description: 层级数据逐级选择，支持基础 / 任意级、单选 / 多�
 | `children` | 下级选项 | `CascaderOption[]` |
 | `disabled` | 禁用该选项 | `boolean` |
 | `selectable` | 是否可作为最终结果；父级设为 `false` 时只展开 | `boolean`（默认 `true`） |
+| `isLeaf` | 配合 `loadData` 标记末级；设为 `false` 时展开触发懒加载 | `boolean` |

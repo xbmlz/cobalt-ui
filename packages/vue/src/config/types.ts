@@ -26,6 +26,7 @@ export type ComponentName
     | 'InputChars'
     | 'InputGroup'
     | 'InputNumber'
+    | 'Mentions'
     | 'Pagination'
     | 'Popover'
     | 'RadioGroup'

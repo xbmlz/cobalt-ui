@@ -7,6 +7,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import ProTable from './ProTable.vue'
 
+// jsdom has no ResizeObserver; Popover measures its body when the column settings opens.
+vi.stubGlobal('ResizeObserver', class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+})
+
 const columns: ProTableColumn[] = [
   { key: 'name', label: '姓名', searchable: true },
   {
@@ -70,7 +77,27 @@ function nextPageButton(wrapper: ReturnType<typeof mount>) {
 
 afterEach(() => {
   localStorage.clear()
+  document.body.innerHTML = ''
 })
+
+function columnItems() {
+  return [
+    ...document.body.querySelectorAll('.ud-pro-table__column-item'),
+  ] as HTMLElement[]
+}
+
+function columnLabels() {
+  return columnItems().map(item => item.querySelector('.ud-checkbox')?.textContent?.trim() ?? '')
+}
+
+async function dragColumn(from: number, to: number) {
+  const items = columnItems()
+  items[from]!.dispatchEvent(new Event('dragstart', { bubbles: true, cancelable: true }))
+  await nextTick()
+  items[to]!.dispatchEvent(new Event('dragover', { bubbles: true, cancelable: true }))
+  items[to]!.dispatchEvent(new Event('drop', { bubbles: true, cancelable: true }))
+  await nextTick()
+}
 
 describe('pro-table', () => {
   it('requests the first page and renders the response total', async () => {
@@ -389,6 +416,92 @@ describe('pro-table', () => {
 
     expect(wrapper.findAll('.ud-table__th').map(header => header.text())).not.toContain('姓名')
     expect(wrapper.findAll('button').find(button => button.text().startsWith('列设置'))!.text()).toBe('列设置（3）')
+  })
+
+  it('reorders columns by dragging in the column settings panel', async () => {
+    const wrapper = mount(ProTable, {
+      props: {
+        columns,
+        data: localData.slice(0, 1),
+        pagination: false,
+      },
+    })
+    const trigger = wrapper.findAll('.ud-popover-ref').find(item => item.text().startsWith('列设置'))!
+    await trigger.trigger('click')
+    await nextTick()
+
+    expect(columnLabels()).toEqual(['姓名', '部门', '金额', '状态', '备注'])
+
+    await dragColumn(0, 2)
+    expect(columnLabels()).toEqual(['部门', '金额', '姓名', '状态', '备注'])
+    expect(wrapper.findAll('.ud-table__th').map(header => header.text())).toEqual(['部门', '金额', '姓名', '状态'])
+    const state = wrapper.emitted('update:columnState')?.at(-1)?.[0] as Record<string, unknown>
+    expect(state.department).toMatchObject({ show: true, order: 0 })
+    expect(state.amount).toMatchObject({ show: true, order: 1 })
+    expect(state.name).toMatchObject({ show: true, order: 2 })
+    expect(state.note).toMatchObject({ show: false, order: 4 })
+
+    document.body.querySelector<HTMLElement>('.ud-pro-table__reset-columns')!.click()
+    await nextTick()
+    expect(columnLabels()).toEqual(['姓名', '部门', '金额', '状态', '备注'])
+    expect(wrapper.findAll('.ud-table__th').map(header => header.text())).toEqual(['姓名', '部门', '金额', '状态'])
+  })
+
+  it('persists and restores dragged column order', async () => {
+    const first = mount(ProTable, {
+      props: {
+        columns,
+        data: localData.slice(0, 1),
+        persistKey: 'ordered',
+        pagination: false,
+      },
+    })
+    const trigger = first.findAll('.ud-popover-ref').find(item => item.text().startsWith('列设置'))!
+    await trigger.trigger('click')
+    await nextTick()
+
+    await dragColumn(3, 0)
+    first.unmount()
+
+    const stored = JSON.parse(localStorage.getItem('ud-pro-table:ordered')!) as Record<string, unknown>
+    expect(stored.status).toMatchObject({ show: true, order: 0 })
+    expect(stored.name).toMatchObject({ show: true, order: 1 })
+    expect(stored.note).toMatchObject({ show: false, order: 4 })
+
+    const second = mount(ProTable, {
+      props: {
+        columns,
+        data: localData.slice(0, 1),
+        persistKey: 'ordered',
+        pagination: false,
+      },
+    })
+    await nextTick()
+    expect(second.findAll('.ud-table__th').map(header => header.text())).toEqual(['状态', '姓名', '部门', '金额'])
+    const secondTrigger = second.findAll('.ud-popover-ref').find(item => item.text().startsWith('列设置'))!
+    await secondTrigger.trigger('click')
+    await nextTick()
+    expect(columnLabels()).toEqual(['状态', '姓名', '部门', '金额', '备注'])
+  })
+
+  it('supports object columnState entries with show and order', async () => {
+    const wrapper = mount(ProTable, {
+      props: {
+        columns,
+        data: localData.slice(0, 1),
+        pagination: false,
+        columnState: {
+          status: { show: true, order: 0 },
+          amount: { show: false, order: 1 },
+          name: { show: true, order: 2 },
+          department: { show: true, order: 3 },
+          note: { show: true, order: 4 },
+        },
+      },
+    })
+    await nextTick()
+    expect(wrapper.findAll('.ud-table__th').map(header => header.text())).toEqual(['状态', '姓名', '部门', '备注'])
+    expect(wrapper.findAll('button').find(button => button.text().startsWith('列设置'))!.text()).toBe('列设置（4）')
   })
 
   it('edits a row inline, emits save and updates local data', async () => {

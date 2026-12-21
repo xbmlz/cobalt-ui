@@ -31,6 +31,9 @@ ProSkeleton 基于 `Skeleton` 组合出常用的页面级加载占位：列表�
 
 `showHeader` 可以隐藏头部骨架，`avatar: false` 会去掉列表项头像，`bordered: false` 取消外框。动画遵循系统的 `prefers-reduced-motion` 设置。
 
+:::demo pro-skeleton/usage 三种形态与 active、showHeader、avatar、bordered 开关
+:::
+
 ## API
 
 ### ProSkeleton Attributes

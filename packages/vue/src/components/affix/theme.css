@@ -1,0 +1,7 @@
+.ud-affix {
+  position: relative;
+}
+
+.ud-affix__content {
+  will-change: top, bottom;
+}

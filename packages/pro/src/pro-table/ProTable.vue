@@ -3,6 +3,8 @@ import type { DatePickerValue, SelectOption, TableColumn, TableRow, TableSize } 
 import type {
   ProTableBatchAction,
   ProTableColumn,
+  ProTableColumnState,
+  ProTableColumnStateMap,
   ProTableEditableConfig,
   ProTableOptions,
   ProTablePagination,
@@ -96,7 +98,7 @@ const emit = defineEmits<{
 const selected = defineModel<string[]>('selected', {
   default: () => [],
 })
-const columnState = defineModel<Record<string, boolean>>('columnState', {
+const columnState = defineModel<ProTableColumnStateMap>('columnState', {
   default: () => ({}),
 })
 const slots = useSlots()
@@ -142,6 +144,8 @@ const densityOptions: SelectOption[] = [
 ]
 const fullscreen = ref(false)
 const settingsOpen = ref(false)
+const draggingColumnKey = ref<string | null>(null)
+const dragOverColumnKey = ref<string | null>(null)
 const root = useTemplateRef<HTMLElement>('root')
 
 function flattenColumns(list: TableColumn[]): ProTableColumn[] {
@@ -215,15 +219,61 @@ const settingsColumns = computed(() => flattenColumns(props.columns))
 const storageKey = computed(() => props.persistKey
   ? `ud-pro-table:${props.persistKey}`
   : '')
+function columnStateEntry(key: string) {
+  return columnState.value[key]
+}
+function columnVisible(column: ProTableColumn) {
+  const entry = columnStateEntry(column.key)
+  if (typeof entry === 'boolean')
+    return entry
+  if (entry && typeof entry === 'object' && typeof entry.show === 'boolean')
+    return entry.show
+  return !column.hideInTable
+}
+function columnOrderOf(column: ProTableColumn): number | undefined {
+  if (column.children?.length) {
+    const orders = flattenColumns(column.children)
+      .map(child => columnOrderOf(child))
+      .filter((order): order is number => order != null)
+    return orders.length
+      ? Math.min(...orders)
+      : undefined
+  }
+  const entry = columnStateEntry(column.key)
+  if (entry && typeof entry === 'object' && typeof entry.order === 'number' && Number.isFinite(entry.order))
+    return entry.order
+  return undefined
+}
+function sortByColumnOrder(list: ProTableColumn[]) {
+  if (!list.some(column => columnOrderOf(column) != null))
+    return list
+  return list
+    .map((column, index) => ({
+      column,
+      index,
+      order: columnOrderOf(column),
+    }))
+    .sort((a, b) => {
+      if (a.order != null && b.order != null && a.order !== b.order)
+        return a.order - b.order
+      if (a.order != null && b.order == null)
+        return -1
+      if (a.order == null && b.order != null)
+        return 1
+      return a.index - b.index
+    })
+    .map(item => item.column)
+}
+const orderedSettingsColumns = computed(() => sortByColumnOrder(settingsColumns.value))
 const columnVisibility = computed<Record<string, boolean>>(() => {
   const result: Record<string, boolean> = {}
   for (const column of settingsColumns.value)
-    result[column.key] = columnState.value[column.key] ?? !column.hideInTable
+    result[column.key] = columnVisible(column)
   return result
 })
 function visibleColumns(list: ProTableColumn[]): ProTableColumn[] {
-  return list.flatMap((column) => {
-    if (columnVisibility.value[column.key] === false)
+  const visible = list.flatMap((column) => {
+    if (!columnVisible(column))
       return []
     if (column.children?.length) {
       const children = visibleColumns(column.children)
@@ -235,6 +285,7 @@ function visibleColumns(list: ProTableColumn[]): ProTableColumn[] {
     }
     return [column]
   })
+  return sortByColumnOrder(visible)
 }
 
 const indexColumn: ProTableColumn = {
@@ -474,10 +525,83 @@ function onSortChange(key: string | null, direction: 'asc' | 'desc' | null) {
 }
 
 function setColumnVisible(key: string, value: boolean) {
+  const current = columnStateEntry(key)
   columnState.value = {
     ...columnState.value,
-    [key]: value,
+    [key]: current && typeof current === 'object'
+      ? { ...current, show: value }
+      : value,
   }
+}
+
+function applyColumnOrder(keys: string[]) {
+  const next: ProTableColumnStateMap = {}
+  for (const [index, key] of keys.entries()) {
+    const column = settingsColumns.value.find(item => item.key === key)
+    if (!column)
+      continue
+    const current = columnStateEntry(key)
+    const base = current && typeof current === 'object'
+      ? current
+      : {}
+    next[key] = {
+      ...base,
+      show: columnVisible(column),
+      order: index,
+    }
+  }
+  for (const [key, value] of Object.entries(columnState.value)) {
+    if (!(key in next))
+      next[key] = value
+  }
+  columnState.value = next
+}
+
+function onColumnDragStart(event: DragEvent, key: string) {
+  draggingColumnKey.value = key
+  dragOverColumnKey.value = key
+  if (event.dataTransfer) {
+    event.dataTransfer.effectAllowed = 'move'
+    event.dataTransfer.setData('text/plain', key)
+  }
+}
+
+function onColumnDragOver(event: DragEvent, key: string) {
+  if (!draggingColumnKey.value)
+    return
+  event.preventDefault()
+  if (event.dataTransfer)
+    event.dataTransfer.dropEffect = 'move'
+  dragOverColumnKey.value = key
+}
+
+function onColumnDragLeave(key: string) {
+  if (dragOverColumnKey.value === key)
+    dragOverColumnKey.value = null
+}
+
+function onColumnDrop(event: DragEvent, key: string) {
+  event.preventDefault()
+  const sourceKey = draggingColumnKey.value ?? event.dataTransfer?.getData('text/plain') ?? null
+  dragOverColumnKey.value = null
+  draggingColumnKey.value = null
+  if (!sourceKey || sourceKey === key)
+    return
+  const keys = orderedSettingsColumns.value.map(column => column.key)
+  const from = keys.indexOf(sourceKey)
+  const to = keys.indexOf(key)
+  if (from < 0 || to < 0)
+    return
+  const [moved] = keys.splice(from, 1)
+  if (moved == null)
+    return
+  keys.splice(to, 0, moved)
+  applyColumnOrder(keys)
+}
+
+function onColumnDragEnd() {
+  draggingColumnKey.value = null
+  dragOverColumnKey.value = null
 }
 
 function resetColumns() {
@@ -492,10 +616,21 @@ function restoreColumnState() {
     if (!raw)
       return
     const parsed = JSON.parse(raw) as Record<string, unknown>
-    const persisted: Record<string, boolean> = {}
+    const persisted: ProTableColumnStateMap = {}
     for (const [key, value] of Object.entries(parsed)) {
-      if (typeof value === 'boolean')
+      if (typeof value === 'boolean') {
         persisted[key] = value
+      }
+      else if (value && typeof value === 'object') {
+        const record = value as Record<string, unknown>
+        const entry: ProTableColumnState = {}
+        if (typeof record.show === 'boolean')
+          entry.show = record.show
+        if (typeof record.order === 'number' && Number.isFinite(record.order))
+          entry.order = record.order
+        if (Object.keys(entry).length)
+          persisted[key] = entry
+      }
     }
     columnState.value = {
       ...persisted,
@@ -905,7 +1040,7 @@ defineExpose({
           placement="bottom"
           size="sm"
           title="列设置"
-          width="220"
+          :width="208"
         >
           <Button
             type="text"
@@ -915,14 +1050,78 @@ defineExpose({
           </Button>
           <template #content>
             <div class="ud-pro-table__columns">
-              <Checkbox
-                v-for="column in settingsColumns"
-                :key="column.key"
-                :model-value="columnVisibility[column.key] !== false"
-                @update:model-value="value => setColumnVisible(column.key, value)"
+              <div
+                class="ud-pro-table__columns-list"
+                role="list"
+                aria-label="列顺序"
               >
-                {{ column.label }}
-              </Checkbox>
+                <div
+                  v-for="column in orderedSettingsColumns"
+                  :key="column.key"
+                  class="ud-pro-table__column-item"
+                  :class="{
+                    'is-dragging': draggingColumnKey === column.key,
+                    'is-over': dragOverColumnKey === column.key && draggingColumnKey !== column.key,
+                  }"
+                  role="listitem"
+                  draggable="true"
+                  @dragstart="onColumnDragStart($event, column.key)"
+                  @dragover="onColumnDragOver($event, column.key)"
+                  @dragleave="onColumnDragLeave(column.key)"
+                  @drop="onColumnDrop($event, column.key)"
+                  @dragend="onColumnDragEnd"
+                >
+                  <span
+                    class="ud-pro-table__column-grip"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 48 48"
+                      fill="currentColor"
+                      focusable="false"
+                    >
+                      <circle
+                        cx="15"
+                        cy="10"
+                        r="4"
+                      />
+                      <circle
+                        cx="33"
+                        cy="10"
+                        r="4"
+                      />
+                      <circle
+                        cx="15"
+                        cy="24"
+                        r="4"
+                      />
+                      <circle
+                        cx="33"
+                        cy="24"
+                        r="4"
+                      />
+                      <circle
+                        cx="15"
+                        cy="38"
+                        r="4"
+                      />
+                      <circle
+                        cx="33"
+                        cy="38"
+                        r="4"
+                      />
+                    </svg>
+                  </span>
+                  <Checkbox
+                    :model-value="columnVisibility[column.key] !== false"
+                    @update:model-value="value => setColumnVisible(column.key, value)"
+                  >
+                    {{ column.label }}
+                  </Checkbox>
+                </div>
+              </div>
               <Button
                 type="text"
                 size="sm"

@@ -16,6 +16,9 @@ QrCode 在浏览器内将文本编码为 SVG 二维码，不依赖 canvas 或额
 - `margin` 以二维码模块为单位，默认 4 个模块的静区。
 - 通过 CSS 变量覆盖前景 / 背景色，默认使用当前主题的文本色与浮层背景色。
 
+:::demo qr-code/usage 静区与 CSS 变量配色
+:::
+
 ## API
 
 ### QrCode Attributes

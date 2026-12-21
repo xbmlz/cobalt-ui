@@ -1,3 +1,5 @@
+export { Affix } from './components/affix'
+export type { AffixProps } from './components/affix'
 export { Alert } from './components/alert'
 export type { AlertAction, AlertProps, AlertType } from './components/alert'
 export { Anchor } from './components/anchor'
@@ -64,6 +66,18 @@ export type {
   FormRuleValidator,
   FormValidateTrigger,
 } from './components/form'
+export { Col, Row } from './components/grid'
+export type {
+  ColProps,
+  ColSize,
+  ColSizeObject,
+  GridBreakpoint,
+  RowAlign,
+  RowGutter,
+  RowGutterValue,
+  RowJustify,
+  RowProps,
+} from './components/grid'
 export { ImageViewer } from './components/imageviewer'
 export type { ImageViewerImage } from './components/imageviewer'
 export { Indicator } from './components/indicator'
@@ -80,6 +94,13 @@ export { Knob } from './components/knob'
 export type { KnobSize, KnobValue } from './components/knob'
 export { Listbox } from './components/listbox'
 export type { ListboxOption, ListboxSize, ListboxValue } from './components/listbox'
+export { Mentions } from './components/mentions'
+export type {
+  MentionsFilterOption,
+  MentionsOption,
+  MentionsProps,
+  MentionsSize,
+} from './components/mentions'
 export { Mockup } from './components/mockup'
 export type { MockupDevice } from './components/mockup'
 export { NavigationMenu } from './components/navigation-menu'
@@ -101,8 +122,6 @@ export { OtpInput } from './components/otp-input'
 export type { OtpInputProps } from './components/otp-input'
 export { Pagination } from './components/pagination'
 export type { PaginationSize } from './components/pagination'
-export { PanelSplitter } from './components/panel-splitter'
-export type { PanelSplitterDirection } from './components/panel-splitter'
 export { evaluatePasswordStrength, PasswordIndicator } from './components/password-indicator'
 export type {
   PasswordIndicatorProps,
@@ -111,6 +130,8 @@ export type {
 } from './components/password-indicator'
 export { Placeholder } from './components/placeholder'
 export type { PlaceholderType } from './components/placeholder'
+export { Popconfirm } from './components/popconfirm'
+export type { PopconfirmProps } from './components/popconfirm'
 export { Popover } from './components/popover'
 export type { PopoverPlacement, PopoverSize, PopoverTrigger, PopoverType } from './components/popover'
 export { Progress } from './components/progress'
@@ -120,12 +141,16 @@ export type { QrCodeProps, QrCodeSize } from './components/qr-code'
 export { Radio, RadioGroup } from './components/radio'
 export type { RadioAlign, RadioDirection, RadioSize } from './components/radio'
 export { Rate } from './components/rate'
+export { Result } from './components/result'
+export type { ResultProps, ResultStatus } from './components/result'
 export { RichTextEditor } from './components/rich-text-editor'
 export type { RichTextEditorHeight, RichTextEditorProps } from './components/rich-text-editor'
 export { ScrollBar } from './components/scroll-bar'
 export type { ScrollBarAxis } from './components/scroll-bar'
 export { ScrollTop } from './components/scroll-top'
 export type { ScrollTopOffset, ScrollTopProps } from './components/scroll-top'
+export { Segmented } from './components/segmented'
+export type { SegmentedOption, SegmentedProps, SegmentedSize, SegmentedValue } from './components/segmented'
 export { Select } from './components/select'
 export type { SelectOption } from './components/select'
 export { SelectButton } from './components/select-button'
@@ -148,8 +173,19 @@ export type {
 } from './components/speed-dial'
 export { Skeleton, Spin } from './components/spin'
 export type { SkeletonVariant, SpinColor, SpinDirection, SpinSize } from './components/spin'
+export { Splitter, SplitterPanel } from './components/splitter'
+export type {
+  SplitterCollapsible,
+  SplitterCollapsibleConfig,
+  SplitterLayout,
+  SplitterPanelProps,
+  SplitterProps,
+  SplitterSize,
+} from './components/splitter'
 export { Stack } from './components/stack'
 export type { StackAlign, StackJustify, StackProps } from './components/stack'
+export { Statistic } from './components/statistic'
+export type { StatisticFormatter, StatisticProps, StatisticValue } from './components/statistic'
 export { Stepper } from './components/stepper'
 export type { StepperSize } from './components/stepper'
 export { Steps, StepsItem } from './components/steps'
@@ -182,6 +218,19 @@ export { Tree } from './components/tree'
 export type { TreeProps } from './components/tree'
 export { TreeSelect } from './components/tree-select'
 export type { TreeCheckState, TreeOption } from './components/tree-select'
+export {
+  TypographyLink,
+  TypographyParagraph,
+  TypographyText,
+  TypographyTitle,
+} from './components/typography'
+export type {
+  TypographyBaseProps,
+  TypographyEllipsis,
+  TypographyLinkProps,
+  TypographyTitleProps,
+  TypographyType,
+} from './components/typography'
 export { Upload } from './components/upload'
 export type { UploadFile, UploadHandlers, UploadListType, UploadSize, UploadStatus } from './components/upload'
 export { VirtualScroller } from './components/virtual-scroller'

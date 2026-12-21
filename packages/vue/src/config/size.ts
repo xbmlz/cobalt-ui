@@ -43,6 +43,7 @@ export const SIZE_SUPPORT = {
   InputChars: CONTROL_SIZES,
   InputGroup: CONTROL_SIZES,
   InputNumber: CONTROL_SIZES,
+  Mentions: CONTROL_SIZES,
   Pagination: ['sm', 'md'] as const,
   Popover: ['sm', 'lg'] as const,
   RadioGroup: CONTROL_SIZES,

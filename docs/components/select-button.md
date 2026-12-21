@@ -14,6 +14,9 @@ SelectButton 以一组按钮呈现可选项目，支持单选与多选、禁用�
 
 单选模式使用 `role="radiogroup"` 与 `role="radio"` / `aria-checked`，多选模式使用 `role="group"` 与 `aria-pressed`。方向键可在可用选项间移动焦点，并在单选模式下更新选中项。
 
+:::demo select-button/a11y 单选按钮组的方向键与禁用项
+:::
+
 ## API
 
 ### SelectButton Attributes

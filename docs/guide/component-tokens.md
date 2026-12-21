@@ -348,15 +348,6 @@ description: 组件级 CSS 变量的公开覆盖面
 | --- | --- |
 | `--ud-notification-stripe` | `var(--ud-color-brand)` |
 
-## Panel Splitter
-
-| Token | 默认值 |
-| --- | --- |
-| `--ud-panel-splitter-ratio` | `50%` |
-| `--ud-panel-splitter-handle-size` | `var(--ud-space-4)` |
-| `--ud-panel-splitter-line` | `var(--ud-color-divider)` |
-| `--ud-panel-splitter-line-active` | `var(--ud-color-brand)` |
-
 ## Password Indicator
 
 | Token | 默认值 |
@@ -431,6 +422,14 @@ description: 组件级 CSS 变量的公开覆盖面
 | --- | --- |
 | `--ud-scroll-top-size` | `var(--ud-control-height-lg)` |
 | `--ud-scroll-top-icon-size` | `var(--ud-icon-size-sm)` |
+
+## Segmented
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-segmented-height` | `var(--ud-control-height-md)` |
+| `--ud-segmented-padding` | `2px` |
+| `--ud-segmented-radius` | `var(--ud-radius-s)` |
 
 ## Select
 
@@ -526,6 +525,17 @@ description: 组件级 CSS 变量的公开覆盖面
 | `--ud-spin-size` | `24px` |
 | `--ud-spin-color` | `var(--ud-color-brand)` |
 | `--ud-spin-gap` | `4px` |
+
+## Splitter
+
+| Token | 默认值 |
+| --- | --- |
+| `--ud-splitter-bar-size` | `var(--ud-space-4)` |
+| `--ud-splitter-line` | `var(--ud-color-divider)` |
+| `--ud-splitter-line-active` | `var(--ud-color-brand)` |
+| `--ud-splitter-collapse-bg` | `var(--ud-color-bg-surface)` |
+| `--ud-splitter-collapse-border` | `var(--ud-color-border)` |
+| `--ud-splitter-collapse-color` | `var(--ud-color-text-secondary)` |
 
 ## Stepper
 

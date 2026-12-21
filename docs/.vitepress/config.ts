@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { demoPlugin } from './plugins/demo'
 import { nav, sidebar } from './sidebar'
@@ -37,6 +38,10 @@ export default defineConfig({
   vite: {
     resolve: {
       dedupe: ['vue'],
+      alias: {
+        '@universe-ui/vue': fileURLToPath(new URL('../../packages/vue/src/index.ts', import.meta.url)),
+        '@universe-ui/pro': fileURLToPath(new URL('../../packages/pro/src/index.ts', import.meta.url)),
+      },
     },
     ssr: {
       noExternal: ['@universe-ui/vue', '@universe-ui/pro'],

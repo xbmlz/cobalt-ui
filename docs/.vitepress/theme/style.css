@@ -261,7 +261,7 @@ aside.VPSidebar.VPSidebar .curtain {
   background: transparent;
 }
 
-#VPContent .vp-doc th,
+#VPContent .vp-doc th:not(.ud-demo *),
 #VPContent .vp-doc td:not(.ud-demo *) {
   padding: 10px 12px;
   border: 1px solid var(--vp-c-divider);

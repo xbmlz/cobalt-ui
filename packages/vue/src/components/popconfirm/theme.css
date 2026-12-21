@@ -1,0 +1,35 @@
+.ud-popconfirm__body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ud-space-2);
+}
+
+.ud-popconfirm__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--ud-color-warning);
+  font-size: var(--ud-font-size-h4);
+  line-height: var(--ud-line-h4);
+}
+
+.ud-popconfirm__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ud-space-1);
+  min-width: 0;
+}
+
+.ud-popconfirm__title {
+  color: var(--ud-color-text);
+  font-size: var(--ud-font-size-body);
+  font-weight: var(--ud-font-weight-medium);
+  line-height: var(--ud-line-body);
+}
+
+.ud-popconfirm__description {
+  color: var(--ud-color-text-secondary);
+  font-size: var(--ud-font-size-body-sm);
+  line-height: var(--ud-line-body-sm);
+}

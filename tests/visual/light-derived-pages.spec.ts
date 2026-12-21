@@ -22,7 +22,7 @@ const pages = [
   ['mockup', '/components/mockup'],
   ['order-list', '/components/order-list'],
   ['otp-input', '/components/otp-input'],
-  ['panel-splitter', '/components/panel-splitter'],
+  ['splitter', '/components/splitter'],
   ['password-indicator', '/components/password-indicator'],
   ['qr-code', '/components/qr-code'],
   ['rich-text-editor', '/components/rich-text-editor'],

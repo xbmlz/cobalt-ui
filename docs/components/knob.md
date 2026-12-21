@@ -14,6 +14,9 @@ Knob 模拟实体旋钮，支持垂直拖动和键盘调整，可用于音量、
 
 根节点使用 `role="slider"` 并提供 `aria-valuemin`、`aria-valuemax`、`aria-valuenow`。可使用方向键按 `step` 调整，`PageUp` / `PageDown` 调整 10 步，`Home` / `End` 跳到最小 / 最大值。
 
+:::demo knob/a11y 滑块语义与键盘调整
+:::
+
 ## API
 
 ### Knob Attributes

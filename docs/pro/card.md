@@ -31,6 +31,9 @@ ProCard 基于 `Card` 扩展，提供更完整的卡片头部结构和交互能�
 
 `title`、`subtitle`、`avatar` 都有同名插槽，`extra` 插槽显示在头部右侧。传入 `collapsible` 后头部右侧出现折叠按钮，折叠会隐藏卡片主体和页脚，同时触发 `collapse` 事件。
 
+:::demo pro-card/header 标题、副标题、头像插槽与折叠事件
+:::
+
 ## 标签页
 
 通过 `tabs` 声明标签页，配合 `v-model:active-tab` 控制当前标签。内容可以通过 `#tab-{key}` 插槽区分，未提供时回退到默认插槽：
@@ -50,11 +53,17 @@ const tabs = [
 </ProCard>
 ```
 
+:::demo pro-card/tabs 标签页切换、禁用标签与默认插槽回退
+:::
+
 ## 加载与状态
 
 - `loading` 为 `true` 时主体渲染骨架屏，并设置 `aria-busy`。
 - `hoverable`、`clickable`、`selected`、`draggable`、`dragging` 会透传到底层 `Card`。
 - `bordered`、`shadow`、`radius`、`surface`、`padding` 用于调整卡片外观。
+
+:::demo pro-card/loading 加载骨架、交互状态与拖拽状态
+:::
 
 ## API
 

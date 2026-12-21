@@ -1,0 +1,100 @@
+.ud-segmented {
+  --ud-segmented-height: var(--ud-control-height-md);
+  --ud-segmented-padding: 2px;
+  --ud-segmented-radius: var(--ud-radius-s);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: var(--ud-segmented-padding);
+  border-radius: var(--ud-segmented-radius);
+  background: var(--ud-color-fill-secondary);
+  color: var(--ud-color-text-secondary);
+  font-family: var(--ud-font-family);
+  font-size: var(--ud-font-size-body);
+  line-height: var(--ud-line-body);
+}
+
+.ud-segmented--sm {
+  --ud-segmented-height: var(--ud-control-height-sm);
+
+  font-size: var(--ud-font-size-body-sm);
+  line-height: var(--ud-line-body-sm);
+}
+
+.ud-segmented--lg {
+  --ud-segmented-height: var(--ud-control-height-lg);
+}
+
+.ud-segmented--block {
+  display: flex;
+  width: 100%;
+}
+
+.ud-segmented--vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.ud-segmented--block.ud-segmented--vertical {
+  width: 100%;
+}
+
+.ud-segmented__item {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ud-space-1);
+  min-width: 0;
+  height: var(--ud-segmented-height);
+  margin: 0;
+  padding: 0 var(--ud-space-4);
+  border: 0;
+  border-radius: var(--ud-radius-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--ud-motion-duration-fast) var(--ud-motion-ease-default),
+    background var(--ud-motion-duration-fast) var(--ud-motion-ease-default),
+    box-shadow var(--ud-motion-duration-fast) var(--ud-motion-ease-default);
+}
+
+.ud-segmented__item:hover:not(:disabled):not(.is-selected) {
+  color: var(--ud-color-text);
+}
+
+.ud-segmented__item.is-selected {
+  background: var(--ud-color-bg-surface);
+  color: var(--ud-color-text);
+  font-weight: var(--ud-font-weight-medium);
+  box-shadow: var(--ud-shadow-down-s1);
+}
+
+.ud-segmented__item:focus-visible {
+  outline: 2px solid var(--ud-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.ud-segmented__item:disabled {
+  color: var(--ud-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ud-segmented__icon {
+  display: inline-flex;
+  flex: none;
+  font-size: 16px;
+  line-height: 0;
+}
+
+.ud-segmented__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

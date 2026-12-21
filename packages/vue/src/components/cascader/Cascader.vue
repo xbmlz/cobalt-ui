@@ -35,6 +35,7 @@ const {
   label,
   placeholder,
   message,
+  loadData,
 } = defineProps<{
   options: CascaderOption[]
   multiple?: boolean
@@ -50,6 +51,8 @@ const {
   label?: string
   placeholder?: string
   message?: string
+  /** Load children for an option whose `isLeaf` is false and has no children yet. */
+  loadData?: (selectedOptions: CascaderOption[]) => void | Promise<void>
 }>()
 
 const emit = defineEmits<{
@@ -84,6 +87,7 @@ onMounted(() => {
 
 const open = shallowRef(false)
 const activePath = shallowRef<number[]>([])
+const loadingValues = shallowRef<string[]>([])
 const panelStyle = shallowRef<Record<string, string>>({})
 let layer = 0
 
@@ -141,9 +145,32 @@ function isSelectable(option: CascaderOption) {
   return option.selectable !== false
 }
 
+function isExpandable(option: CascaderOption) {
+  return Boolean(option.children?.length) || option.isLeaf === false
+}
+
+function isLoading(option: CascaderOption) {
+  return loadingValues.value.includes(option.value)
+}
+
+async function loadChildren(option: CascaderOption) {
+  if (!loadData || option.isLeaf !== false || option.children?.length || isLoading(option))
+    return
+  const path = findOptionPath(options, option.value)
+  if (!path)
+    return
+  loadingValues.value = [...loadingValues.value, option.value]
+  try {
+    await loadData(path)
+  }
+  finally {
+    loadingValues.value = loadingValues.value.filter(value => value !== option.value)
+  }
+}
+
 /** Base multi-select only lets a leaf be picked; any-level multi adds parent checkboxes. */
 function showCheckbox(option: CascaderOption) {
-  return multiple && (!option.children?.length || changeOnSelect) && isSelectable(option)
+  return multiple && (!isExpandable(option) || changeOnSelect) && isSelectable(option)
 }
 
 function checkOn(option: CascaderOption) {
@@ -267,6 +294,10 @@ function toggleCheck(option: CascaderOption) {
     emit('change', next)
     return
   }
+  if (isExpandable(option)) {
+    void loadChildren(option)
+    return
+  }
   toggleValue(option)
 }
 
@@ -284,6 +315,12 @@ function onOption(option: CascaderOption, index: number, column: number) {
       toggleValue(option)
     return
   }
+  if (isExpandable(option)) {
+    void loadChildren(option)
+    if (changeOnSelect && !multiple && isSelectable(option))
+      toggleValue(option)
+    return
+  }
   // A non-selectable leaf still expands the path but is never written to the model.
   if (!isSelectable(option))
     return
@@ -296,7 +333,7 @@ function onOption(option: CascaderOption, index: number, column: number) {
 function onHover(option: CascaderOption, index: number, column: number) {
   if (multiple || !changeOnSelect || option.disabled || resolvedDisabled.value || resolvedReadonly.value)
     return
-  if (!option.children?.length)
+  if (!isExpandable(option))
     return
   if (activePath.value[column] === index)
     return
@@ -304,6 +341,8 @@ function onHover(option: CascaderOption, index: number, column: number) {
     ...activePath.value.slice(0, column),
     index,
   ]
+  if (!option.children?.length)
+    void loadChildren(option)
   nextTick(place)
 }
 
@@ -435,8 +474,10 @@ function clear(event: MouseEvent) {
             :class="{
               'is-active': activePath[columnIndex] === optionIndex,
               'is-selected': selectedValues.includes(option.value),
+              'is-loading': isLoading(option),
             }"
             :disabled="option.disabled"
+            :aria-busy="isLoading(option) || undefined"
             @click="onOption(option, optionIndex, columnIndex)"
             @pointerenter="onHover(option, optionIndex, columnIndex)"
           >
@@ -458,8 +499,13 @@ function clear(event: MouseEvent) {
               class="ud-cascader__mark"
               :icon="Check"
             />
+            <span
+              v-if="isLoading(option)"
+              class="ud-cascader__spinner"
+              aria-hidden="true"
+            />
             <ParkIcon
-              v-if="option.children?.length"
+              v-else-if="isExpandable(option)"
               class="ud-cascader__next"
               :icon="Right"
             />
