@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { DrawerHeaderSize } from '@cobalt-ui/vue'
+import type { DrawerHeaderSize } from '@ud-ui/vue'
 import { ref } from 'vue'
-import { Button, Drawer } from '@cobalt-ui/vue'
+import { Button, Drawer } from '@ud-ui/vue'
 
 const open = ref(false)
 const headerSize = ref<DrawerHeaderSize>('web')

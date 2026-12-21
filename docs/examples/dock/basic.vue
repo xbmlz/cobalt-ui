@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { DockItem } from '@cobalt-ui/vue'
-import { Dock } from '@cobalt-ui/vue'
+import type { DockItem } from '@ud-ui/vue'
+import { Dock } from '@ud-ui/vue'
 import { AppStore, Home, Message, SettingTwo } from '@icon-park/vue-next'
 import { ref } from 'vue'
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Tab, Tabs } from '@cobalt-ui/vue'
+import { Tab, Tabs } from '@ud-ui/vue'
 
 const medium = ref('1')
 const small = ref('1')

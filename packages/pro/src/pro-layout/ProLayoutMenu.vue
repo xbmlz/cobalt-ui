@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ProLayoutMenuItem } from './types'
-import { Popover } from '@cobalt-ui/vue'
+import { Popover } from '@ud-ui/vue'
 import { computed, ref } from 'vue'
 
 defineOptions({ name: 'ProLayoutMenu' })

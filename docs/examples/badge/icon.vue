@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { SettingTwo } from '@icon-park/vue-next'
-import { Avatar, Badge } from '@cobalt-ui/vue'
+import { Avatar, Badge } from '@ud-ui/vue'
 </script>
 
 <template>

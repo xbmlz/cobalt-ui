@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ConfigProvider, Input, Select } from '@cobalt-ui/vue'
+import { ConfigProvider, Input, Select } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const smallText = ref('')

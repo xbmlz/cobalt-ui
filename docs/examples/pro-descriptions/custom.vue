@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProDescriptionsItem } from '@cobalt-ui/pro'
-import { ProDescriptions } from '@cobalt-ui/pro'
-import { Avatar, Button, Tag } from '@cobalt-ui/vue'
+import type { ProDescriptionsItem } from '@ud-ui/pro'
+import { ProDescriptions } from '@ud-ui/pro'
+import { Avatar, Button, Tag } from '@ud-ui/vue'
 
 const items: ProDescriptionsItem[] = [
   { key: 'name', label: '成员' },

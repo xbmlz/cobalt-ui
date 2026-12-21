@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "paths": {
-      "@cobalt-ui/vue": ["../vue/src/index.ts"]
+      "@ud-ui/vue": ["../vue/src/index.ts"]
     }
   },
   "include": ["src/**/*.ts", "shims-vue.d.ts"],

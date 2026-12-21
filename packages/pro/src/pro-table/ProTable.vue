@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DatePickerValue, SelectOption, TableColumn, TableRow, TableSize } from '@cobalt-ui/vue'
+import type { DatePickerValue, SelectOption, TableColumn, TableRow, TableSize } from '@ud-ui/vue'
 import type {
   ProTableBatchAction,
   ProTableColumn,
@@ -15,7 +15,7 @@ import type {
   ProTableSearchConfig,
   ProTableSearchField,
 } from './types'
-import { Button, Checkbox, DatePicker, Input, InputNumber, Pagination, Popover, Select, Spin, Switch, Table, Tag } from '@cobalt-ui/vue'
+import { Button, Checkbox, DatePicker, Input, InputNumber, Pagination, Popover, Select, Spin, Switch, Table, Tag } from '@ud-ui/vue'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useSlots, useTemplateRef, watch } from 'vue'
 import { normalizeRules, validateEditRules } from './validation'
 

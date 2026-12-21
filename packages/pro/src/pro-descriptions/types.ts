@@ -1,4 +1,4 @@
-import type { TagColor } from '@cobalt-ui/vue'
+import type { TagColor } from '@ud-ui/vue'
 
 export type ProDescriptionsValueType = 'text' | 'money' | 'date' | 'boolean' | 'tag'
 

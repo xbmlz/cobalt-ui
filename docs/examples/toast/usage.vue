@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, toast } from '@cobalt-ui/vue'
+import { Button, toast } from '@ud-ui/vue'
 
 function save() {
   toast.success('更改已保存。')

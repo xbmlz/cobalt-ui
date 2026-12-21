@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Dialog } from '@cobalt-ui/vue'
+import { Button, Dialog } from '@ud-ui/vue'
 
 const open = ref(false)
 </script>

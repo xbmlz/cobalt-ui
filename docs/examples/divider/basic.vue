@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Divider } from '@cobalt-ui/vue'
+import { Divider } from '@ud-ui/vue'
 </script>
 
 <template>

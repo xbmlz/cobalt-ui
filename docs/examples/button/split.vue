@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DropdownItem, SplitButton } from '@cobalt-ui/vue'
+import { DropdownItem, SplitButton } from '@ud-ui/vue'
 
 function onSelect(command: string | undefined) {
   console.log('select', command)

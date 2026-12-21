@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Knob } from '@cobalt-ui/vue'
+import { Knob } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const volume = ref(40)

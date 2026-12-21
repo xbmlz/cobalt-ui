@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { SettingTwo } from '@icon-park/vue-next'
-import { Select, Tooltip } from '@cobalt-ui/vue'
+import { Select, Tooltip } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const value = ref<string | null>(null)

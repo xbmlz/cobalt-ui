@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { NavMenuItem } from '@cobalt-ui/vue'
-import { Button, NavigationMenu } from '@cobalt-ui/vue'
+import type { NavMenuItem } from '@ud-ui/vue'
+import { Button, NavigationMenu } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const items: NavMenuItem[] = [

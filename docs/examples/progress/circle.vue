@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Progress } from '@cobalt-ui/vue'
+import { Progress } from '@ud-ui/vue'
 
 const PERCENTS = [0, 25, 60, 100] as const
 </script>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProLayoutMenuItem } from '@cobalt-ui/pro'
-import { ProLayout } from '@cobalt-ui/pro'
-import { Avatar } from '@cobalt-ui/vue'
+import type { ProLayoutMenuItem } from '@ud-ui/pro'
+import { ProLayout } from '@ud-ui/pro'
+import { Avatar } from '@ud-ui/vue'
 import { computed, ref } from 'vue'
 
 const menuItems: ProLayoutMenuItem[] = [

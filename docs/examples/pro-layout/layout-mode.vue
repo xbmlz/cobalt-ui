@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProLayoutMenuItem, ProLayoutMode } from '@cobalt-ui/pro'
-import { ProLayout } from '@cobalt-ui/pro'
-import { Button } from '@cobalt-ui/vue'
+import type { ProLayoutMenuItem, ProLayoutMode } from '@ud-ui/pro'
+import { ProLayout } from '@ud-ui/pro'
+import { Button } from '@ud-ui/vue'
 import { computed, ref } from 'vue'
 
 const menuItems: ProLayoutMenuItem[] = [

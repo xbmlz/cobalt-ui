@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { InputChars } from '@cobalt-ui/vue'
+import { InputChars } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const code = ref('')

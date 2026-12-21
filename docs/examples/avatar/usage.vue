@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { AvatarColor } from '@cobalt-ui/vue'
-import { Avatar } from '@cobalt-ui/vue'
+import type { AvatarColor } from '@ud-ui/vue'
+import { Avatar } from '@ud-ui/vue'
 
 const people: { name: string, role: string, color: AvatarColor }[] = [
   { name: '林七七', role: '产品设计', color: 'blue' },

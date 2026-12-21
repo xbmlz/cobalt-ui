@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { CascaderOption } from '@cobalt-ui/vue'
-import { Cascader } from '@cobalt-ui/vue'
+import type { CascaderOption } from '@ud-ui/vue'
+import { Cascader } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const options: CascaderOption[] = [

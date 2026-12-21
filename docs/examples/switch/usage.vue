@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Switch } from '@cobalt-ui/vue'
+import { Switch } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const notify = ref(true)

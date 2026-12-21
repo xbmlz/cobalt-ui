@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ProFormField } from '@cobalt-ui/pro'
-import { ProForm } from '@cobalt-ui/pro'
+import type { ProFormField } from '@ud-ui/pro'
+import { ProForm } from '@ud-ui/pro'
 import { reactive, ref } from 'vue'
 
 const model = reactive<Record<string, unknown>>({

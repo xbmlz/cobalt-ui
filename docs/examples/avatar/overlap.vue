@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, AvatarGroup } from '@cobalt-ui/vue'
+import { Avatar, AvatarGroup } from '@ud-ui/vue'
 
 const people = [
   { name: '林七七', color: 'blue' as const },

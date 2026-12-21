@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Select } from '@cobalt-ui/vue'
+import { Select } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const value = ref<string | null>('design')

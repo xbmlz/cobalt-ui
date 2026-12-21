@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Steps, StepsItem, Timeline, TimelineItem } from '@cobalt-ui/vue'
+import { Steps, StepsItem, Timeline, TimelineItem } from '@ud-ui/vue'
 </script>
 
 <template>

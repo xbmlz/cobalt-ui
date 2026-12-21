@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { BreadcrumbItem } from '@cobalt-ui/vue'
-import { Breadcrumb } from '@cobalt-ui/vue'
+import type { BreadcrumbItem } from '@ud-ui/vue'
+import { Breadcrumb } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const items: BreadcrumbItem[] = [

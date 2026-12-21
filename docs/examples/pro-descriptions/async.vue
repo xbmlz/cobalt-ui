@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProDescriptionsItem, ProDescriptionsRequest } from '@cobalt-ui/pro'
-import { ProDescriptions } from '@cobalt-ui/pro'
-import { Button } from '@cobalt-ui/vue'
+import type { ProDescriptionsItem, ProDescriptionsRequest } from '@ud-ui/pro'
+import { ProDescriptions } from '@ud-ui/pro'
+import { Button } from '@ud-ui/vue'
 import { reactive, ref } from 'vue'
 
 const params = reactive({

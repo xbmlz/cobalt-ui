@@ -4,7 +4,7 @@ import {
   TypographyParagraph,
   TypographyText,
   TypographyTitle,
-} from '@cobalt-ui/vue'
+} from '@ud-ui/vue'
 </script>
 
 <template>

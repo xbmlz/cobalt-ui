@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Cascader } from '@cobalt-ui/vue'
+import { Cascader } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 // 省份与城市只用来分组，最终结果只能是区：两者都标记为不可选。

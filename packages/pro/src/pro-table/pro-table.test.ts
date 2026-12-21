@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import type { TableRow } from '@cobalt-ui/vue'
+import type { TableRow } from '@ud-ui/vue'
 import type { ProTableBatchAction, ProTableColumn, ProTableRequest, ProTableResponse, ProTableSaveHandler, ProTableSearchField } from './types'
-import { Table } from '@cobalt-ui/vue'
+import { Table } from '@ud-ui/vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'

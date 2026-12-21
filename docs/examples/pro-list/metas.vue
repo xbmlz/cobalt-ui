@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ProListMetas } from '@cobalt-ui/pro'
-import { ProList } from '@cobalt-ui/pro'
+import type { ProListMetas } from '@ud-ui/pro'
+import { ProList } from '@ud-ui/pro'
 
 const metas: ProListMetas = {
   title: item => `${String(item.name)} · ${String(item.code)}`,

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { InputArea } from '@cobalt-ui/vue'
+import { InputArea } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const text = ref('说明这段改动的目的。')

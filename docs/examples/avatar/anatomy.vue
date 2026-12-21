@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, Skeleton } from '@cobalt-ui/vue'
+import { Avatar, Skeleton } from '@ud-ui/vue'
 
 const imageSrc = '/avatar-sample.png'
 </script>

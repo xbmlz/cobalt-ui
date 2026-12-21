@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Checkbox, CheckboxGroup } from '@cobalt-ui/vue'
+import { Checkbox, CheckboxGroup } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const vertical = ref<(number | string)[]>(['design'])

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { FormRules } from '@cobalt-ui/vue'
-import { Button, Form, FormItem, Input } from '@cobalt-ui/vue'
+import type { FormRules } from '@ud-ui/vue'
+import { Button, Form, FormItem, Input } from '@ud-ui/vue'
 import { reactive } from 'vue'
 
 const rules: FormRules = {

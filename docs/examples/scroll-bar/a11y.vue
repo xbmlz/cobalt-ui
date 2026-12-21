@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, ScrollBar } from '@cobalt-ui/vue'
+import { Button, ScrollBar } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const items = Array.from({ length: 8 }, (_, index) => `可聚焦条目 ${index + 1}`)

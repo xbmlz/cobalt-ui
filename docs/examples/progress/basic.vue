@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Progress, Slider } from '@cobalt-ui/vue'
+import { Progress, Slider } from '@ud-ui/vue'
 
 const value = ref(60)
 </script>

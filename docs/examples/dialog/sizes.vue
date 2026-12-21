@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { DialogSize } from '@cobalt-ui/vue'
+import type { DialogSize } from '@ud-ui/vue'
 import { ref } from 'vue'
-import { Button, Dialog } from '@cobalt-ui/vue'
+import { Button, Dialog } from '@ud-ui/vue'
 
 const SIZES: { size: DialogSize, label: string, width: number }[] = [
   { size: 'sm', label: '小尺寸', width: 420 },

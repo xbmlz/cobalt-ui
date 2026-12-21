@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DropdownItem, MenuButton } from '@cobalt-ui/vue'
+import { DropdownItem, MenuButton } from '@ud-ui/vue'
 
 function onSelect(command: string | undefined) {
   console.log('select', command)

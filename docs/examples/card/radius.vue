@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { CardRadius } from '@cobalt-ui/vue'
-import { Card } from '@cobalt-ui/vue'
+import type { CardRadius } from '@ud-ui/vue'
+import { Card } from '@ud-ui/vue'
 
 const items: Array<{ radius: CardRadius, name: string, size: string, hint: string }> = [
   { radius: 'xs', name: '4 px', size: '列表卡片', hint: '高度在 48 px 以内的短卡片。' },

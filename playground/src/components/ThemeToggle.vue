@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ThemeMode } from '@cobalt-ui/vue'
-import { useTheme } from '@cobalt-ui/vue'
+import type { ThemeMode } from '@ud-ui/vue'
+import { useTheme } from '@ud-ui/vue'
 
 const { mode, setMode } = useTheme()
 

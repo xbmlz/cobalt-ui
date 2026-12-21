@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Placeholder } from '@cobalt-ui/vue'
+import { Placeholder } from '@ud-ui/vue'
 
 const SIZES = [24, 36, 48, 64] as const
 </script>

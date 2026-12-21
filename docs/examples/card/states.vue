@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Card } from '@cobalt-ui/vue'
+import { Card } from '@ud-ui/vue'
 </script>
 
 <template>

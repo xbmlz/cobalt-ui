@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Collapse, CollapseItem } from '@cobalt-ui/vue'
+import { Collapse, CollapseItem } from '@ud-ui/vue'
 
 const left = ref<Array<string | number>>([])
 const right = ref<Array<string | number>>([])

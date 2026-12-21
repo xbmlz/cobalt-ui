@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { DialogCloseReason } from '@cobalt-ui/vue'
-import { Button, Dialog, Switch } from '@cobalt-ui/vue'
+import type { DialogCloseReason } from '@ud-ui/vue'
+import { Button, Dialog, Switch } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const REASONS: Record<DialogCloseReason, string> = {

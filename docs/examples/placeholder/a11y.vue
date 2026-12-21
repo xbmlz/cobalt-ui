@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Placeholder } from '@cobalt-ui/vue'
+import { Button, Placeholder } from '@ud-ui/vue'
 </script>
 
 <template>

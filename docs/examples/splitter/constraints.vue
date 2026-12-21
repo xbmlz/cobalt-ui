@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Splitter, SplitterPanel } from '@cobalt-ui/vue'
+import { Splitter, SplitterPanel } from '@ud-ui/vue'
 </script>
 
 <template>

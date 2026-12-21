@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Slider } from '@cobalt-ui/vue'
+import { Slider } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const value = ref<[number, number]>([20, 60])

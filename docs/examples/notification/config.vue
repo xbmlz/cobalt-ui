@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { NotificationHandle } from '@cobalt-ui/vue'
-import { Button, notification } from '@cobalt-ui/vue'
+import type { NotificationHandle } from '@ud-ui/vue'
+import { Button, notification } from '@ud-ui/vue'
 import { onBeforeUnmount, ref } from 'vue'
 
 const stage = ref<HTMLElement | null>(null)

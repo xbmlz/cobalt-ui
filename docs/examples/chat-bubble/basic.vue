@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChatBubble } from '@cobalt-ui/vue'
+import { ChatBubble } from '@ud-ui/vue'
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SelectButton } from '@cobalt-ui/vue'
+import { SelectButton } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const view = ref('week')

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ProCardTab } from '@cobalt-ui/pro'
-import { ProCard } from '@cobalt-ui/pro'
+import type { ProCardTab } from '@ud-ui/pro'
+import { ProCard } from '@ud-ui/pro'
 import { ref } from 'vue'
 
 const tabs: ProCardTab[] = [

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Input, Switch } from '@cobalt-ui/vue'
+import { Button, Input, Switch } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const autoSave = ref(true)

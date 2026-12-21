@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { OtpInput } from '@cobalt-ui/vue'
+import { OtpInput } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const code = ref('')

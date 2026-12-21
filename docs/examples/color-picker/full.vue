@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ColorPicker } from '@cobalt-ui/vue'
+import { ColorPicker } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const color = ref('#3270ff')

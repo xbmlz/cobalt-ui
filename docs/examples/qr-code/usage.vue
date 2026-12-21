@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { QrCode } from '@cobalt-ui/vue'
+import { QrCode } from '@ud-ui/vue'
 </script>
 
 <template>
   <div class="qr-usage">
     <div class="qr-usage__item">
       <QrCode
-        value="https://example.com/cobalt-ui"
+        value="https://example.com/ud-ui"
         :size="140"
         :margin="2"
-        label="Cobalt UI 文档二维码"
+        label="UD UI 文档二维码"
       />
       <span class="qr-usage__label">margin 为 2 个模块静区</span>
     </div>

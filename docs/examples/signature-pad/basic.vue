@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SignaturePad } from '@cobalt-ui/vue'
+import { SignaturePad } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const signature = ref('')

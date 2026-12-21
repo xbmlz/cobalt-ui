@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ProSkeleton } from '@cobalt-ui/pro'
+import { ProSkeleton } from '@ud-ui/pro'
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Form, FormItem, FormList, Input } from '@cobalt-ui/vue'
+import { Button, Form, FormItem, FormList, Input } from '@ud-ui/vue'
 import { reactive } from 'vue'
 
 const form = reactive({

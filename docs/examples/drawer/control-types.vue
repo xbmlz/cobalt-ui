@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Drawer } from '@cobalt-ui/vue'
+import { Button, Drawer } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const modalOpen = ref(false)

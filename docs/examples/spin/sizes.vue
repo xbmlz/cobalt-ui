@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Spin } from '@cobalt-ui/vue'
+import { Spin } from '@ud-ui/vue'
 
 const SIZES = [
   { size: 'md', label: 'md · 24px' },

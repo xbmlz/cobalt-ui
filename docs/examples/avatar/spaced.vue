@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar } from '@cobalt-ui/vue'
+import { Avatar } from '@ud-ui/vue'
 
 const people = ['林七七', '王芳', '陈晨', '赵一', '李雷']
 </script>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { UploadFile } from '@cobalt-ui/vue'
-import { Upload } from '@cobalt-ui/vue'
+import type { UploadFile } from '@ud-ui/vue'
+import { Upload } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const files = ref<UploadFile[]>([])

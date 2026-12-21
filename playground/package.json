@@ -1,5 +1,5 @@
 {
-  "name": "@cobalt-ui/playground",
+  "name": "@ud-ui/playground",
   "type": "module",
   "version": "0.0.0",
   "private": true,
@@ -7,9 +7,9 @@
     "dev": "vite"
   },
   "dependencies": {
-    "@cobalt-ui/tokens": "workspace:*",
-    "@cobalt-ui/vue": "workspace:*",
     "@icon-park/vue-next": "1.4.2",
+    "@ud-ui/tokens": "workspace:*",
+    "@ud-ui/vue": "workspace:*",
     "@vue/repl": "4.7.2",
     "vue": "3.6.0-rc.20"
   },

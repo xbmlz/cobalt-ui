@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useTheme } from '@cobalt-ui/vue'
+import { useTheme } from '@ud-ui/vue'
 import { Repl } from '@vue/repl'
 import Monaco from '@vue/repl/monaco-editor'
 import { computed, ref, useTemplateRef, watchEffect } from 'vue'
@@ -74,8 +74,8 @@ function reset() {
       <div class="repl-header__brand">
         <span class="repl-header__mark">U</span>
         <div>
-          <strong>Cobalt UI Playground</strong>
-          <small>Vue SFC REPL · @cobalt-ui/vue</small>
+          <strong>UD UI Playground</strong>
+          <small>Vue SFC REPL · @ud-ui/vue</small>
         </div>
       </div>
       <div class="repl-header__actions">

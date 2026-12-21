@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tag, Table } from '@cobalt-ui/vue'
+import { Tag, Table } from '@ud-ui/vue'
 
 const columns = [
   { key: 'name', label: '姓名', minWidth: 120 },

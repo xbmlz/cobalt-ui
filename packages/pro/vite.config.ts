@@ -20,7 +20,7 @@ export default defineConfig({
     rollupOptions: {
       external: [
         'vue',
-        '@cobalt-ui/vue',
+        '@ud-ui/vue',
       ],
     },
   },

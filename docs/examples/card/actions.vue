@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Card } from '@cobalt-ui/vue'
+import { Button, Card } from '@ud-ui/vue'
 import { Check, Close } from '@icon-park/vue-next'
 import { ref } from 'vue'
 

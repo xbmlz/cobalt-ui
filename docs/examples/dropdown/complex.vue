@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Copy, Delete, Edit, Share } from '@icon-park/vue-next'
-import { Button, Dropdown, DropdownItem } from '@cobalt-ui/vue'
+import { Button, Dropdown, DropdownItem } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const view = ref('list')

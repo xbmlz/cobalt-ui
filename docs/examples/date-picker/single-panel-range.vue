@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DatePicker } from '@cobalt-ui/vue'
+import { DatePicker } from '@ud-ui/vue'
 import { computed, ref } from 'vue'
 
 const start = ref('2026/12/01')

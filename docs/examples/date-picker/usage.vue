@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DatePicker } from '@cobalt-ui/vue'
+import { DatePicker } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const date = ref<string | null>('2022/09/28')

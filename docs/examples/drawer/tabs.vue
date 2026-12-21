@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Drawer, Tab, Tabs } from '@cobalt-ui/vue'
+import { Button, Drawer, Tab, Tabs } from '@ud-ui/vue'
 
 const open = ref(false)
 const tab = ref('overview')

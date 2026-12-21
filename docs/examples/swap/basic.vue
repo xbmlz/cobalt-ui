@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Swap } from '@cobalt-ui/vue'
+import { Swap } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const showingOn = ref(false)

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Statistic } from '@cobalt-ui/vue'
+import { Statistic } from '@ud-ui/vue'
 </script>
 
 <template>

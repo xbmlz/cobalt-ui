@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, Button, Drawer, Tag } from '@cobalt-ui/vue'
+import { Avatar, Button, Drawer, Tag } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const open = ref(false)

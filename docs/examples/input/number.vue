@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { InputNumber } from '@cobalt-ui/vue'
+import { InputNumber } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const count = ref(4)

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Progress } from '@cobalt-ui/vue'
+import { Progress } from '@ud-ui/vue'
 
 const HEIGHTS = [4, 8, 12] as const
 </script>

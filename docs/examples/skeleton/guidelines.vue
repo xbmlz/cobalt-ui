@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, Button, Skeleton, Spin } from '@cobalt-ui/vue'
+import { Avatar, Button, Skeleton, Spin } from '@ud-ui/vue'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 interface FeedItem {

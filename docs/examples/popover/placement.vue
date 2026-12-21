@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { PopoverPlacement } from '@cobalt-ui/vue'
-import { Button, Popover } from '@cobalt-ui/vue'
+import type { PopoverPlacement } from '@ud-ui/vue'
+import { Button, Popover } from '@ud-ui/vue'
 
 const placements: PopoverPlacement[] = ['top', 'bottom', 'left', 'right']
 </script>

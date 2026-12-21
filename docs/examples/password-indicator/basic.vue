@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Input, PasswordIndicator } from '@cobalt-ui/vue'
+import { Input, PasswordIndicator } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const password = ref('Universe1!')

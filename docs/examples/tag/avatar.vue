@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tag } from '@cobalt-ui/vue'
+import { Tag } from '@ud-ui/vue'
 
 const src = '/avatar-sample.png'
 const states = [

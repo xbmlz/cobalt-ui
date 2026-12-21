@@ -1,4 +1,4 @@
-import type { ButtonType, DatePickerType, FormRule, SelectOption, TableColumn, TableRow, TagColor } from '@cobalt-ui/vue'
+import type { ButtonType, DatePickerType, FormRule, SelectOption, TableColumn, TableRow, TagColor } from '@ud-ui/vue'
 
 export type ProTableValueType = 'text' | 'money' | 'date' | 'boolean' | 'tag'
 

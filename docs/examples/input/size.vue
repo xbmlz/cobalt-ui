@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Input } from '@cobalt-ui/vue'
+import { Input } from '@ud-ui/vue'
 import { ref } from 'vue'
 
 const sizes = ['sm', 'md', 'lg'] as const
