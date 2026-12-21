@@ -17,7 +17,7 @@ Cobalt UI 是飞书 Universe Design 的 Vue 组件库。组件的尺寸、间距
 
 - 组件是普通单文件组件：`<script setup lang="ts">`、`defineModel`、具名插槽和 provide/inject。
 - 同一套组件既可用于常规 Vue 应用，也可通过 `vaporInteropPlugin` 运行在 Vapor 应用中。
-- Vue 当前钉在 `3.6.0-rc.14`，在 3.6 正式版发布前不要把这些包作为依赖对外发布。
+- Vue 当前钉在 `3.6.0-rc.20`，在 3.6 正式版发布前不要把这些包作为依赖对外发布。
 
 ## 下一步
 

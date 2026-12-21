@@ -38,7 +38,7 @@ Visual specification: `design`. Implemented colours and metrics:
   do not set Vite `features.vapor`: that forces every script-setup SFC,
   including this library, into Vapor mode. A normal app uses `createApp`. A
   Vapor app calls `app.use(vaporInteropPlugin)` before mount so it can render
-  these components. Vue stays on `3.6.0-rc.14` for that interop. Do not use
+  these components. Vue stays on `3.6.0-rc.20` for that interop. Do not use
   Reka `as` / `as-child`.
 - No Sass or Less. Tokens are three layers: primitive and semantic variables in
   `packages/tokens`, component variables in that component's `theme.css`.
@@ -55,7 +55,7 @@ Visual specification: `design`. Implemented colours and metrics:
 - Browser listeners use `@vueuse/core`'s `useEventListener` with a window ref
   (`shallowRef<Window | null>(null)` filled in `onMounted`), never `window`
   directly in setup: reading `window` during setup breaks SSR.
-- Vue is pinned to `3.6.0-rc.14` for Vapor interop. Do not publish these
+- Vue is pinned to `3.6.0-rc.20` for Vapor interop. Do not publish these
   packages as a dependency until `3.6.0` is stable.
 - Keep comments sparse. A comment that records a measured or inferred value says so.
 - Deferred work goes in `TODO.md` at the repository root. Add to it whenever a component ships with gaps.

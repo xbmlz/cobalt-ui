@@ -33,7 +33,7 @@ import { Button } from '@cobalt-ui/vue'
 ```
 
 :::warning 暂未发布
-`@cobalt-ui/vue` 与 `@cobalt-ui/tokens` 目前是私有工作区包，还没有发布到 npm。Vue 钉在 `3.6.0-rc.14` 是为了验证 Vapor interop，在 `3.6.0` 稳定前不要把它们作为外部依赖分发。
+`@cobalt-ui/vue` 与 `@cobalt-ui/tokens` 目前是私有工作区包，还没有发布到 npm。Vue 钉在 `3.6.0-rc.20` 是为了验证 Vapor interop，在 `3.6.0` 稳定前不要把它们作为外部依赖分发。
 :::
 
 ## 设计变量

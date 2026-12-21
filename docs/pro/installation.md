@@ -7,7 +7,7 @@ description: 安装 @cobalt-ui/pro 并在 Vue 应用中使用 Pro 组件。
 
 ## 环境要求
 
-- Vue `3.6.0-rc.14`（与 `@cobalt-ui/vue` 的 peer 依赖保持一致）
+- Vue `3.6.0-rc.20`（与 `@cobalt-ui/vue` 的 peer 依赖保持一致）
 - `@cobalt-ui/vue`
 - 项目支持 ESM 与 TypeScript
 
