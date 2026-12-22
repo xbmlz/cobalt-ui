@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ProCard } from '@ud-ui/pro'
-import { Button, Tag } from '@ud-ui/vue'
+import { ProCard } from '@cove-ui/pro'
+import { Button, Tag } from '@cove-ui/vue'
 </script>
 
 <template>

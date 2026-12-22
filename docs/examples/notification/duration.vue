@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, notification } from '@ud-ui/vue'
+import { Button, notification } from '@cove-ui/vue'
 
 function auto() {
   notification.info('默认 4 秒后自动关闭，悬停时暂停计时。')

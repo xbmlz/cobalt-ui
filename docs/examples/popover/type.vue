@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Popover } from '@ud-ui/vue'
+import { Button, Popover } from '@cove-ui/vue'
 
 const items = [
   { type: 'info' as const, label: 'Info', title: '普通提示' },

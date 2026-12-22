@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProTableColumn, ProTableSearchField } from '@ud-ui/pro'
-import type { TableRow } from '@ud-ui/vue'
-import { ProTable } from '@ud-ui/pro'
+import type { ProTableColumn, ProTableSearchField } from '@cove-ui/pro'
+import type { TableRow } from '@cove-ui/vue'
+import { ProTable } from '@cove-ui/pro'
 
 const departments = ['设计', '研发', '市场']
 const roles = ['产品设计师', '前端工程师', '数据分析师', '项目经理']

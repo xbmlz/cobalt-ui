@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Input, InputAddon } from '@ud-ui/vue'
+import { Input, InputAddon } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const domain = ref('universe')

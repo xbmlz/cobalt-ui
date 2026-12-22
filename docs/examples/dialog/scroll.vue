@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Dialog } from '@ud-ui/vue'
+import { Button, Dialog } from '@cove-ui/vue'
 
 const open = ref(false)
 
 const PARAGRAPHS = [
-  '本服务条款适用于你使用 UD UI 的全部功能。使用前请完整阅读，确认后再继续。',
+  '本服务条款适用于你使用 Cove UI 的全部功能。使用前请完整阅读，确认后再继续。',
   '账号与数据：你对自己账号下的内容负责，并应妥善保管登录凭证。',
   '内容规范：不得上传违法、侵权或危害他人安全的内容。',
   '服务变更：功能可能随版本迭代调整，重要变更会提前通知。',

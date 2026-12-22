@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Spin } from '@ud-ui/vue'
+import { Button, Spin } from '@cove-ui/vue'
 
 const spinning = ref(false)
 

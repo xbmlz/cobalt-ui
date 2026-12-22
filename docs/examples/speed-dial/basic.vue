@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { SpeedDialItem } from '@ud-ui/vue'
-import { SpeedDial } from '@ud-ui/vue'
+import type { SpeedDialItem } from '@cove-ui/vue'
+import { SpeedDial } from '@cove-ui/vue'
 import { Copy, Delete, Share } from '@icon-park/vue-next'
 import { ref } from 'vue'
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Skeleton } from '@ud-ui/vue'
+import { Skeleton } from '@cove-ui/vue'
 </script>
 
 <template>

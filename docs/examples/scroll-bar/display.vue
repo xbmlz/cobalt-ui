@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollBar } from '@ud-ui/vue'
+import { ScrollBar } from '@cove-ui/vue'
 
 const shortRows = ['只有两条内容', '不会出现滚动条']
 const manyRows = Array.from({ length: 12 }, (_, index) => `列表内容 ${index + 1}`)

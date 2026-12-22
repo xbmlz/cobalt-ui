@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { TourStep } from '@ud-ui/vue'
-import { Button, Tour } from '@ud-ui/vue'
+import type { TourStep } from '@cove-ui/vue'
+import { Button, Tour } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const open = ref(false)

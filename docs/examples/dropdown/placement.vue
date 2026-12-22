@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { DropdownPlacement } from '@ud-ui/vue'
-import { Button, Dropdown, DropdownItem } from '@ud-ui/vue'
+import type { DropdownPlacement } from '@cove-ui/vue'
+import { Button, Dropdown, DropdownItem } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const placements: { placement: DropdownPlacement, label: string }[] = [

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Timeline, TimelineItem } from '@ud-ui/vue'
+import { Timeline, TimelineItem } from '@cove-ui/vue'
 </script>
 
 <template>
@@ -9,7 +9,7 @@ import { Timeline, TimelineItem } from '@ud-ui/vue'
       time="今天 16:28"
       status="finish"
     >
-      由「Universe」改为「UD UI」
+      由「Universe」改为「Cove UI」
     </TimelineItem>
     <TimelineItem
       title="添加了协作者"

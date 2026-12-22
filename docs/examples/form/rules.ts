@@ -1,4 +1,4 @@
-import type { FormRules } from '@ud-ui/vue'
+import type { FormRules } from '@cove-ui/vue'
 
 export const departments = [
   { value: 'design', label: '设计部' },

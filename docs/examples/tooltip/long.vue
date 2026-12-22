@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Tooltip } from '@ud-ui/vue'
+import { Button, Tooltip } from '@cove-ui/vue'
 
 const longText = '容器宽度跟随文本增加，最大宽度不超过 320px。超出后换行，高度随文本增加。极端场景（日历详情、弹窗详情）才允许放到 400px。'
 </script>

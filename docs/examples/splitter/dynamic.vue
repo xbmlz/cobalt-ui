@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Splitter, SplitterPanel } from '@ud-ui/vue'
+import { Button, Splitter, SplitterPanel } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 interface DynamicPanel {

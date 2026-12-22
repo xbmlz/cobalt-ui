@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Pagination } from '@ud-ui/vue'
+import { Pagination } from '@cove-ui/vue'
 </script>
 
 <template>

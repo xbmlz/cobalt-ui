@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Rate } from '@ud-ui/vue'
+import { Rate } from '@cove-ui/vue'
 import { Heart, ThumbsUp } from '@icon-park/vue-next'
 import { ref } from 'vue'
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProLayoutMenuItem } from '@ud-ui/pro'
-import { ProLayout } from '@ud-ui/pro'
-import { Avatar, Tag } from '@ud-ui/vue'
+import type { ProLayoutMenuItem } from '@cove-ui/pro'
+import { ProLayout } from '@cove-ui/pro'
+import { Avatar, Tag } from '@cove-ui/vue'
 import { computed, ref } from 'vue'
 
 const menuItems: ProLayoutMenuItem[] = [
@@ -62,7 +62,7 @@ const pageTitle = computed(() => findLabel(menuItems, selectedKey.value) ?? '工
         <p>当前选中项：{{ selectedKey }}</p>
       </div>
       <template #footer>
-        UD UI ProLayout
+        Cove UI ProLayout
       </template>
     </ProLayout>
   </div>

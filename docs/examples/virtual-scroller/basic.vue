@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { VirtualScroller } from '@ud-ui/vue'
+import { VirtualScroller } from '@cove-ui/vue'
 
 const items = Array.from({ length: 200 }, (_, index) => `条目 ${index + 1}`)
 </script>

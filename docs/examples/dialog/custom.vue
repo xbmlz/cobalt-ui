@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Checkbox, Dialog, Radio, RadioGroup } from '@ud-ui/vue'
+import { Button, Checkbox, Dialog, Radio, RadioGroup } from '@cove-ui/vue'
 
 const open = ref(false)
 const visibility = ref('team')

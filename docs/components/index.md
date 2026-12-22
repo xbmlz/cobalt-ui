@@ -1,6 +1,6 @@
 ---
 title: 组件
-description: 按飞书 Universe Design 规范实现的 UD UI 组件。
+description: 按飞书 Universe Design 规范实现的 Cove UI 组件。
 ---
 
 # 组件总览

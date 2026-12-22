@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, toast } from '@ud-ui/vue'
+import { Button, toast } from '@cove-ui/vue'
 
 function notifyInfo() {
   toast.info('网络连接正常。')

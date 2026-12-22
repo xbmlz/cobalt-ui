@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ToggleButton } from '@ud-ui/vue'
+import { ToggleButton } from '@cove-ui/vue'
 import { Star } from '@icon-park/vue-next'
 import { ref } from 'vue'
 

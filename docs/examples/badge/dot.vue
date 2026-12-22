@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar, Badge } from '@ud-ui/vue'
+import { Avatar, Badge } from '@cove-ui/vue'
 
 const sizes = ['sm', 'md', 'lg'] as const
 </script>

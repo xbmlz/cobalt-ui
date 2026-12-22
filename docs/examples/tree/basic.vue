@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tree } from '@ud-ui/vue'
+import { Tree } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const selected = ref(['guide'])

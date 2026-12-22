@@ -1,6 +1,6 @@
 ---
 title: 安装
-description: 在当前仓库或 Vue 3 项目中接入 UD UI。
+description: 在当前仓库或 Vue 3 项目中接入 Cove UI。
 ---
 
 # 安装
@@ -20,11 +20,11 @@ pnpm docs:dev
 
 ## 使用组件
 
-组件从 `@ud-ui/vue` 导出：
+组件从 `@cove-ui/vue` 导出：
 
 ```vue
 <script setup lang="ts">
-import { Button } from '@ud-ui/vue'
+import { Button } from '@cove-ui/vue'
 </script>
 
 <template>
@@ -33,15 +33,15 @@ import { Button } from '@ud-ui/vue'
 ```
 
 :::warning 暂未发布
-`@ud-ui/vue` 与 `@ud-ui/tokens` 目前是私有工作区包，还没有发布到 npm。Vue 钉在 `3.6.0-rc.20` 是为了验证 Vapor interop，在 `3.6.0` 稳定前不要把它们作为外部依赖分发。
+`@cove-ui/vue` 与 `@cove-ui/tokens` 目前是私有工作区包，还没有发布到 npm。Vue 钉在 `3.6.0-rc.20` 是为了验证 Vapor interop，在 `3.6.0` 稳定前不要把它们作为外部依赖分发。
 :::
 
 ## 设计变量
 
-颜色、圆角、阴影和字体来自 `@ud-ui/tokens`。在应用入口引入一次：
+颜色、圆角、阴影和字体来自 `@cove-ui/tokens`。在应用入口引入一次：
 
 ```css
-@import "@ud-ui/tokens";
+@import "@cove-ui/tokens";
 ```
 
 组件自身的主题变量位于各组件目录的 `theme.css`，由组件模块一并引入，不需要额外配置构建工具。
@@ -53,7 +53,7 @@ import { Button } from '@ud-ui/vue'
 ```ts
 import { createVaporApp, vaporInteropPlugin } from 'vue'
 import App from './App.vue'
-import '@ud-ui/tokens'
+import '@cove-ui/tokens'
 
 createVaporApp(App).use(vaporInteropPlugin).mount('#app')
 ```

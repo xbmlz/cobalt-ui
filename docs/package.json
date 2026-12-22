@@ -1,5 +1,5 @@
 {
-  "name": "@ud-ui/docs",
+  "name": "@cove-ui/docs",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,9 +8,9 @@
     "preview": "vitepress preview ."
   },
   "dependencies": {
-    "@ud-ui/pro": "workspace:*",
-    "@ud-ui/tokens": "workspace:*",
-    "@ud-ui/vue": "workspace:*",
+    "@cove-ui/pro": "workspace:*",
+    "@cove-ui/tokens": "workspace:*",
+    "@cove-ui/vue": "workspace:*",
     "@icon-park/vue-next": "1.4.2",
     "markdown-it-container": "^4.0.0",
     "shiki": "^2.1.0",

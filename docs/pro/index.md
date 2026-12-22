@@ -1,30 +1,30 @@
 ---
 title: Pro 组件
-description: 面向业务场景的 UD UI Pro 高级组件。
+description: 面向业务场景的 Cove UI Pro 高级组件。
 ---
 
 # Pro 组件
 
-UD UI Pro 是在基础组件之上封装的高阶业务组件，独立维护在 `@ud-ui/pro` 包中。它复用 `@ud-ui/vue` 的视觉 Token 与基础能力，面向表格、表单、详情、布局和列表等中后台业务场景。
+Cove UI Pro 是在基础组件之上封装的高阶业务组件，独立维护在 `@cove-ui/pro` 包中。它复用 `@cove-ui/vue` 的视觉 Token 与基础能力，面向表格、表单、详情、布局和列表等中后台业务场景。
 
 ## 安装与使用
 
-Pro 包依赖 `@ud-ui/vue` 和 Vue 3：
+Pro 包依赖 `@cove-ui/vue` 和 Vue 3：
 
 ```bash
-pnpm add @ud-ui/vue @ud-ui/pro
+pnpm add @cove-ui/vue @cove-ui/pro
 ```
 
 ::: warning 暂未发布
-`@ud-ui/vue` 与 `@ud-ui/pro` 目前是私有工作区包，尚未发布到 npm。仓库内直接通过 workspace 引用；完整的接入步骤见 [安装与使用](/pro/installation)。
+`@cove-ui/vue` 与 `@cove-ui/pro` 目前是私有工作区包，尚未发布到 npm。仓库内直接通过 workspace 引用；完整的接入步骤见 [安装与使用](/pro/installation)。
 :::
 
 ## 快速开始
 
 ```vue
 <script setup lang="ts">
-import type { ProTableColumn } from '@ud-ui/pro'
-import { ProTable } from '@ud-ui/pro'
+import type { ProTableColumn } from '@cove-ui/pro'
+import { ProTable } from '@cove-ui/pro'
 
 const columns: ProTableColumn[] = [
   { key: 'name', label: '姓名' },
@@ -51,7 +51,7 @@ const columns: ProTableColumn[] = [
 
 ## 与基础组件的关系
 
-- `@ud-ui/pro` 只包含业务级组合组件，基础控件仍来自 `@ud-ui/vue`。
+- `@cove-ui/pro` 只包含业务级组合组件，基础控件仍来自 `@cove-ui/vue`。
 - Pro 组件使用同一套 `--ud-*` Token，主题与暗色模式无需单独配置。
 - 每个 Pro 组件都导出对应的 TypeScript 类型，便于在项目中声明 schema。
 

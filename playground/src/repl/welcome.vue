@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Button, Input, Tag } from '@ud-ui/vue'
+import { Button, Input, Tag } from '@cove-ui/vue'
 import { ref } from 'vue'
 
-const message = ref('Hello ud-ui')
+const message = ref('Hello cove-ui')
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SelectButton } from '@ud-ui/vue'
+import { SelectButton } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const align = ref('left')

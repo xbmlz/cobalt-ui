@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { NotificationColor } from '@ud-ui/vue'
-import { Button, notification } from '@ud-ui/vue'
+import type { NotificationColor } from '@cove-ui/vue'
+import { Button, notification } from '@cove-ui/vue'
 
 const COLORS: { color: NotificationColor, label: string }[] = [
   { color: 'blue', label: '蓝色' },

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProLayoutMenuItem } from '@ud-ui/pro'
-import { ProLayout } from '@ud-ui/pro'
-import { Avatar, Tag } from '@ud-ui/vue'
+import type { ProLayoutMenuItem } from '@cove-ui/pro'
+import { ProLayout } from '@cove-ui/pro'
+import { Avatar, Tag } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const menuItems: ProLayoutMenuItem[] = [
@@ -67,7 +67,7 @@ const collapsed = ref(false)
         <p>点击页头左侧按钮折叠侧栏，可观察 logo、title 与 sider-footer 插槽的 collapsed 作用域参数。</p>
       </div>
       <template #footer>
-        <span>UD UI · ProLayout 页脚插槽</span>
+        <span>Cove UI · ProLayout 页脚插槽</span>
       </template>
     </ProLayout>
   </div>

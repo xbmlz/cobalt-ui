@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Empty } from '@ud-ui/vue'
+import { Button, Empty } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const keyword = ref('季度汇报')

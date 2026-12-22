@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProDescriptionsItem } from '@ud-ui/pro'
-import { ProDescriptions } from '@ud-ui/pro'
-import { Tag } from '@ud-ui/vue'
+import type { ProDescriptionsItem } from '@cove-ui/pro'
+import { ProDescriptions } from '@cove-ui/pro'
+import { Tag } from '@cove-ui/vue'
 
 const items: ProDescriptionsItem[] = [
   { key: 'name', label: '姓名' },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Cascader } from '@ud-ui/vue'
+import { Cascader } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const componentItems = Array.from({ length: 12 }, (_, index) => ({

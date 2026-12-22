@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Watermark } from '@ud-ui/vue'
+import { Watermark } from '@cove-ui/vue'
 </script>
 
 <template>

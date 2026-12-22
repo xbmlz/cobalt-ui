@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Dialog } from '@ud-ui/vue'
+import { Button, Dialog } from '@cove-ui/vue'
 
 const open = ref(false)
 const saved = ref(0)

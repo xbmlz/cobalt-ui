@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { DialogType } from '@ud-ui/vue'
+import type { DialogType } from '@cove-ui/vue'
 import { ref } from 'vue'
-import { Button, Dialog } from '@ud-ui/vue'
+import { Button, Dialog } from '@cove-ui/vue'
 
 const TYPES: { type: DialogType, label: string, title: string, description: string }[] = [
   {

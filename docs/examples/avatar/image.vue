@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Avatar } from '@ud-ui/vue'
+import { Avatar } from '@cove-ui/vue'
 
 const src = '/avatar-sample.png'
 </script>

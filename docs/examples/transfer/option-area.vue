@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Transfer } from '@ud-ui/vue'
+import { Transfer } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const data = [

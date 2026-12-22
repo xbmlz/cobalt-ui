@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { UploadFile, UploadHandlers } from '@ud-ui/vue'
-import { Upload } from '@ud-ui/vue'
+import type { UploadFile, UploadHandlers } from '@cove-ui/vue'
+import { Upload } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const files = ref<UploadFile[]>([

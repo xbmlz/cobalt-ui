@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Plus } from '@icon-park/vue-next'
-import { Select } from '@ud-ui/vue'
+import { Select } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const value = ref<string | null>(null)

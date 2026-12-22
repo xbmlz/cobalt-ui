@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProFormField, ProFormSubmitHandler } from '@ud-ui/pro'
-import { ProForm } from '@ud-ui/pro'
-import { Button } from '@ud-ui/vue'
+import type { ProFormField, ProFormSubmitHandler } from '@cove-ui/pro'
+import { ProForm } from '@cove-ui/pro'
+import { Button } from '@cove-ui/vue'
 import { reactive, ref } from 'vue'
 
 const model = reactive<Record<string, unknown>>({

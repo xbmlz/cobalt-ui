@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ProTableBatchAction, ProTableColumn } from '@ud-ui/pro'
-import { ProTable } from '@ud-ui/pro'
+import type { ProTableBatchAction, ProTableColumn } from '@cove-ui/pro'
+import { ProTable } from '@cove-ui/pro'
 import { ref } from 'vue'
 
 const columns: ProTableColumn[] = [

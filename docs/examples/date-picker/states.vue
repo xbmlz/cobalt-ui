@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Dayjs } from 'dayjs'
-import { DatePicker } from '@ud-ui/vue'
+import { DatePicker } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const value = ref<string | null>('2022/09/16')

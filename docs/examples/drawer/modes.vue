@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Drawer } from '@ud-ui/vue'
+import { Button, Drawer } from '@cove-ui/vue'
 
 const overlayOpen = ref(false)
 const pushOpen = ref(true)

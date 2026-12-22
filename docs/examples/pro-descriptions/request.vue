@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProDescriptionsItem, ProDescriptionsRequest } from '@ud-ui/pro'
-import { ProDescriptions } from '@ud-ui/pro'
-import { Button, Tag } from '@ud-ui/vue'
+import type { ProDescriptionsItem, ProDescriptionsRequest } from '@cove-ui/pro'
+import { ProDescriptions } from '@cove-ui/pro'
+import { Button, Tag } from '@cove-ui/vue'
 import { reactive, ref } from 'vue'
 
 const params = reactive({ id: 1 })

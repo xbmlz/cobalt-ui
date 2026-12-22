@@ -1,14 +1,14 @@
 ---
 title: 安装与使用
-description: 安装 @ud-ui/pro 并在 Vue 应用中使用 Pro 组件。
+description: 安装 @cove-ui/pro 并在 Vue 应用中使用 Pro 组件。
 ---
 
 # 安装与使用
 
 ## 环境要求
 
-- Vue `3.6.0-rc.20`（与 `@ud-ui/vue` 的 peer 依赖保持一致）
-- `@ud-ui/vue`
+- Vue `3.6.0-rc.20`（与 `@cove-ui/vue` 的 peer 依赖保持一致）
+- `@cove-ui/vue`
 - 项目支持 ESM 与 TypeScript
 
 ## 在当前仓库中开发
@@ -27,21 +27,21 @@ pnpm docs:dev
 发布后可通过包管理器安装：
 
 ```bash
-pnpm add @ud-ui/vue @ud-ui/pro
+pnpm add @cove-ui/vue @cove-ui/pro
 ```
 
 ::: warning 暂未发布
-`@ud-ui/vue`、`@ud-ui/tokens` 与 `@ud-ui/pro` 目前是私有工作区包，尚未发布到 npm。在仓库内请使用 workspace 依赖，不要把 `link:` 或本地路径作为外部发布方案。
+`@cove-ui/vue`、`@cove-ui/tokens` 与 `@cove-ui/pro` 目前是私有工作区包，尚未发布到 npm。在仓库内请使用 workspace 依赖，不要把 `link:` 或本地路径作为外部发布方案。
 :::
 
 ## 引入组件
 
-从 `@ud-ui/pro` 具名导入组件和类型：
+从 `@cove-ui/pro` 具名导入组件和类型：
 
 ```vue
 <script setup lang="ts">
-import type { ProFormField } from '@ud-ui/pro'
-import { ProForm } from '@ud-ui/pro'
+import type { ProFormField } from '@cove-ui/pro'
+import { ProForm } from '@cove-ui/pro'
 
 const fields: ProFormField[] = [
   { name: 'name', label: '姓名', required: true },
@@ -53,14 +53,14 @@ const fields: ProFormField[] = [
 </template>
 ```
 
-Pro 包入口会自动引入自身的 `theme.css`。应用入口仍需按 [主题与 Dark Mode](/guide/theming) 引入 `@ud-ui/tokens`，基础组件样式由 `@ud-ui/vue` 的组件入口带入。
+Pro 包入口会自动引入自身的 `theme.css`。应用入口仍需按 [主题与 Dark Mode](/guide/theming) 引入 `@cove-ui/tokens`，基础组件样式由 `@cove-ui/vue` 的组件入口带入。
 
 ## 使用 ProTable
 
 ```vue
 <script setup lang="ts">
-import type { ProTableColumn } from '@ud-ui/pro'
-import { ProTable } from '@ud-ui/pro'
+import type { ProTableColumn } from '@cove-ui/pro'
+import { ProTable } from '@cove-ui/pro'
 
 const columns: ProTableColumn[] = [
   { key: 'name', label: '姓名', searchable: true },

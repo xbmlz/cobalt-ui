@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Input } from '@ud-ui/vue'
+import { Input } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const password = ref('')

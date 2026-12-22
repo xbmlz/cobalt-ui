@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DatePicker } from '@ud-ui/vue'
+import { DatePicker } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const value = ref<[string, string] | null>(['2022/03/16', '2022/04/13'])

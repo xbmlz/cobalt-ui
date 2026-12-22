@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ProList } from '@ud-ui/pro'
-import { Avatar, Button, Tag } from '@ud-ui/vue'
+import { ProList } from '@cove-ui/pro'
+import { Avatar, Button, Tag } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 interface ListItem {

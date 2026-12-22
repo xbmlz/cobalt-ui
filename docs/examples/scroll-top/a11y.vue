@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, ScrollTop } from '@ud-ui/vue'
+import { Button, ScrollTop } from '@cove-ui/vue'
 
 function scrollDown() {
   window.scrollBy({ top: 160, behavior: 'smooth' })

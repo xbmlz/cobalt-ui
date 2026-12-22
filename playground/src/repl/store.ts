@@ -9,7 +9,7 @@ const builtinImportMap = computed(() =>
   mergeImportMap(importMap.value, {
     imports: {
       'vue': `${localBase}/vue.ts`,
-      '@ud-ui/vue': `${localBase}/ud-ui.ts`,
+      '@cove-ui/vue': `${localBase}/cove-ui.ts`,
     },
   }),
 )
@@ -39,7 +39,7 @@ const appFile = store.files['src/App.vue']
 
 if (
   appFile
-  && !appFile.code.includes('@ud-ui/vue')
+  && !appFile.code.includes('@cove-ui/vue')
   && DEFAULT_REPL_WELCOME.test(appFile.code)
 ) {
   appFile.code = welcomeCode

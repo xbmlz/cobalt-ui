@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Tooltip } from '@ud-ui/vue'
+import { Button, Tooltip } from '@cove-ui/vue'
 </script>
 
 <template>

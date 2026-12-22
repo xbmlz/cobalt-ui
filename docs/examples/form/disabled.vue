@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Form, FormItem, Input, Select } from '@ud-ui/vue'
+import { Button, Form, FormItem, Input, Select } from '@cove-ui/vue'
 import { reactive } from 'vue'
 import { departments } from './rules'
 

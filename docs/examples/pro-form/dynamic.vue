@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ProFormField } from '@ud-ui/pro'
-import { ProForm } from '@ud-ui/pro'
+import type { ProFormField } from '@cove-ui/pro'
+import { ProForm } from '@cove-ui/pro'
 import { computed, reactive } from 'vue'
 
 const model = reactive<Record<string, unknown>>({

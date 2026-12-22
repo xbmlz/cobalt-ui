@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Select } from '@ud-ui/vue'
+import { Select } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const sizes = ['sm', 'md', 'lg'] as const

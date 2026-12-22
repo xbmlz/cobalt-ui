@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollBar } from '@ud-ui/vue'
+import { ScrollBar } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const columns = ['模块', '负责人', '状态', '更新时间']

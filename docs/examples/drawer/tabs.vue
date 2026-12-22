@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Drawer, Tab, Tabs } from '@ud-ui/vue'
+import { Button, Drawer, Tab, Tabs } from '@cove-ui/vue'
 
 const open = ref(false)
 const tab = ref('overview')

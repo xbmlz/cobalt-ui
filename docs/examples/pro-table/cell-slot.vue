@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { ProTableColumn } from '@ud-ui/pro'
-import type { TableRow } from '@ud-ui/vue'
-import { ProTable } from '@ud-ui/pro'
-import { Tag } from '@ud-ui/vue'
+import type { ProTableColumn } from '@cove-ui/pro'
+import type { TableRow } from '@cove-ui/vue'
+import { ProTable } from '@cove-ui/pro'
+import { Tag } from '@cove-ui/vue'
 
 const columns: ProTableColumn[] = [
   { key: 'name', label: '姓名' },

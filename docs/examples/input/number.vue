@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { InputNumber } from '@ud-ui/vue'
+import { InputNumber } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const count = ref(4)

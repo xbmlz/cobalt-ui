@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ProSkeletonType } from './types'
-import { Skeleton } from '@ud-ui/vue'
+import { Skeleton } from '@cove-ui/vue'
 import { computed } from 'vue'
 
 const props = withDefaults(defineProps<{

@@ -2,7 +2,7 @@
 
 > 状态：**derived（由基础组件规范与 `design/design-language/` 推导）**，不是 Universe Design 的原始规范。
 > Pro 组件是业务组合层：视觉和交互优先复用基础组件与 Token；与原始规范或基础组件规范冲突时，以原始规范为准。
-> 覆盖范围：`@ud-ui/pro` 的 7 个组件。
+> 覆盖范围：`@cove-ui/pro` 的 7 个组件。
 
 ## 推导原则
 

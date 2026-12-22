@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Alert, Button } from '@ud-ui/vue'
+import { Alert, Button } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const open = ref(true)

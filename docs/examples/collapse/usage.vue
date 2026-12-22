@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Collapse, CollapseItem } from '@ud-ui/vue'
+import { Collapse, CollapseItem } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const open = ref<string[]>(['shipping'])

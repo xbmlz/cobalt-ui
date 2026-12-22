@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tab, Tabs } from '@ud-ui/vue'
+import { Tab, Tabs } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const value = ref('overview')

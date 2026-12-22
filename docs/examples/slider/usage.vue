@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Slider } from '@ud-ui/vue'
+import { Slider } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const volume = ref(40)

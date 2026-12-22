@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProCardTab } from '@ud-ui/pro'
-import { ProCard } from '@ud-ui/pro'
-import { Button, Tag } from '@ud-ui/vue'
+import type { ProCardTab } from '@cove-ui/pro'
+import { ProCard } from '@cove-ui/pro'
+import { Button, Tag } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const tabs: ProCardTab[] = [

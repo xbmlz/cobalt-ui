@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Skeleton } from '@ud-ui/vue'
+import { Button, Skeleton } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const loading = ref(true)

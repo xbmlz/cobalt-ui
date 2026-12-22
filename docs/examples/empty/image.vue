@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Empty } from '@ud-ui/vue'
+import { Empty } from '@cove-ui/vue'
 </script>
 
 <template>

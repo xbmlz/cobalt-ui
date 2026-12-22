@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { ProTableColumn, ProTableRequest } from '@ud-ui/pro'
-import type { TableRow } from '@ud-ui/vue'
-import { ProTable } from '@ud-ui/pro'
-import { Button } from '@ud-ui/vue'
+import type { ProTableColumn, ProTableRequest } from '@cove-ui/pro'
+import type { TableRow } from '@cove-ui/vue'
+import { ProTable } from '@cove-ui/pro'
+import { Button } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const columns: ProTableColumn[] = [

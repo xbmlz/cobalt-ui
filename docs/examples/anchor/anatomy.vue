@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { AnchorItem } from '@ud-ui/vue'
-import { Anchor } from '@ud-ui/vue'
+import type { AnchorItem } from '@cove-ui/vue'
+import { Anchor } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const sections = [

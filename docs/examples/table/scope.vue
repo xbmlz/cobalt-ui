@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Table } from '@ud-ui/vue'
+import { Button, Table } from '@cove-ui/vue'
 import { computed, ref } from 'vue'
 
 const columns = [

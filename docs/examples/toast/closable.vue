@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, toast } from '@ud-ui/vue'
+import { Button, toast } from '@cove-ui/vue'
 
 function short() {
   toast.success('已复制到剪贴板。')

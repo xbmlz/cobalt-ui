@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, toast } from '@ud-ui/vue'
+import { Button, toast } from '@cove-ui/vue'
 
 function open() {
   const handle = toast.loading('正在加载数据…', { duration: 0 })

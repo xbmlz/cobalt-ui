@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Tab, Tabs } from '@ud-ui/vue'
+import { Tab, Tabs } from '@cove-ui/vue'
 
 const counts = ref('a')
 const dots = ref('a')

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Col, Row } from '@ud-ui/vue'
+import { Col, Row } from '@cove-ui/vue'
 </script>
 
 <template>

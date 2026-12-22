@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Checkbox } from '@ud-ui/vue'
+import { Checkbox } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const accepted = ref(true)

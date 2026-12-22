@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ScrollBar } from '@ud-ui/vue'
+import { ScrollBar } from '@cove-ui/vue'
 
 const cards = Array.from({ length: 10 }, (_, index) => ({
   title: `数据看板 ${index + 1}`,

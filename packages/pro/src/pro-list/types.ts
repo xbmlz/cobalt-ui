@@ -1,4 +1,4 @@
-import type { TableRow, TagColor } from '@ud-ui/vue'
+import type { TableRow, TagColor } from '@cove-ui/vue'
 
 export interface ProListTag {
   label: string

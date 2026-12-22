@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { BreadcrumbItem } from '@ud-ui/vue'
-import { Breadcrumb } from '@ud-ui/vue'
+import type { BreadcrumbItem } from '@cove-ui/vue'
+import { Breadcrumb } from '@cove-ui/vue'
 
 const items: BreadcrumbItem[] = [
   { label: '首页', href: '#' },

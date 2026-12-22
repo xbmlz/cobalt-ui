@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Table } from '@ud-ui/vue'
+import { Table } from '@cove-ui/vue'
 
 const columns = [
   { key: 'name', label: '姓名', width: 120, fixed: 'left' as const },

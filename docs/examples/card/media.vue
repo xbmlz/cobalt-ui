@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Card } from '@ud-ui/vue'
+import { Card } from '@cove-ui/vue'
 import { ListTwo, Mail, User } from '@icon-park/vue-next'
 
 const items = [

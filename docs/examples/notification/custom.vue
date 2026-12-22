@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Avatar, Button, Notification } from '@ud-ui/vue'
+import { Avatar, Button, Notification } from '@cove-ui/vue'
 
 const visible = ref(true)
 </script>

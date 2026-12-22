@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, notification } from '@ud-ui/vue'
+import { Button, notification } from '@cove-ui/vue'
 </script>
 
 <template>

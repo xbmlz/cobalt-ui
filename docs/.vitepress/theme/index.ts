@@ -1,7 +1,7 @@
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import Demo from './components/Demo.vue'
-import '@ud-ui/tokens'
+import '@cove-ui/tokens'
 import './style.css'
 
 export default {

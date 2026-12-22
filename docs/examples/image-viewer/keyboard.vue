@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { ImageViewerImage } from '@ud-ui/vue'
-import { Button, ImageViewer } from '@ud-ui/vue'
+import type { ImageViewerImage } from '@cove-ui/vue'
+import { Button, ImageViewer } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const images: ImageViewerImage[] = [

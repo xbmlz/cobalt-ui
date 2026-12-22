@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Tab, Tabs } from '@ud-ui/vue'
+import { Tab, Tabs } from '@cove-ui/vue'
 
 interface TabItem {
   value: string

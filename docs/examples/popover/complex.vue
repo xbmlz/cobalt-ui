@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Input, Popover, Radio, RadioGroup } from '@ud-ui/vue'
+import { Button, Input, Popover, Radio, RadioGroup } from '@cove-ui/vue'
 
 const open = ref(false)
 const name = ref('')

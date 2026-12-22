@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { AnchorItem } from '@ud-ui/vue'
-import { Anchor } from '@ud-ui/vue'
+import type { AnchorItem } from '@cove-ui/vue'
+import { Anchor } from '@cove-ui/vue'
 
 const items: AnchorItem[] = [
   { key: 'anchor-scroll-start', label: '快速开始' },

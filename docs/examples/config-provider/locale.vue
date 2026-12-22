@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ConfigProvider, Pagination } from '@ud-ui/vue'
+import { ConfigProvider, Pagination } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const enPage = ref(1)

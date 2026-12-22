@@ -1,4 +1,4 @@
-import type { DatePickerType, FormRule, SelectOption } from '@ud-ui/vue'
+import type { DatePickerType, FormRule, SelectOption } from '@cove-ui/vue'
 
 export type ProFormFieldType = 'input' | 'textarea' | 'number' | 'select' | 'switch' | 'date' | 'slot'
 

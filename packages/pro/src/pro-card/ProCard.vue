@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { CardRadius, CardShadow, CardSurface } from '@ud-ui/vue'
+import type { CardRadius, CardShadow, CardSurface } from '@cove-ui/vue'
 import type { ProCardTab } from './types'
-import { Card, Skeleton } from '@ud-ui/vue'
+import { Card, Skeleton } from '@cove-ui/vue'
 import { computed, useSlots } from 'vue'
 
 const props = withDefaults(defineProps<{

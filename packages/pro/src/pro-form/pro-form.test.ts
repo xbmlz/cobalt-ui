@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import type { ProFormField } from './types'
-import { Form, FormItem, Select } from '@ud-ui/vue'
+import { Form, FormItem, Select } from '@cove-ui/vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'

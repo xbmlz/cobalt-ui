@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Splitter, SplitterPanel } from '@ud-ui/vue'
+import { Splitter, SplitterPanel } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const message = ref('悬停或聚焦分隔条显示折叠按钮，也可以双击分隔条切换折叠状态。')

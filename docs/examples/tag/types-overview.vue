@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Tag } from '@ud-ui/vue'
+import { Tag } from '@cove-ui/vue'
 </script>
 
 <template>

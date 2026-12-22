@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, ButtonGroup } from '@ud-ui/vue'
+import { Button, ButtonGroup } from '@cove-ui/vue'
 </script>
 
 <template>

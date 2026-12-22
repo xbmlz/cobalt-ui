@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProLayoutBreadcrumbItem, ProLayoutMenuItem } from '@ud-ui/pro'
-import { ProLayout } from '@ud-ui/pro'
-import { Button } from '@ud-ui/vue'
+import type { ProLayoutBreadcrumbItem, ProLayoutMenuItem } from '@cove-ui/pro'
+import { ProLayout } from '@cove-ui/pro'
+import { Button } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const menuItems: ProLayoutMenuItem[] = [

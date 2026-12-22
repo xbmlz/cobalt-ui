@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { InputMask } from '@ud-ui/vue'
+import { InputMask } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const phone = ref('')

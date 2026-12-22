@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Local, Truck, User } from '@icon-park/vue-next'
-import { Timeline, TimelineItem } from '@ud-ui/vue'
+import { Timeline, TimelineItem } from '@cove-ui/vue'
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Stepper } from '@ud-ui/vue'
+import { Stepper } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const copies = ref(3)

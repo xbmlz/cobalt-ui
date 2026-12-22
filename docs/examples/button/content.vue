@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Plus, Right } from '@icon-park/vue-next'
-import { Button } from '@ud-ui/vue'
+import { Button } from '@cove-ui/vue'
 </script>
 
 <template>

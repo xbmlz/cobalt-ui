@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ProCard } from '@ud-ui/pro'
-import { Button } from '@ud-ui/vue'
+import { ProCard } from '@cove-ui/pro'
+import { Button } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const loading = ref(true)

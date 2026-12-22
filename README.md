@@ -1,12 +1,12 @@
-# UD UI
+# Cove UI
 
 参考飞书 Universe Design 规范实现的 Vue 3 组件库，包含基础组件、Pro 业务组件和设计 Token。视觉规范与设计依据放在仓库根目录 `design/`。
 
 ## 特性
 
 - 基于 Vue `3.6.0-rc.20`，支持 Vapor Interop
-- 基础组件 `@ud-ui/vue` 与 Pro 业务组件 `@ud-ui/pro`
-- 设计 Token 独立发布为 `@ud-ui/tokens`
+- 基础组件 `@cove-ui/vue` 与 Pro 业务组件 `@cove-ui/pro`
+- 设计 Token 独立发布为 `@cove-ui/tokens`
 - 文档站、示例与视觉回归基线完整配套
 
 ## 本地开发
@@ -22,13 +22,13 @@ pnpm docs:dev
 ## 安装
 
 ```bash
-pnpm add @ud-ui/vue@beta @ud-ui/pro@beta @ud-ui/tokens@beta
+pnpm add @cove-ui/vue@beta @cove-ui/pro@beta @cove-ui/tokens@beta
 ```
 
 ```ts
-import '@ud-ui/tokens'
-import '@ud-ui/vue/style.css'
-import '@ud-ui/pro/style.css'
+import '@cove-ui/tokens'
+import '@cove-ui/vue/style.css'
+import '@cove-ui/pro/style.css'
 ```
 
 Vue 当前固定在 `3.6.0-rc.20`。当前 beta 包用于验证，正式依赖建议等 Vue `3.6.0` 稳定后再接入。

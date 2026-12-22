@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Timeline, TimelineItem } from '@ud-ui/vue'
+import { Timeline, TimelineItem } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const loading = ref(false)

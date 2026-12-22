@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { InputChips } from '@ud-ui/vue'
+import { InputChips } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const tags = ref(['设计', '研发'])

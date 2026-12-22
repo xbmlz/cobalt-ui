@@ -8,7 +8,7 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      '@ud-ui/vue': fileURLToPath(new URL('../packages/vue/src/index.ts', import.meta.url)),
+      '@cove-ui/vue': fileURLToPath(new URL('../packages/vue/src/index.ts', import.meta.url)),
     },
   },
   optimizeDeps: {

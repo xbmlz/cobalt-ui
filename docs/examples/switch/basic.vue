@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Switch } from '@ud-ui/vue'
+import { Switch } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const on = ref(true)

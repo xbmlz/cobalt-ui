@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ProSkeleton } from '@ud-ui/pro'
-import { Checkbox } from '@ud-ui/vue'
+import { ProSkeleton } from '@cove-ui/pro'
+import { Checkbox } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const active = ref(false)

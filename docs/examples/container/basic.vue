@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Container } from '@ud-ui/vue'
+import { Container } from '@cove-ui/vue'
 </script>
 
 <template>

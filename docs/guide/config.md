@@ -9,7 +9,7 @@ description: 使用 ConfigProvider 统一组件的尺寸、密度和文案。
 
 ```vue
 <script setup lang="ts">
-import { ConfigProvider } from '@ud-ui/vue'
+import { ConfigProvider } from '@cove-ui/vue'
 </script>
 
 <template>
@@ -151,7 +151,7 @@ Tag、Dialog、Drawer 不使用全局 `size`，避免“全局把表单调小”
 `locale` 也可以传一个完整的 `LocaleMessages` 对象。推荐先展开内置文案，再覆盖需要的字段：
 
 ```ts
-import { enUS, type LocaleMessages } from '@ud-ui/vue'
+import { enUS, type LocaleMessages } from '@cove-ui/vue'
 
 const customLocale: LocaleMessages = {
   ...enUS,
@@ -192,7 +192,7 @@ locale.rate.star(3)                 // 3 stars / 3 星
 组件内部使用 `useLocale()`：
 
 ```ts
-import { useLocale } from '@ud-ui/vue'
+import { useLocale } from '@cove-ui/vue'
 
 const locale = useLocale()
 
@@ -223,7 +223,7 @@ locale.value.common.close
 
 ```ts
 import type { ComputedRef } from 'vue'
-import { useComponentSize, useLocale } from '@ud-ui/vue'
+import { useComponentSize, useLocale } from '@cove-ui/vue'
 
 const size = useComponentSize('Input', {
   local: () => props.size,

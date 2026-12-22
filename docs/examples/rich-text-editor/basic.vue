@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RichTextEditor } from '@ud-ui/vue'
+import { RichTextEditor } from '@cove-ui/vue'
 import { ref } from 'vue'
 
 const content = ref('<p>在这里编辑<strong>富文本</strong>内容。</p>')
